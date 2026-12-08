@@ -1034,10 +1034,10 @@ const api=(CONFIG.supabaseUrl&&CONFIG.supabaseAnonKey)?SupaAPI():DemoAPI();
 const FLOW={url:CONFIG.flowHelper||'http://127.0.0.1:7788',online:false,info:null,jobs:store.get('castline_flow_jobs',[])};
 let ENGINE=store.get('castline_engine','veo');
 const saveFlow=()=>{FLOW.jobs=FLOW.jobs.slice(0,30);store.set('castline_flow_jobs',FLOW.jobs)};
-async function flowPing(){try{const r=await fetch(FLOW.url+'/status',{signal:AbortSignal.timeout(2500)});const j=await r.json();FLOW.online=!!j.ok;FLOW.info=j}catch(_){FLOW.online=false;FLOW.info=null}drawEngine()}
+async function flowPing(){try{const r=await fetch(FLOW.url+'/status',{signal:AbortSignal.timeout(6000)});const j=await r.json();FLOW.online=!!j.ok;FLOW.info=j}catch(_){FLOW.online=false;FLOW.info=null}drawEngine()}
 async function flowStart(o){
   if(!has('flow'))throw new Error('บัญชีนี้ยังไม่ได้ปลดล็อก Flow');
-  if(!FLOW.online){await flowPing();if(!FLOW.online)throw new Error('ยังไม่ได้เปิดตัวช่วย Flow บน Mac (ดับเบิลคลิก start.command ในโฟลเดอร์ castline-flow)')}
+  if(!FLOW.online){await flowPing();if(!FLOW.online)throw new Error('ติดต่อตัวช่วย Flow บน Mac ไม่ได้: เปิด Castline Flow บนหน้าจอ แล้วใน Chrome กดไอคอนซ้ายของช่องที่อยู่เว็บ > อนุญาต “เครือข่ายในพื้นที่ (Local network access)” แล้วรีเฟรช')}
   if(FLOW.info&&FLOW.info.logged_in===false)throw new Error('ตัวช่วย Flow ยังไม่ได้ล็อกอิน Google ให้ล็อกอินใน Chrome ของตัวช่วยก่อน');
   let img=null;if(o.image_path){try{img=await api.imageB64(o.image_path)}catch(_){}}
   const r=await fetch(FLOW.url+'/jobs',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({prompt:o.prompt,aspect:o.aspect||'9:16',duration:o.duration||8,image_base64:img?.data||null,image_mime:img?.mime||null,meta:o.meta||{}})});
