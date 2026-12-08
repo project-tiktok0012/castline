@@ -1,5 +1,5 @@
 // cartclip: แปะลิงก์สินค้า > อ่านหน้าสินค้า > ให้ Gemini สรุปสินค้าและเขียน prompt Veo ตามแนวที่เลือก
-//   POST { action: "analyze", url?, notes?, image_paths?: string[], styles: [{id,label,brief}], voice: "th"|"none" }
+//   POST { action: "analyze", url?, notes?, image_paths?: string[], styles: [{id,label,brief}], voice: "real"|"ai"|"none" }
 //     -> { product, ideas: [...], image_path, source }
 // ต้องล็อกอิน · AI ที่ใช้คิด prompt เลือกได้ในหน้าตั้งค่า (ตาราง ai_settings): Gemini (GEMINI_API_KEY), Anthropic, หรือ API อื่นแบบ OpenAI/Anthropic
 // Secrets: GEMINI_API_KEY (ตัวเดียวกับ generate), GEMINI_TEXT_MODEL (ไม่ใส่ = gemini-flash-latest), ANTHROPIC_API_KEY (ไม่บังคับ)
@@ -114,7 +114,7 @@ async function anthropicLike(url: string, key: string, model: string, text: stri
     method: "POST",
     headers: { "Content-Type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01", ...(official ? {} : { Authorization: `Bearer ${key}` }) },
     body: JSON.stringify({
-      model, max_tokens: 4096,
+      model, max_tokens: 8192,
       messages: [{ role: "user", content: [...images.map((i) => ({ type: "image", source: { type: "base64", media_type: i.mime_type, data: i.data } })), { type: "text", text }] }],
     }),
   });
@@ -174,26 +174,55 @@ const SCHEMA = {
         type: "OBJECT",
         properties: {
           style: { type: "STRING" }, title_th: { type: "STRING" }, explain_th: { type: "STRING" },
+          hook_type: { type: "STRING", description: "before_after | asmr | reveal | problem | curiosity | price_shock | pov | unboxing" },
+          keyword_th: { type: "STRING", description: "main Thai search keyword people really type" },
+          on_screen_th: { type: "ARRAY", items: { type: "STRING" }, description: "1-3 Thai on-screen text lines, max 7 words each, added later in the editor" },
+          voiceover_th: { type: "STRING", description: "Thai script for a real person to record over the clip" },
+          negative_prompt: { type: "STRING" },
+          flow_mode: { type: "STRING", description: "ingredients | frames_first | text" },
+          cover_text_th: { type: "STRING" },
+          compliance_flags: { type: "ARRAY", items: { type: "OBJECT", properties: { where: { type: "STRING" }, text: { type: "STRING" }, fix: { type: "STRING" } } } },
           prompt_en: { type: "STRING" }, image_prompt_en: { type: "STRING", description: "Only for template styles that have template_image; otherwise empty string" }, dialogue_th: { type: "STRING" }, caption_th: { type: "STRING" },
           hashtags: { type: "ARRAY", items: { type: "STRING" } },
         },
-        required: ["style", "title_th", "explain_th", "prompt_en", "caption_th", "hashtags"],
+        required: ["style", "title_th", "explain_th", "hook_type", "keyword_th", "on_screen_th", "voiceover_th", "negative_prompt", "prompt_en", "caption_th", "hashtags"],
       },
     },
   },
   required: ["product", "ideas"],
 };
 
-const RULES = (voice: string, dur: number) => `You are a Thai TikTok Shop affiliate video director.
-Write one Veo text-to-video prompt per requested style for an ${dur}-second vertical 9:16 clip that sells the product.
-Rules:
-- prompt_en in English, 70-140 words: subject, action beat by beat, camera, lighting, style, and an "Audio:" line. The product must look exactly like product.look (same colours, shape, label).
-- ${voice === "th" ? 'Include one short spoken Thai line in the prompt as: Dialogue (Thai): "..." (max 14 Thai words, natural, friendly). Put the same line in dialogue_th.' : "No speech. Music and sound effects only. dialogue_th = empty string."}
-- No on-screen text, no logos other than the product's own, no real celebrities or brands besides the product, nothing unsafe for kids.
-- Make no claims you cannot see in the source (no medical cures, no guaranteed results, no fake before/after, no fake discounts).
-- For a human presenter style, the presenter is a fictional adult; the caption must not pretend it is a real customer review.
-- title_th: short Thai name of the idea. explain_th: 1-2 Thai sentences on what the finished clip shows and why it sells.
-- caption_th: Thai TikTok caption, max 150 characters, ends with a call to tap the basket (ตะกร้า). hashtags: 4-6, no # sign, Thai or English.
+const RULES = (voice: string, dur: number) => `You are a senior TikTok Shop (Thailand) affiliate video director. You plan ${dur}-second vertical 9:16 Google Flow / Veo 3.1 clips for a pinned-basket product video.
+Write one idea per requested style. Each idea keeps the style's look but is built like a professional selling clip.
+
+prompt_en (English, 110-170 words) MUST follow this exact formula, one labelled line each:
+[FORMAT] Vertical 9:16 product video, ${dur} seconds, {style look}.
+[SUBJECT] {product as it looks in the reference photos / product.look: shape, colour, material, size cue. Visible facts only, no ad words like premium or best}.
+[SETTING] {safe, brand-free location}.
+[ACTION + TIMELINE] 0-2s: {hook action, product visible immediately}. 2-5s: {one real feature in action}. 5-${dur}s: {payoff / hero pose, end on a clean frame}. One verb per time block.
+[CAMERA] {exactly one move: slow dolly-in | orbit | macro push | handheld POV | top-down}, {lens / depth of field}.
+[LIGHT] {key light, rim light, colour mood}.
+[AUDIO] ${voice === "ai"
+  ? 'Thai speech allowed: Dialogue (Thai): "..." (one line, max 14 Thai words, says the keyword) plus ambient product sounds. No other voices, no music with lyrics.'
+  : "Ambient sound only: {product sounds, room tone}. No dialogue, no voiceover, no narration, no music with lyrics."}
+[LOCK] Keep the product's shape, color, size, parts and count exactly as in the reference images.
+[CLEAN] No text, no subtitles, no captions, no logos, no brand badges, no watermark. Keep the lower 25% and right edge of the frame free of important detail.
+
+Hard rules:
+- The product appears in the first 1-2 seconds. Continuous motion, no still image, no loop.
+- Never show a feature, result, accessory, price or claim that is not in the source data or photos. No other brands, car emblems, shop watermarks or copyrighted characters. No illegal or dangerous use (vehicles: studio or private lot, never a public road). Children never sell or handle small parts alone.
+- negative_prompt: start from "text, subtitles, captions, logos, brand badges, watermark, extra products, duplicated product, distorted product, warped hands, extra fingers, blurry product, flicker, still image, slideshow" and add category items (cars: public road, moving traffic, pedestrians; beauty: before-after skin transformation, medical setting; kids: child alone with small parts).
+- hook_type: pick the hook that fits the style best. on_screen_th: 1-3 Thai lines, max 7 words each, the first line contains keyword_th. cover_text_th: 3-5 Thai words with the keyword.
+- flow_mode: "ingredients" when product photos exist (default), "frames_first" if the clip should start exactly from the product photo, "text" only for mood shots without a clear product.
+- ${voice === "real"
+  ? `voiceover_th: natural Thai script for a REAL person to record (TikTok Shop does not allow AI voiceover in selling videos), about ${Math.round(dur * 2.6)}-${Math.round(dur * 3)} Thai words for ${dur} seconds, says the product name or keyword in the first 3 seconds, ends with "กดตะกร้าเหลืองด้านล่างได้เลย" or similar. dialogue_th = empty string.`
+  : voice === "ai"
+  ? "dialogue_th = the Thai line inside the prompt. voiceover_th = empty string. Add a compliance flag: AI voice may not be allowed in TikTok Shop selling videos; a real voice is safer."
+  : "voiceover_th and dialogue_th = empty strings."}
+- caption_th: first line = keyword_th + benefit + who it is for, max 150 characters total, ends with a call to tap the basket (ตะกร้า). hashtags: 3-5, no # sign (1 broad category, 2 product-specific, 1 occasion), only relevant tags.
+- Banned words anywhere (script, on-screen, caption): อันดับ 1, ดีที่สุด, ถูกที่สุด, 100%, ของแท้ (without proof), รักษา, หาย, หายขาด, ลดน้ำหนัก X กก., ขาวใน X วัน, รับประกันผล, fake full price, coupons or countdowns that are not in the source, buying outside TikTok (LINE, other sites, bank transfer). compliance_flags lists every risky item you still had to mention or anything the seller must check (where, text, fix in Thai); empty array if clean.
+- For a human presenter style the presenter is a fictional adult and the caption must not pretend to be a real customer review.
+- title_th: short Thai name of the idea. explain_th: 1-2 Thai sentences on what the finished clip shows and how to use it (AI clip = B-roll for hook / product shots; film a real hand or face for the demo and CTA when possible).
 TEMPLATE STYLES (a style that carries template_image / template_video): these override the length, language and dialogue rules above.
 - image_prompt_en = template_image copied word for word, except: replace the object she holds (the 1 Baht coin and every detail describing it: embossing, its text, "the coin") with the real product exactly as product.look (shape, colours, packaging, label facing the viewer), held in the same pose. Keep the marker <<<image_1>>> right after the product description (it stands for the attached product photo). Change nothing else.
 - prompt_en = template_video copied with every line and header kept, including persona, energy, pace, lip sync and the final NO TEXT line. Rewrite only the "Context / Situation" line and the quoted spoken line for this product.
@@ -274,7 +303,7 @@ Deno.serve(async (req) => {
 
     // 3) ให้ Gemini สรุปสินค้า + เขียน prompt ตามแนว
     const prompt = [
-        RULES(b.voice === "none" ? "none" : "th", dur),
+        RULES(["real", "ai", "none"].includes(b.voice) ? b.voice : b.voice === "th" ? "real" : "real", dur),
         `Source shop: ${source.shop ?? "-"}`,
         `Page data: ${JSON.stringify({ title: page.title, description: page.description, price: page.price, currency: page.currency, brand: page.brand, name_in_link: page.url_name, page_text: page.text?.slice(0, 4000) })}`,
         summary ? `Page summary: ${summary.slice(0, 3000)}` : "",

@@ -367,6 +367,9 @@ code{font-family:var(--f-mono);font-size:12px;background:var(--s3);border:1px so
 .idea .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .idea .hd h4{font-weight:500;font-size:15px}
 .idea textarea{font-family:var(--f-mono);font-size:12.5px;line-height:1.6}
+.idea .flag{font-size:12.5px;color:#f2c48d;background:rgba(242,196,141,.08);border:1px solid rgba(242,196,141,.25);border-radius:10px;padding:8px 10px}
+.idea details summary{cursor:pointer;font-size:12.5px;color:var(--tx3)}
+.idea .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13px;color:var(--tx2)}.idea .kv b{color:var(--tx3);font-weight:500}
 .idea .say{font-size:13px;color:var(--tx2);border-left:2px solid var(--acc);padding-left:10px}
 .idea .capx{font-size:13px;background:var(--s1);border:1px solid var(--line);border-radius:11px;padding:10px 12px;white-space:pre-line}
 .idea .ac{display:flex;gap:6px;flex-wrap:wrap}
@@ -600,7 +603,7 @@ a.btn{text-decoration:none}
           <div class="card">
             <div class="card-h"><span class="n">03</span><h3>เสียงและความยาว</h3></div>
             <div class="when" style="gap:18px">
-              <div><span class="lbl" style="display:block;margin-bottom:8px">เสียงพูด</span><div class="seg" id="cVoice"><button type="button" data-v="th" aria-pressed="true">พากย์ไทย</button><button type="button" data-v="none" aria-pressed="false">เพลงอย่างเดียว</button></div></div>
+              <div><span class="lbl" style="display:block;margin-bottom:8px">เสียงพูด</span><div class="seg" id="cVoice"><button type="button" data-v="real" aria-pressed="true" title="AI เขียนสคริปต์ให้คนจริงอัดเสียงทับ (TikTok Shop ไม่ให้ใช้เสียง AI ในคลิปขายของ)">สคริปต์ให้คนพากย์</button><button type="button" data-v="ai" aria-pressed="false" title="ให้คนในคลิป AI พูดเอง เสี่ยงผิดกฎ TikTok Shop">AI พูดในคลิป</button><button type="button" data-v="none" aria-pressed="false">ไม่มีเสียงพูด</button></div></div>
               <div><span class="lbl" style="display:block;margin-bottom:8px">ความยาว</span><div class="seg" id="cDur"><button type="button" data-v="6" aria-pressed="false">6 วิ</button><button type="button" data-v="8" aria-pressed="true">8 วิ</button></div></div>
             </div>
             <div class="eng" data-engine id="cEng" hidden><span class="lbl">เจนด้วย</span><div class="seg"><button type="button" data-v="veo" aria-pressed="true">Veo (Gemini API)</button><button type="button" data-v="flow" aria-pressed="false"><span class="flow-dot off"></span>Flow บน Mac</button></div></div>
@@ -675,7 +678,9 @@ a.btn{text-decoration:none}
           <li><b>TikTok:</b> เปิดแอป TikTok ดูการแจ้งเตือน/กล่องร่าง กดคลิปนั้น > เพิ่มลิงก์ > สินค้า > เลือกสินค้า > โพสต์</li></ol>
           <div class="tip">API ของ TikTok ปักตะกร้าให้อัตโนมัติไม่ได้ (เป็นแบบนี้ทุกเครื่องมือ) เลยส่งเป็นร่างให้กดปักเองในแอป ใช้เวลาประมาณ 30 วินาทีต่อคลิป และส่งร่างค้างได้ไม่เกิน 5 คลิปต่อวันต่อบัญชี</div></div>
         <div class="card"><h3>คลิปปักตะกร้าแบบเลือกเอง</h3><ol>
-          <li>แปะลิงก์ เลือกแนว แล้วกด <b>เขียน prompt</b> จะได้ prompt อังกฤษ คำอธิบายไทย บทพูด และแคปชั่น แก้ prompt ได้ก่อนเจน</li>
+          <li>แปะลิงก์ เลือกแนว แล้วกด <b>เขียน prompt</b> AI เขียนตามสูตรคลิปปักตะกร้ามืออาชีพ: ฮุก 0-2 วิที่เห็นสินค้าทันที, ไทม์ไลน์ 0-8 วิ, กล้องท่าเดียว, ล็อกหน้าตาสินค้าให้ตรงรูป, ห้ามตัวหนังสือ/โลโก้ในคลิป, negative prompt, คีย์เวิร์ด, ข้อความบนจอ, ปกคลิป และเตือนคำต้องห้ามของ TikTok Shop</li>
+          <li><b>เสียงพูด</b>: ค่าเริ่มต้นคือ “สคริปต์ให้คนพากย์” คลิป AI จะไม่มีเสียงพูด แล้วได้สคริปต์ไทยให้คุณอัดเสียงทับใน CapCut (TikTok Shop ไม่ให้ใช้เสียง AI ในคลิปขายของ) ถ้าเลือก “AI พูดในคลิป” ระบบจะเตือนความเสี่ยงให้</li>
+          <li>ใช้คลิป AI เป็นช็อตฮุกและโชว์สินค้า แล้วถ่ายมือหรือหน้าคนจริงตอนสาธิตและชวนกดตะกร้า ข้อความบนจอใส่ทีหลัง เว้นขอบล่าง 25% และขอบขวา</li>
           <li><b>คัดลอก + เปิด Flow</b>: คัดลอก prompt แล้วเปิด Google Flow ให้ วางแล้วเจนใน Flow (ใช้เครดิต Flow ของคุณ) ดาวน์โหลดคลิปมาอัปในหน้า สร้างโพสต์</li>
           <li><b>เจนด้วย Veo ที่นี่</b>: เจนในเว็บนี้เลย เสร็จแล้วไปที่หน้า <a class="link" href="#generate">เจนคลิป</a> กด “ใช้คลิปนี้โพสต์” ระบบใส่แคปชั่นและตั้ง TikTok เป็นร่างให้</li>
           <li><b>แนวยายโหนตึกยื่นสินค้า</b> (แนวเทมเพลต): AI เปลี่ยนเหรียญเป็นสินค้าของคุณและเขียนบทยายใหม่ ส่วนอื่นคงเดิม ทำ 2 ขั้น: ภาพนิ่งด้วย Nano Banana (ใช้รูปสินค้าเป็น &lt;&lt;&lt;image_1&gt;&gt;&gt;) แล้วเอาภาพนั้นไปทำคลิป ถ้าเจนด้วย Flow บน Mac ระบบส่งทั้ง 2 ขั้นให้ Flow ทำต่อกันเอง ถ้าเจนด้วย Veo ระบบทำภาพด้วย Gemini ก่อน (ราว 2-3 บาทต่อภาพ) แล้วค่อยทำคลิป</li></ol></div>
@@ -1061,7 +1066,8 @@ const genAny=o=>ENGINE==='flow'&&has('flow')?flowStart(o):api.genStart(o);
 /* เจนจากไอเดียในหน้าปักตะกร้า แนวเทมเพลตทำ 2 ขั้น: ภาพ (Nano Banana) แล้วค่อยเป็นคลิป */
 async function ideaGen(d,r,model,meta){
   const base={model,aspect:'9:16',duration:C.dur,resolution:'720p',meta};
-  if(!twoStep(d))return genAny({...base,prompt:d.prompt_en,image_path:r.image_path||null,est_usd:+(usdRate(model,'720p')*C.dur).toFixed(2)});
+  if(d.negative_prompt){base.negative=d.negative_prompt.slice(0,1000)}
+  if(!twoStep(d))return genAny({...base,prompt:ENGINE==='flow'&&has('flow')?flowText(d):d.prompt_en,image_path:r.image_path||null,est_usd:+(usdRate(model,'720p')*C.dur).toFixed(2)});
   if(ENGINE==='flow'&&has('flow'))return genAny({...base,prompt:flowText(d),image_path:r.image_path||null,est_usd:0});
   toast('ขั้นที่ 1: กำลังทำภาพด้วย Nano Banana…');
   const fr=await api.genImage({prompt:d.image_prompt_en,image_path:r.image_path||null,aspect:'9:16'});
@@ -1544,6 +1550,12 @@ Lip Sync – เสียงทั้งหมดต้องเป็นเส�
 “มึงว่าเงิน 1 บาทจะซื้ออะไรได้บ้างวะ ลูกอมยังไม่ได้เลย แต่กูกำลังจะบอกว่า 1 บาทมันยังมีค่ากว่าที่มึงคิด”
 NO TEXT, NO SUBTITLES, NO CAPTIONS, NO TITLE, NO LOGO, NO WATERMARK, NO LETTERS, NO WORDS, NO NUMBERS, NO TYPOGRAPHY, NO ON-SCREEN TEXT, NO BACKGROUND TEXT, NO READABLE TEXT OF ANY KIND.`;
 const STYLES=[
+  {id:'reveal',label:'เปิดตัวจากความมืด',desc:'ฮุกแบบ Reveal: กล้องเลื่อนเข้าหา สินค้าค่อยสว่างขึ้น ดูแพง',brief:'Reveal hook, dark luxury cinematic: the camera dollies in from darkness as the product lights up, glossy reflections, then one real feature in action.',
+   demo:()=>'' },
+  {id:'beforeafter',label:'ก่อน / หลังใช้',desc:'ครึ่งแรกธรรมดา แล้วสินค้าเข้ามาทำให้ดีขึ้น (ไม่ใช่ก่อน-หลังผิวหน้า)',brief:'Before/After hook: the first half shows the plain or messy situation, then the product switches on or is used and the scene clearly improves. Never a skin before-after.',
+   demo:()=>'' },
+  {id:'curiosity',label:'ทายสิ นี่คืออะไร',desc:'เปิดด้วยมาโครที่ยังไม่รู้ว่าคืออะไร แล้วเฉลยเป็นสินค้า',brief:'Curiosity hook: an extreme macro of an unrecognisable detail, the camera pulls back to reveal the whole product, then it is used once.',
+   demo:()=>'' },
   {id:'mascot',label:'สินค้าพูดได้',desc:'ตัวสินค้ากลายเป็นการ์ตูนมีหน้าตา แขนขา พูดชวนซื้อ',brief:'The product itself becomes a cute 3D animated character with an expressive face and tiny arms, talking to camera and showing off its main benefit.',
    demo:(n,l)=>`Cute 3D animated character: the ${l} comes to life with big expressive eyes and tiny arms, standing on a glossy pastel stage. It waves at the camera, spins to show its label, then proudly points to itself as sparkles burst around it. Soft studio lighting, shallow depth of field, smooth slow push-in, vertical 9:16.`},
   {id:'body',label:'การ์ตูนอวัยวะ (ฟัน ผิว ผม)',desc:'ส่วนของร่างกายที่สินค้าช่วย เช่น ยาสีฟัน → ฟันพูดได้ จากเศร้าเป็นยิ้ม',brief:'Anthropomorphic cartoon of the body part or everyday problem the product helps (e.g. a tooth for toothpaste, a hair strand for shampoo, a skin cell for cream), going from worried to happy when the product appears.',
@@ -1574,8 +1586,8 @@ const STYLES=[
 ];
 const styleReq=id=>{const s=STYLES.find(x=>x.id===id);return {id,label:s.label,brief:s.brief,...(s.tpl?{template_image:s.tpl.image,template_video:s.tpl.video}:{})}};
 const twoStep=d=>!!(d&&d.image_prompt_en);
-const flowText=d=>twoStep(d)?`Make this in 2 steps.\n\nStep 1: create a vertical 9:16 photo with Nano Banana. The attached product photo is <<<image_1>>>.\n${d.image_prompt_en}\n\nStep 2: animate that photo into an ${C.dur}-second vertical 9:16 video with sound:\n${d.prompt_en}`:d.prompt_en;
-const C={styles:new Set(['mascot','body']),voice:'th',dur:8,imgs:[],result:null,busy:false};
+const flowText=d=>twoStep(d)?`Make this in 2 steps.\n\nStep 1: create a vertical 9:16 photo with Nano Banana. The attached product photo is <<<image_1>>>.\n${d.image_prompt_en}\n\nStep 2: animate that photo into an ${C.dur}-second vertical 9:16 video with sound:\n${d.prompt_en}`+(d.negative_prompt?`\n\nAvoid: ${d.negative_prompt}`:''):d.prompt_en+(d.negative_prompt?`\n\nAvoid: ${d.negative_prompt}`:'');
+const C={styles:new Set(['reveal','mascot']),voice:'real',dur:8,imgs:[],result:null,busy:false};
 function demoIdeas(b,imgUrl){
   let name='';try{const u=new URL(b.url);const seg=decodeURIComponent(u.pathname.split('/').filter(Boolean).pop()||'');name=seg.replace(/-i\.\d+\.\d+$/,'').replace(/[-_]+/g,' ').trim();if(/^\d+$/.test(name)||name.length<4)name=''}catch(_){}
   const notes=(b.notes||'').trim();if(!name)name=notes.split(/[\n,.]/)[0].slice(0,60)||'สินค้าตัวอย่าง';
@@ -1590,10 +1602,24 @@ function demoIdeas(b,imgUrl){
           image_prompt_en:S0.tpl.image.replace(/holding out a large, heavy Thai 1 Baht coin\. The coin is clearly detailed, showing the embossed spires of Wat Phra Kaew and the text 'ประเทศไทย' and '๑ บาท' in Thai/,`holding out the product "${name.slice(0,40)}" exactly as in the reference photo, label facing the viewer`).replace('the woman and the coin','the woman and the product'),
           prompt_en:S0.tpl.video.replace(/Context \/ Situation – .*/,`Context / Situation – กำลังหยอกคนดูเรื่องราคา ก่อนหักมุมโชว์ ${name.slice(0,40)} ในมือ`).replace(/“.*”/,`“${say}”`),
           dialogue_th:say,caption_th:`ยายโหนตึกมาบอก ${name.slice(0,50)} ${price?'ราคา '+price+' บาท ':''}กดตะกร้าด้านล่างเลย`,hashtags:['tiktokshop','ยายรีวิว','ของดีบอกต่อ','ปักตะกร้า']}}
-      let pr=S0.demo(name,`product "${name.slice(0,40)}"`);
-      pr+=b.voice==='th'?` Dialogue (Thai): "${line[i%line.length]}". Audio: upbeat light music, soft whoosh sound effects.`:' Audio: upbeat instrumental music and playful sound effects, no speech.';
-      return {style:st.id,title_th:S0.label+' · '+name.slice(0,24),explain_th:`(ตัวอย่างจากโหมดทดลอง) คลิป ${b.duration||8} วินาทีแนว${S0.label}: ${S0.desc} ระบบจริงจะให้ AI เขียนจากข้อมูลสินค้าจริง`,
-        prompt_en:pr,dialogue_th:b.voice==='th'?line[i%line.length]:'',caption_th:`${name.slice(0,60)} ${price?'ราคา '+price+' บาท ':''}ของดีที่อยากบอกต่อ กดตะกร้าด้านล่างได้เลย`,hashtags:['tiktokshop','ของดีบอกต่อ','รีวิว','ปักตะกร้า']}})};
+      const hook={reveal:'reveal',beforeafter:'before_after',curiosity:'curiosity',unbox:'unboxing',pov:'pov',problem:'problem',demo:'asmr'}[st.id]||'reveal';
+      const kw=name.split(' ').slice(0,3).join(' ');const P=`the product "${name.slice(0,40)}"`;
+      const look=S0.demo(name,P)||S0.brief;
+      const vo=b.voice==='real'?`${kw} ตัวนี้ใครยังไม่มีต้องดู ${notes?notes.split(/[\n,]/)[0].slice(0,40)+' ':''}ใช้ง่ายมาก กดตะกร้าเหลืองด้านล่างได้เลย`:'';
+      const say=b.voice==='ai'?line[i%line.length]:'';
+      const pr=[`[FORMAT] Vertical 9:16 product video, ${b.duration||8} seconds, ${S0.label==='โฆษณาหรู'||st.id==='reveal'?'dark luxury cinematic':'clean bright'} look.`,
+        `[SUBJECT] ${P}, exactly as in the reference photos.`,`[SETTING] A clean, brand-free studio set.`,
+        `[ACTION + TIMELINE] ${look.replace(/,? ?vertical 9:16\.?$/i,'.')}`.replace(/\s+/g,' '),
+        `[CAMERA] Slow dolly-in, shallow depth of field.`,`[LIGHT] Soft key light with a thin rim light.`,
+        b.voice==='ai'?`[AUDIO] Dialogue (Thai): "${say}". Ambient product sounds only, no music with lyrics.`:`[AUDIO] Ambient sound only: soft product sounds, room tone. No dialogue, no voiceover, no narration, no music with lyrics.`,
+        `[LOCK] Keep the product's shape, color, size, parts and count exactly as in the reference images.`,
+        `[CLEAN] No text, no subtitles, no captions, no logos, no brand badges, no watermark. Keep the lower 25% and right edge of the frame free of important detail.`].join('\n');
+      return {style:st.id,title_th:S0.label+' · '+name.slice(0,24),explain_th:`(ตัวอย่างจากโหมดทดลอง) คลิป AI ${b.duration||8} วิ ใช้เป็นช็อตฮุกและโชว์สินค้า แล้วถ่ายมือหรือหน้าคนจริงต่อท้ายตอนสาธิตและชวนกดตะกร้า`,
+        hook_type:hook,keyword_th:kw,on_screen_th:[`${kw} ต้องมี`,price?`แค่ ${price} บาท`:'ดูให้จบ'],voiceover_th:vo,dialogue_th:say,
+        negative_prompt:'text, subtitles, captions, logos, brand badges, watermark, extra products, duplicated product, distorted product, warped hands, extra fingers, blurry product, flicker, still image, slideshow',
+        flow_mode:b.image_paths?.length?'ingredients':'text',cover_text_th:`${kw} ต้องมี`,
+        compliance_flags:b.voice==='ai'?[{where:'เสียง',text:'AI พูดในคลิป',fix:'TikTok Shop อาจไม่อนุญาตเสียง AI ในคลิปขายของ ใช้คนจริงพากย์จะปลอดภัยกว่า'}]:[],
+        prompt_en:pr,caption_th:`${kw} ${price?'ราคา '+price+' บาท ':''}ใช้ง่าย เหมาะกับทุกบ้าน กดตะกร้าด้านล่างได้เลย`,hashtags:['tiktokshop','ของดีบอกต่อ',kw.replace(/\s+/g,''),'ปักตะกร้า']}})};
 }
 function copyText(t,msg){const done=()=>toast(msg||'คัดลอกแล้ว','ok');
   try{navigator.clipboard.writeText(t).then(done,()=>fallback())}catch(_){fallback()}
@@ -1635,23 +1661,32 @@ async function renderIdeas(){
     ${img?'':'<p class="hint" style="margin-top:8px">ไม่มีรูปสินค้า คลิปจะวาดสินค้าจากคำบรรยาย อัปรูปเพื่อให้หน้าตาตรงของจริง</p>'}</div></div>`;
   $('#cIdeas').innerHTML=`<div class="toolbar" style="margin-top:16px"><h3 style="font-weight:500;font-size:15px">prompt ที่ได้</h3><span class="hint">แก้ prompt ได้ก่อนกดเจน</span><span style="margin-left:auto;display:flex;gap:6px"><button class="btn btn-gh btn-sm" id="cAllVeo">เจนด้วย ${engineName()} ทุกแนว</button></span></div>`+
     r.ideas.map((d,i)=>{const st=STYLES.find(x=>x.id===d.style);const cap=(d.caption_th||'')+(d.hashtags?.length?'\n'+d.hashtags.map(h=>'#'+String(h).replace(/^#/,'')).join(' '):'');
-      return `<article class="idea" data-i="${i}"><div class="hd"><span class="pill info">${esc(st?.label||d.style)}</span><h4>${esc(d.title_th||'')}</h4></div>
+      const HK={before_after:'ก่อน/หลัง',asmr:'ASMR',reveal:'เปิดตัว',problem:'ปัญหาก่อน',curiosity:'ชวนสงสัย',price_shock:'ราคาช็อก',pov:'POV',unboxing:'แกะกล่อง'};
+      const FM={ingredients:'Ingredients to Video (แนบรูปสินค้า)',frames_first:'Frames to Video (รูปสินค้าเป็นเฟรมแรก)',text:'Text to Video'};
+      return `<article class="idea" data-i="${i}"><div class="hd"><span class="pill info">${esc(st?.label||d.style)}</span>${d.hook_type?`<span class="pill mut">ฮุก: ${esc(HK[d.hook_type]||d.hook_type)}</span>`:''}<h4>${esc(d.title_th||'')}</h4></div>
         <p class="hint" style="color:var(--tx2)">${esc(d.explain_th||'')}</p>
         ${twoStep(d)?`<label class="hint" style="display:block;margin:8px 0 4px">ขั้นที่ 1 · prompt ภาพ (Nano Banana) ใช้รูปสินค้าแทน &lt;&lt;&lt;image_1&gt;&gt;&gt;</label>
         <textarea class="inp" rows="6" data-ip="${i}" aria-label="prompt ภาพ">${esc(d.image_prompt_en)}</textarea>
         <label class="hint" style="display:block;margin:10px 0 4px">ขั้นที่ 2 · prompt คลิป (เอาภาพจากขั้นที่ 1 มาทำคลิป)</label>`:''}
         <textarea class="inp" rows="${twoStep(d)?10:6}" data-pr="${i}" aria-label="prompt คลิป">${esc(d.prompt_en)}</textarea>
-        ${d.dialogue_th?`<div class="say">บทพูด: “${esc(d.dialogue_th)}”</div>`:''}
+        ${d.negative_prompt?`<details><summary>Negative prompt (ใส่ช่อง negative ใน Flow ถ้ามี)</summary><textarea class="inp" rows="3" data-ng="${i}" aria-label="negative prompt" style="margin-top:6px">${esc(d.negative_prompt)}</textarea></details>`:''}
+        <div class="kv">${d.keyword_th?`<b>คีย์เวิร์ด</b><span>${esc(d.keyword_th)}</span>`:''}${d.flow_mode?`<b>โหมด Flow</b><span>${esc(FM[d.flow_mode]||d.flow_mode)}</span>`:''}${(d.on_screen_th||[]).length?`<b>ข้อความบนจอ</b><span>${d.on_screen_th.map(esc).join(' · ')}</span>`:''}${d.cover_text_th?`<b>ปกคลิป</b><span>${esc(d.cover_text_th)}</span>`:''}</div>
+        ${d.voiceover_th?`<div class="say">สคริปต์ให้คนจริงพากย์: “${esc(d.voiceover_th)}”</div>`:''}
+        ${d.dialogue_th?`<div class="say">บทพูดในคลิป: “${esc(d.dialogue_th)}”</div>`:''}
+        ${(d.compliance_flags||[]).map(f=>`<div class="flag">⚠ ${esc(f.where||'')}: ${esc(f.text||'')}${f.fix?` → ${esc(f.fix)}`:''}</div>`).join('')}
         <div class="capx">${esc(cap)}</div>
         <div class="ac"><a class="btn btn-pri btn-sm" href="${esc(CONFIG.flowUrl)}" target="_blank" rel="noopener" data-flow="${i}">คัดลอก + เปิด Flow ↗</a>
           <button class="btn btn-gh btn-sm" data-veo="${i}">เจนด้วย ${engineName()} ที่นี่</button>
           ${twoStep(d)?`<button class="btn btn-gh btn-sm" data-ci="${i}">คัดลอก prompt ภาพ</button>`:''}
           <button class="btn btn-gh btn-sm" data-cp="${i}">คัดลอก prompt${twoStep(d)?' คลิป':''}</button>
+          ${d.voiceover_th?`<button class="btn btn-gh btn-sm" data-cv="${i}">คัดลอกสคริปต์พากย์</button>`:''}
           <button class="btn btn-gh btn-sm" data-cc="${i}">คัดลอกแคปชั่น</button></div></article>`}).join('')+
-    `<p class="hint" style="margin-top:12px">คลิปที่ใช้คนจริงสร้างด้วย AI ระบบติดป้าย “สร้างด้วย AI” ให้เองตอนโพสต์ TikTok/YouTube ตามกติกาแพลตฟอร์ม แคปชั่นไม่ควรบอกว่าเป็นรีวิวจากลูกค้าจริง</p>`;
-  const cur=i=>{const ip=$(`[data-ip="${i}"]`);return {...r.ideas[i],prompt_en:$(`[data-pr="${i}"]`).value,...(ip?{image_prompt_en:ip.value}:{})}};
+    `<p class="hint" style="margin-top:12px">วิธีใช้ให้ได้ผล: ใช้คลิป AI เป็นช็อตฮุกและช็อตโชว์สินค้า แล้วถ่ายมือหรือหน้าคนจริงตอนสาธิตและชวนกดตะกร้า อัดเสียงคนจริงตามสคริปต์ ใส่ข้อความบนจอทีหลังใน CapCut (เว้นขอบล่าง 25% กับขอบขวา) เปิดป้าย AI-generated ตอนโพสต์</p><p class="hint" style="margin-top:6px">คลิปที่ใช้คนจริงสร้างด้วย AI ระบบติดป้าย “สร้างด้วย AI” ให้เองตอนโพสต์ TikTok/YouTube ตามกติกาแพลตฟอร์ม แคปชั่นไม่ควรบอกว่าเป็นรีวิวจากลูกค้าจริง</p>`;
+  const cur=i=>{const ip=$(`[data-ip="${i}"]`),ng=$(`[data-ng="${i}"]`);return {...r.ideas[i],prompt_en:$(`[data-pr="${i}"]`).value,...(ip?{image_prompt_en:ip.value}:{}),...(ng?{negative_prompt:ng.value}:{})}};
   $$('#cIdeas [data-pr]').forEach(t=>t.oninput=()=>{r.ideas[+t.dataset.pr].prompt_en=t.value});
   $$('#cIdeas [data-ip]').forEach(t=>t.oninput=()=>{r.ideas[+t.dataset.ip].image_prompt_en=t.value});
+  $$('#cIdeas [data-ng]').forEach(t=>t.oninput=()=>{r.ideas[+t.dataset.ng].negative_prompt=t.value});
+  $$('#cIdeas [data-cv]').forEach(b=>b.onclick=()=>copyText(r.ideas[+b.dataset.cv].voiceover_th,'คัดลอกสคริปต์พากย์แล้ว'));
   $$('#cIdeas [data-ci]').forEach(b=>b.onclick=()=>copyText(cur(+b.dataset.ci).image_prompt_en,'คัดลอก prompt ภาพแล้ว'));
   $$('#cIdeas [data-cp]').forEach(b=>b.onclick=()=>copyText(cur(+b.dataset.cp).prompt_en,'คัดลอก prompt แล้ว'));
   $$('#cIdeas [data-flow]').forEach(a=>a.onclick=()=>copyText(flowText(cur(+a.dataset.flow)),'คัดลอก prompt แล้ว วางใน Flow ได้เลย'));
