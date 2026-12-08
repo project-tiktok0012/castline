@@ -351,3 +351,28 @@ grant  execute on function public.has_feature(text,uuid) to service_role;
 
 -- ขั้นสุดท้าย: สมัครบนเว็บก่อน แล้วรัน = บัญชีเจ้าของ ปลดล็อกทุกอย่าง (เปลี่ยนชื่อเป็นของคุณ)
 -- update public.profiles set is_admin = true where username = 'tawan';
+
+-- ===================== Ayrshare (โพสต์ TikTok ผ่านบริการที่ผ่าน audit แล้ว) =====================
+-- คีย์ของบริการภายนอก: หน้าเว็บอ่าน/เขียนไม่ได้ (เปิด RLS ไม่มี policy) ใช้ผ่าน Edge Function เท่านั้น
+create table if not exists public.integration_secrets (
+  user_id    uuid not null references public.profiles(id) on delete cascade,
+  provider   text not null check (provider in ('ayrshare')),
+  api_key    text not null,
+  updated_at timestamptz not null default now(),
+  primary key (user_id, provider)
+);
+alter table public.integration_secrets enable row level security;
+
+-- ===================== แนวคลิปมาแรงรายสัปดาห์ (ฟังก์ชัน trends เขียน ทุกคนที่ล็อกอินอ่านได้) =====================
+create table if not exists public.trend_styles (
+  id         uuid primary key default gen_random_uuid(),
+  week       text not null,
+  source     text not null check (source in ('creative_center','ai_only')),
+  summary_th text,
+  styles     jsonb not null default '[]'::jsonb,
+  raw        jsonb,
+  created_at timestamptz not null default now()
+);
+alter table public.trend_styles enable row level security;
+drop policy if exists "read trends" on public.trend_styles;
+create policy "read trends" on public.trend_styles for select to authenticated using (true);

@@ -205,7 +205,43 @@ async function tiktokUpload(url: string, uploadUrl: string, video: Media, size: 
   }
 }
 
+// ---------- TikTok ผ่าน Ayrshare (บริการที่ผ่าน audit แล้ว) ----------
+const VIS: Record<string, string> = { PUBLIC_TO_EVERYONE: "public", SELF_ONLY: "private", FOLLOWER_OF_CREATOR: "followers", MUTUAL_FOLLOW_FRIENDS: "friends" };
+async function publishAyrshare(ctx: Ctx): Promise<Outcome> {
+  const { data: k } = await ctx.db.from("integration_secrets").select("api_key").eq("user_id", ctx.post.user_id).eq("provider", "ayrshare").maybeSingle();
+  if (!k?.api_key) throw new PlatformError("ยังไม่ได้ใส่ Ayrshare API Key (หน้า ช่องที่เชื่อม > TikTok ผ่าน Ayrshare)");
+  const o = opt(ctx, "tiktok");
+  const video = videoOf(ctx), images = imagesOf(ctx);
+  if (!video && !images.length) throw new PlatformError("TikTok: ต้องมีคลิป (หรือรูป)");
+  const mediaUrls = video ? [await signedUrl(ctx, video.path)] : await Promise.all(images.slice(0, 35).map((m) => signedUrl(ctx, m.path)));
+  const pk = ctx.secret.access_token && ctx.secret.access_token !== "primary" ? ctx.secret.access_token : null;
+  const body = {
+    post: captionFor(ctx, "tiktok").slice(0, 2200), platforms: ["tiktok"], mediaUrls, isVideo: !!video,
+    idempotencyKey: ctx.target.id,
+    tikTokOptions: {
+      draft: o.mode === "inbox",
+      visibility: VIS[o.privacy_level] ?? "public",
+      disableComments: !!o.disable_comment, disableDuet: !!o.disable_duet, disableStitch: !!o.disable_stitch,
+      isAIGenerated: !!o.is_aigc, isBrandedContent: !!o.brand_content, isBrandOrganic: !!o.brand_organic,
+    },
+  };
+  const res = await fetch("https://api.ayrshare.com/api/post", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${k.api_key}`, "Content-Type": "application/json", ...(pk ? { "Profile-Key": pk } : {}) },
+    body: JSON.stringify(body),
+  });
+  const j = await readJson(res);
+  const pid = (j.postIds ?? []).find((x: any) => x.platform === "tiktok");
+  if (!res.ok || j.status === "error" || pid?.status === "error") {
+    const m = j.errors?.[0]?.message ?? j.message ?? pid?.message ?? res.status;
+    throw new PlatformError(`Ayrshare/TikTok: ${m}`, { retry: res.status >= 500 || res.status === 429 });
+  }
+  const handle = ctx.acc.handle?.replace("@", "");
+  return { done: true, remote_id: j.id ?? pid?.idShare, remote_url: pid?.postUrl ?? (handle ? `https://www.tiktok.com/@${handle}` : "https://www.tiktok.com/") };
+}
+
 async function publishTiktok(ctx: Ctx): Promise<Outcome> {
+  if (ctx.acc.meta?.via === "ayrshare") return publishAyrshare(ctx);
   const token = await tiktokToken(ctx);
   const o = opt(ctx, "tiktok");
   const st = { ...ctx.target.state };

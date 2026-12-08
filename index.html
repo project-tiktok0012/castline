@@ -322,6 +322,9 @@ code{font-family:var(--f-mono);font-size:12px;background:var(--s3);border:1px so
 /* cart */
 .cart{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:22px;align-items:start}
 .sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ayr{display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px dashed var(--line2);border-radius:12px;padding:10px 12px;margin-top:10px}.ayr small{display:block;color:var(--tx3);font-size:12px;margin-top:2px}
+.sty-sum{grid-column:1/-1;margin:-4px 0 2px}
+.sty-h{grid-column:1/-1;font-size:12px;letter-spacing:.04em;color:var(--tx3);margin:10px 0 -2px}.sty-h:first-child{margin-top:0}
 .sty{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:11px 12px;border-radius:13px;border:1px solid var(--line2);background:var(--s1);transition:all .2s var(--ease);min-height:74px}
 .sty b{font-weight:500;font-size:13.5px}
 .sty span{font-size:11.8px;color:var(--mu);line-height:1.45}
@@ -681,6 +684,7 @@ a.btn{text-decoration:none}
         <div class="card"><h3>คลิปปักตะกร้าแบบเลือกเอง</h3><ol>
           <li>แปะลิงก์ เลือกแนว แล้วกด <b>เขียน prompt</b> AI เขียนตามสูตรคลิปปักตะกร้ามืออาชีพ: ฮุก 0-2 วิที่เห็นสินค้าทันที, ไทม์ไลน์ 0-8 วิ, กล้องท่าเดียว, ล็อกหน้าตาสินค้าให้ตรงรูป, ห้ามตัวหนังสือ/โลโก้ในคลิป, negative prompt, คีย์เวิร์ด, ข้อความบนจอ, ปกคลิป และเตือนคำต้องห้ามของ TikTok Shop</li>
           <li><b>เสียงพูด</b>: ค่าเริ่มต้นคือ “พากย์ในคลิปเลย” Flow/Veo พากย์ไทยให้จบในคลิป ถ้าอยากอัดเสียงเอง เลือก “สคริปต์ไปพากย์เอง” คลิปจะไม่มีเสียงพูดและได้สคริปต์ไปอัดทับ (หมายเหตุ: TikTok Shop บางตลาดไม่ให้ใช้เสียง AI ในคลิปขายของ ถ้าคลิปโดนจำกัดการมองเห็น ลองสลับเป็นเสียงคนจริง)</li>
+          <li><b>แนวคลิป</b> จัดเป็นหมวด: ฮุกยอดนิยม, โชว์สินค้า, คนและสัตว์, การ์ตูน, แนวไวรัล, เทมเพลตของคุณ และ <b>🔥 มาแรงสัปดาห์นี้</b> ที่ระบบดูแฮชแท็กและเพลงมาแรงในไทยจาก TikTok Creative Center แล้วให้ AI ของคุณ (fableai) คิดแนวใหม่ให้ทุกวันจันทร์ 08:00 เจ้าของระบบกด “อัปเดตเทรนด์ตอนนี้” ได้</li>
           <li>ใช้คลิป AI เป็นช็อตฮุกและโชว์สินค้า แล้วถ่ายมือหรือหน้าคนจริงตอนสาธิตและชวนกดตะกร้า ข้อความบนจอใส่ทีหลัง เว้นขอบล่าง 25% และขอบขวา</li>
           <li><b>คัดลอก + เปิด Flow</b>: คัดลอก prompt แล้วเปิด Google Flow ให้ วางแล้วเจนใน Flow (ใช้เครดิต Flow ของคุณ) ดาวน์โหลดคลิปมาอัปในหน้า สร้างโพสต์</li>
           <li><b>เจนด้วย Veo ที่นี่</b>: เจนในเว็บนี้เลย เสร็จแล้วไปที่หน้า <a class="link" href="#generate">เจนคลิป</a> กด “ใช้คลิปนี้โพสต์” ระบบใส่แคปชั่นและตั้ง TikTok เป็นร่างให้</li>
@@ -702,6 +706,11 @@ a.btn{text-decoration:none}
         <div class="card"><h3>บัญชีเจ้าของและสมาชิก</h3><ul>
           <li>บัญชีเจ้าของใช้ได้ทุกหน้า ทุกปุ่ม สมาชิกคนอื่นใช้ได้แค่ โพสต์ คิว ประวัติ และเชื่อมช่อง</li>
           <li>ปลดล็อกให้สมาชิกรายคนที่หน้า <a class="link" href="#members">สมาชิก</a> (เห็นเฉพาะเจ้าของ): เจนคลิป, คลิปปักตะกร้า, ⚡ เจนแล้วส่งเลย, Flow บน Mac</li></ul></div>
+        <div class="card"><h3>โพสต์ TikTok แบบสาธารณะผ่าน Ayrshare</h3><ol>
+          <li>สมัคร Ayrshare แล้วไปที่ Social Accounts เชื่อม TikTok (ใช้หลายบัญชี: สร้าง User Profile ละ 1 บัญชี)</li>
+          <li>หน้า <a class="link" href="#accounts">ช่องที่เชื่อม</a> การ์ด TikTok กด <b>+ เชื่อมผ่าน Ayrshare</b> วาง API Key (ครั้งเดียว) และ Profile Key ของบัญชีนั้น (เว้นว่าง = บัญชีหลัก)</li>
+          <li>ตอนโพสต์ เลือกบัญชีที่มีคำว่า “ผ่าน Ayrshare” แล้วตั้งค่าใครดูได้ตามจริง โพสต์สาธารณะได้ทันที ประมาณ 15 คลิปต่อวันต่อบัญชี ตะกร้ายังต้องปักในแอป (ใช้โหมดส่งเป็นร่าง)</li>
+          <li>ถ้าทดลองใช้ฟรี อย่าลืมยกเลิกในหน้า Ayrshare ก่อนวันตัดเงิน</li></ol></div>
         <div class="card"><h3>ข้อจำกัดที่ควรรู้</h3><ul>
           <li>TikTok ที่ยังไม่ผ่าน audit โพสต์ตรงได้แค่ “เฉพาะฉัน” (โหมดส่งร่างไม่ติดข้อนี้)</li>
           <li>YouTube ที่โปรเจกต์ยังไม่ผ่าน verify คลิปจะขึ้นเป็นส่วนตัว</li>
@@ -744,7 +753,7 @@ a.btn{text-decoration:none}
    ใส่ 2 ค่าจาก Supabase > Project Settings > API เพื่อเปิดระบบจริง
    ถ้าเว้นว่าง หน้าเว็บจะทำงานใน "โหมดทดลอง" (ข้อมูลอยู่ในเบราว์เซอร์นี้ ไม่โพสต์จริง) */
 /* เปลี่ยนเลขนี้ทุกครั้งที่อัปเดตเว็บ: ปี.เดือน.วัน-ครั้งที่ */
-const APP_VERSION = "2026.12.08-7";
+const APP_VERSION = "2026.12.08-8";
 const CONFIG = {
   supabaseUrl: "https://znyrukwmmpebzbhgmahj.supabase.co",
   supabaseAnonKey: "sb_publishable_Eg6SeDXQlUO5NV8U2TZdYg_bIQgt6i1",
@@ -890,6 +899,9 @@ function SupaAPI(){
     async genModels(){await ready;try{const{data}=await sb.functions.invoke('generate',{body:{action:'models'}});if(data?.models?.length)return data.models}catch(_){}return CONFIG.veoModels},
     async genStart(o){await ready;const{data,error}=await sb.functions.invoke('generate',{body:{action:'start',...o}});if(data?.error)fail(data);if(error)fail(await error.context?.json?.().catch(()=>null)||error);return data},
     async genCheck(id){await ready;const{data}=await sb.functions.invoke('generate',{body:{action:'check',id}});return data},
+    async ayr(action,o={}){await ready;const{data,error}=await sb.functions.invoke('ayrshare',{body:{action,...o}});if(data?.error)fail(data);if(error)fail(await error.context?.json?.().catch(()=>null)||error);return data},
+    async trends(){await ready;const{data,error}=await sb.from('trend_styles').select('week,source,summary_th,styles,created_at').order('created_at',{ascending:false}).limit(1);if(error)return null;return data?.[0]||null},
+    async trendsRefresh(){await ready;const{data,error}=await sb.functions.invoke('trends',{body:{action:'refresh'}});if(data?.error)fail(data);if(error)fail(await error.context?.json?.().catch(()=>null)||error);return data},
     async genImage(o){await ready;const{data,error}=await sb.functions.invoke('generate',{body:{action:'image',...o}});if(data?.error)fail(data);if(error)fail(await error.context?.json?.().catch(()=>null)||error);return data},
     async generations(){await ready;const{data,error}=await sb.from('generations').select('*').order('created_at',{ascending:false}).limit(40);if(error)fail(error);return data},
     async mediaUrl(path){if(thumbCache.has(path))return thumbCache.get(path);await ready;const{data}=await sb.storage.from('media').createSignedUrl(path,3600);const u=data?.signedUrl||null;thumbCache.set(path,u);return u},
@@ -965,7 +977,7 @@ function DemoAPI(){
             else{const a=(u.accounts||[]).find(x=>x.id===t.account_id);t.status='published';t.stage='published';t.published_at=new Date().toISOString();
               t.remote_url=t.platform==='youtube'?'https://youtube.com/':t.platform==='tiktok'?'https://www.tiktok.com/':t.platform==='instagram'?'https://www.instagram.com/':'https://www.facebook.com/';
               if(t.platform==='tiktok'&&p.options?.tiktok?.mode==='inbox'){t.note='ส่งเข้า inbox ของแอป TikTok แล้ว เปิดแอปเพื่อปักตะกร้าแล้วกดโพสต์';t.remote_url=null}
-              else if(t.platform==='tiktok'&&!CONFIG.tiktokAudited)t.note='ลงเป็น “เฉพาะฉัน” (แอปยังไม่ผ่าน audit)';
+              else if(t.platform==='tiktok'&&!CONFIG.tiktokAudited&&a?.meta?.via!=='ayrshare')t.note='ลงเป็น “เฉพาะฉัน” (แอปยังไม่ผ่าน audit)';
               if(t.platform==='youtube'&&!CONFIG.youtubeAudited)t.note='คลิปเป็น “ส่วนตัว” (โปรเจกต์ยังไม่ผ่าน audit)';
               a&&0}
             changed=true;
@@ -1016,6 +1028,18 @@ function DemoAPI(){
     async aiSet(o){const a=store.get('castline_ai',{});const n={...a,...o,api_key:o.api_key||a.api_key};store.set('castline_ai',n);return this.aiGet()},
     async genModels(){return CONFIG.veoModels},
     async genImage(o){await new Promise(r=>setTimeout(r,700));return {image_path:o.image_path||null}},
+    async ayr(action,o={}){await new Promise(r=>setTimeout(r,500));const k=store.get('castline_demo_ayr',null);
+      if(action==='status')return {has_key:!!k,key_hint:k?'••••'+k.slice(-4):null};
+      if(action==='save_key'){if(String(o.api_key||'').length<10)throw new Error('API Key ไม่ถูกต้อง');store.set('castline_demo_ayr',o.api_key);return {has_key:true,key_hint:'••••'+o.api_key.slice(-4)}}
+      if(action==='remove_key'){store.set('castline_demo_ayr',null);return {has_key:false}}
+      if(action==='add_profile'){if(!k)throw new Error('ใส่ Ayrshare API Key ก่อน');const d=db();const u=cur(d);const n=(u.accounts||[]).filter(a=>a.meta?.via==='ayrshare').length+1;
+        const a={id:uid(),platform:'tiktok',external_id:'ayrshare:'+uid(),name:o.title||('TikTok ผ่าน Ayrshare '+n),handle:'@shop_'+n,avatar_url:null,color:'#ff2e63',meta:{via:'ayrshare'},status:'active',connected_at:new Date().toISOString()};
+        u.accounts.push(a);save(d);return {account:a}}},
+    async trends(){return {week:'2026-W50',source:'creative_center',summary_th:'(ตัวอย่างโหมดทดลอง) สัปดาห์นี้คลิปสั้นแนวเล่าเรื่องจังหวะเร็ว เพลงสนุก และมุกตลกในออฟฟิศมาแรง ระบบจริงจะดึงแฮชแท็กและเพลงมาแรงในไทยจาก TikTok Creative Center แล้วให้ AI คิดแนวใหม่ทุกวันจันทร์',
+      styles:[{id:'t_office',label:'มุกออฟฟิศ',desc:'เพื่อนร่วมงานแอบใช้สินค้า แล้วทุกคนหันมามอง',brief:'Office comedy: a fictional coworker secretly uses the product at their desk, the whole office turns to look, quick comedic beats.',why_th:'แฮชแท็กมุกออฟฟิศมาแรง',trend_refs:['#ออฟฟิศ']},
+        {id:'t_dance',label:'เต้นสั้นตามบีต',desc:'มือถือสินค้าขยับตามบีต 3 จังหวะ',brief:'Beat-synced hand choreography: hands present the product in three crisp moves on the beat, clean colourful backdrop.',why_th:'คลิปเต้นสั้นตามเพลงฮิต',trend_refs:['#เต้น']},
+        {id:'t_rate',label:'ให้คะแนนแบบจริงจัง',desc:'ทำหน้าจริงจังให้คะแนนสินค้าเป็นข้อๆ',brief:'Serious rating format: a fictional reviewer with a deadpan face checks the product point by point, ends with a satisfied nod.',why_th:'แนวรีวิวให้คะแนนกำลังฮิต',trend_refs:['#รีวิว']}]}},
+    async trendsRefresh(){await new Promise(r=>setTimeout(r,1200));return this.trends()},
     async genStart(o){const d=db();const u=cur(d);u.gens=u.gens||[];
       if(u.gens.filter(g=>g.status==='running').length>=3)throw new Error('มีคลิปกำลังเจนอยู่ 3 คลิปแล้ว รอให้เสร็จก่อน');
       const g={id:uid(),meta:o.meta||{},image_path:o.image_path||null,prompt:o.prompt,negative:o.negative||null,model:o.model,aspect:o.aspect,resolution:o.resolution,duration:o.duration,status:'running',created_at:new Date().toISOString(),est_usd:o.est_usd};
@@ -1096,6 +1120,7 @@ let ME=null, ACCS=[], POSTS=[];
 const S={aiClip:false,sel:new Set(),media:[],caption:'',split:false,caps:{},ytTitle:'',capTab:'all',pvTab:null,when:'now',at:'',
   opt:{facebook:{format:'reel'},instagram:{format:'reel',share_to_feed:true},tiktok:{mode:'direct',privacy_level:'',disable_comment:false,disable_duet:false,disable_stitch:false,disclose:false,brand_organic:false,brand_content:false,is_aigc:false},youtube:{format:'short',privacy:'public',made_for_kids:null,tags:''}}};
 const selAccs=()=>ACCS.filter(a=>S.sel.has(a.id));
+const ttPublicOk=()=>{if(CONFIG.tiktokAudited)return true;const t=selAccs().filter(a=>a.platform==='tiktok');return t.length>0&&t.every(a=>a.meta?.via==='ayrshare')};
 const selPlatforms=()=>ORDER.filter(p=>selAccs().some(a=>a.platform===p));
 const capFor=p=>S.split&&S.caps[p]!=null?S.caps[p]:S.caption;
 const video=()=>S.media.find(m=>m.kind==='video');
@@ -1134,7 +1159,7 @@ function handleHash(){
   $$('.nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.view===v)||a.dataset.view===v&&a.setAttribute('aria-current','page'));
   $$('.nav a').forEach(a=>a.dataset.view===v0?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(qs){const q=new URLSearchParams(qs);if(q.get('connected')){toast(`เชื่อมสำเร็จ ${q.get('connected')} ช่อง`,'ok');refreshAccounts()}if(q.get('error'))toast('เชื่อมไม่สำเร็จ: '+q.get('error'),'bad');history.replaceState(null,'','#'+v)}
-  if(v==='generate')renderGen();if(v==='cart'){renderCart();renderAuto()}if(v==='queue')renderQueue();if(v==='history')renderHistory();if(v==='accounts')renderAccounts();if(v==='setup'){renderSetup();renderAi()}if(v==='members')renderMembers();if(v==='cart'||v==='generate'){drawEngine();if(has('flow'))flowPing()}
+  if(v==='compose'&&ME)renderCompose();if(v==='generate')renderGen();if(v==='cart'){renderCart();renderAuto()}if(v==='queue')renderQueue();if(v==='history')renderHistory();if(v==='accounts')renderAccounts();if(v==='setup'){renderSetup();renderAi()}if(v==='members')renderMembers();if(v==='cart'||v==='generate'){drawEngine();if(has('flow'))flowPing()}
   window.scrollTo({top:0});
 }
 addEventListener('hashchange',handleHash);
@@ -1234,7 +1259,7 @@ function renderOptions(){
       <div>${tg('tiktok.disclose',o.tiktok.disclose,'เปิดเผยว่าเป็นเนื้อหาเชิงพาณิชย์')}
         ${o.tiktok.disclose?`<div class="checks" style="margin-top:10px;padding-left:46px">${tg('tiktok.brand_organic',o.tiktok.brand_organic,'แบรนด์ของฉันเอง')}${tg('tiktok.brand_content',o.tiktok.brand_content,'มีผู้สนับสนุน (Branded content)')}</div>
         <p class="hint" style="padding-left:46px;margin-top:6px">${o.tiktok.brand_content?'โพสต์จะติดป้าย “Paid partnership” · เนื้อหามีผู้สนับสนุนตั้งเป็น “เฉพาะฉัน” ไม่ได้':o.tiktok.brand_organic?'โพสต์จะติดป้าย “Promotional content”':'เลือกอย่างน้อย 1 ข้อ'}</p>`:''}</div>
-      ${!CONFIG.tiktokAudited?'<div class="note"><b>แอป TikTok ยังไม่ผ่าน audit:</b> TikTok บังคับให้โพสต์เป็น “เฉพาะฉัน” และบัญชีต้องตั้งเป็นส่วนตัวตอนโพสต์ หลังผ่าน audit จะเลือกได้ตามจริง</div>':''}
+      ${!ttPublicOk()?'<div class="note"><b>แอป TikTok ยังไม่ผ่าน audit:</b> TikTok บังคับให้โพสต์เป็น “เฉพาะฉัน” และบัญชีต้องตั้งเป็นส่วนตัวตอนโพสต์ หลังผ่าน audit จะเลือกได้ตามจริง</div>':''}
       <p class="hint">เมื่อกดโพสต์ ถือว่าคุณยอมรับ <a class="link" href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Music Usage Confirmation</a>${o.tiktok.brand_content?' และ <a class="link" href="https://www.tiktok.com/legal/page/global/bc-policy/en" target="_blank" rel="noopener">Branded Content Policy</a>':''} ของ TikTok · หลังโพสต์อาจใช้เวลาสักครู่กว่าจะขึ้นในโปรไฟล์</p>`},
     youtube:()=>`<div class="row2"><div><div class="lbl" style="margin-bottom:8px">รูปแบบ</div>${seg('youtube.format',o.youtube.format,[['short','Shorts'],['video','วิดีโอปกติ']])}</div>
         <div><div class="lbl" style="margin-bottom:8px">การมองเห็น</div>${seg('youtube.privacy',o.youtube.privacy,[['public','สาธารณะ'],['unlisted','ไม่เป็นสาธารณะ'],['private','ส่วนตัว']])}</div></div>
@@ -1283,7 +1308,7 @@ function validate(){
       if(v&&v.duration>600)e.push('คลิปยาวเกิน 10 นาที');
       if(S.opt.tiktok.disclose&&!S.opt.tiktok.brand_organic&&!S.opt.tiktok.brand_content)e.push('เลือกประเภทเนื้อหาเชิงพาณิชย์อย่างน้อย 1 ข้อ');
       if(S.opt.tiktok.brand_content&&S.opt.tiktok.privacy_level==='SELF_ONLY')e.push('เนื้อหามีผู้สนับสนุนตั้งเป็น “เฉพาะฉัน” ไม่ได้');
-      if(!inbox&&!CONFIG.tiktokAudited)w.push('จะลงเป็น “เฉพาะฉัน” จนกว่าแอปจะผ่าน audit');
+      if(!inbox&&!ttPublicOk())w.push('จะลงเป็น “เฉพาะฉัน” จนกว่าแอปจะผ่าน audit');
     }
     if(p==='youtube'){
       if(!v)e.push('YouTube ต้องมีคลิป 1 คลิป');
@@ -1428,14 +1453,30 @@ function renderAccounts(){
   $('#pgrid').innerHTML=ORDER.map(p=>{const list=ACCS.filter(a=>a.platform===p);const btn=p==='instagram'?'เชื่อมผ่าน Meta':`เชื่อม ${P[p].name}`;
     return `<section class="pcard"><div class="hd">${picon(p,'lg')}<div><h3>${P[p].name}</h3><p>${list.length?list.length+' '+P[p].unit:'ยังไม่ได้เชื่อม'}</p></div><button class="btn btn-gh btn-sm" data-connect="${P[p].provider}">+ ${btn}</button></div>
       <p class="hint">${P[p].desc}${p==='facebook'||p==='instagram'?' · ล็อกอิน Meta ครั้งเดียวได้ทั้งเพจและ IG ที่ผูกไว้':''}</p>
-      <div class="alist">${list.map(a=>`<div class="arow">${avatar(a)}<div class="who"><b>${esc(a.name)}</b><small>${esc(a.handle||'')}${a.meta?.page_name&&p==='instagram'?' · ผ่านเพจ '+esc(a.meta.page_name):''}</small></div>
+      <div class="alist">${list.map(a=>`<div class="arow">${avatar(a)}<div class="who"><b>${esc(a.name)}</b><small>${esc(a.handle||'')}${a.meta?.page_name&&p==='instagram'?' · ผ่านเพจ '+esc(a.meta.page_name):''}${a.meta?.via==='ayrshare'?' · ผ่าน Ayrshare':''}</small></div>
         ${a.status==='active'?'<span class="pill ok"><i></i>ใช้งานได้</span>':`<button class="btn btn-gh btn-xs" data-connect="${P[p].provider}">เชื่อมใหม่</button>`}
         <button class="btn btn-gh btn-xs btn-dg" data-disc="${a.id}" aria-label="เลิกเชื่อม ${esc(a.name)}">เลิกเชื่อม</button></div>`).join('')||'<p class="hint" style="padding:6px 2px">กดปุ่มด้านบนเพื่อไปหน้ายินยอมของแพลตฟอร์ม</p>'}</div>
-      <div class="lim">${LIMITS[p]}</div></section>`}).join('');
+      ${p==='tiktok'?`<div class="ayr"><div><b>โพสต์สาธารณะผ่าน Ayrshare</b><small>Ayrshare ผ่านการตรวจกับ TikTok แล้ว โพสต์เป็นสาธารณะได้ทันที ผูก TikTok ในหน้า Ayrshare ก่อน แล้วกดปุ่มนี้</small></div><button class="btn btn-gh btn-sm" id="ayrBtn">+ เชื่อมผ่าน Ayrshare</button></div>`:''}
+      <div class="lim">${p==='tiktok'&&list.some(a=>a.meta?.via==='ayrshare')?'<b>บัญชีที่ผ่าน Ayrshare:</b> โพสต์สาธารณะได้ ประมาณ 15 คลิป/วัน/บัญชี · ตะกร้ายังต้องปักในแอป<br>':''}${LIMITS[p]}</div></section>`}).join('');
+  const ab=$('#ayrBtn');if(ab)ab.onclick=ayrConnect;
   $$('#pgrid [data-connect]').forEach(b=>b.onclick=()=>connect(b.dataset.connect));
   $$('#pgrid [data-disc]').forEach(b=>b.onclick=async()=>{const a=ACCS.find(x=>x.id===b.dataset.disc);if(!await confirmBox(`เลิกเชื่อม ${a.name}?`,'โทเคนของช่องนี้จะถูกลบ โพสต์ที่ตั้งเวลาไว้กับช่องนี้จะถูกยกเลิก','เลิกเชื่อม',true))return;
     try{await api.disconnect(a.id);S.sel.delete(a.id);await refreshAccounts();renderAccounts();toast('เลิกเชื่อมแล้ว')}catch(e){toast(e.message,'bad')}});
 }
+async function ayrConnect(){
+  let st={has_key:false};try{st=await api.ayr('status')}catch(e){return toast(e.message,'bad')}
+  modal(`<h3>เชื่อม TikTok ผ่าน Ayrshare</h3>
+    <ol class="mu" style="font-size:13px;margin:8px 0 12px 18px;display:grid;gap:4px"><li>ในหน้า Ayrshare ไปที่ Social Accounts แล้วเชื่อม TikTok</li><li>ถ้าใช้หลายบัญชี: สร้าง User Profile ละ 1 บัญชี TikTok แล้วคัดลอก Profile Key ของแต่ละอัน</li><li>คัดลอก API Key จากหน้า API Key ของ Ayrshare มาวางด้านล่าง (เก็บในระบบหลังบ้าน หน้าเว็บอ่านไม่ได้)</li></ol>
+    <div class="field"><label for="ayrKey">Ayrshare API Key ${st.has_key?`<span class="mu">(ใส่แล้ว ${esc(st.key_hint||'')} · เว้นว่างถ้าไม่เปลี่ยน)</span>`:''}</label><input class="inp" id="ayrKey" type="password" autocomplete="off" placeholder="${st.has_key?'ใส่แล้ว':'วาง API Key'}"></div>
+    <div class="field"><label for="ayrPk">Profile Key <span class="mu">(เว้นว่าง = บัญชีหลัก Primary Profile)</span></label><input class="inp" id="ayrPk" type="password" autocomplete="off"></div>
+    <div class="field"><label for="ayrTitle">ชื่อเรียก <span class="mu">(ไม่บังคับ)</span></label><input class="inp" id="ayrTitle" placeholder="เช่น ร้านหลัก"></div>
+    <div class="foot"><button class="btn btn-gh btn-sm" data-x>ยกเลิก</button><button class="btn btn-pri btn-sm" data-ok>เชื่อมบัญชี</button></div>`,(s,close)=>{
+    s.querySelector('[data-x]').onclick=close;
+    s.querySelector('[data-ok]').onclick=async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='กำลังเชื่อม…';
+      try{const k=s.querySelector('#ayrKey').value.trim();if(k)await api.ayr('save_key',{api_key:k});else if(!st.has_key)throw new Error('วาง Ayrshare API Key ก่อน');
+        const r=await api.ayr('add_profile',{profile_key:s.querySelector('#ayrPk').value.trim()||null,title:s.querySelector('#ayrTitle').value.trim()||null});
+        close();await refreshAccounts();renderAccounts();toast(`เชื่อม ${r.account?.name||'TikTok'} ผ่าน Ayrshare แล้ว`,'ok')}
+      catch(err){toast(err.message,'bad');b.disabled=false;b.textContent='เชื่อมบัญชี'}}})}
 async function connect(provider){
   try{
     const r=await api.connect(provider);if(r.redirect)return;
@@ -1587,6 +1628,29 @@ const STYLES=[
    brief:'Template style. A 70-year-old cheeky Thai grandma clinging to a Bangkok skyscraper ledge holds the product out to the camera and talks fast in casual Thai slang.',
    demo:()=>TPL_LEDGE_VID}
 ];
+/* แนวเพิ่มเติม (ธ.ค. 2026) */
+STYLES.push(
+  {id:'asmr',label:'ASMR เสียงสินค้า',desc:'มาโครใกล้ๆ เสียงคลิก เปิดฝา กด ไหล ชัดจนขนลุก',brief:'ASMR / satisfying hook: extreme macro shots of the product being opened, pressed, poured or clicked, crisp tactile product sounds are the star.'},
+  {id:'priceshock',label:'ราคาช็อก',desc:'สินค้าเต็มเฟรมพร้อมรีแอ็กชันว้าว ใช้ราคาจริงเท่านั้น',brief:'Price-shock hook: the product fills the frame in a bold hero shot with a quick zoom punch, built so the real price can be added later as on-screen text. Never invent a price.'},
+  {id:'compare',label:'เทียบขนาดให้เห็นจริง',desc:'วางคู่มือ เหรียญ ขวดน้ำ ให้รู้ขนาดจริงของสินค้า',brief:'Scale proof: hands place the product next to everyday objects (palm, phone, water bottle) to show its true size, then use it once.'},
+  {id:'satisfy',label:'ทำความสะอาดฟินๆ',desc:'คราบหาย พื้นวาว ของเป็นระเบียบ เห็นผลในไม่กี่วิ',brief:'Satisfying cleaning / organising: a messy or dirty surface becomes clean and neat in one smooth pass with the product, oddly satisfying pacing.'},
+  {id:'cooking',label:'เข้าครัวทำเมนูเร็ว',desc:'ใช้สินค้าทำอาหารหรือเครื่องดื่มเมนูเดียวจบใน 8 วิ',brief:'Fast kitchen recipe: overhead and close shots of one quick dish or drink made with the product, steam, sizzle and pour sounds.'},
+  {id:'explode',label:'แยกชิ้นส่วนลอยกลางอากาศ',desc:'สินค้าแตกตัวเป็นชิ้นส่วนลอย แล้วประกอบกลับ โชว์ของข้างใน',brief:'Exploded view: the product floats and separates into its real parts in mid-air, rotates, then snaps back together. Only show parts the product really has.'},
+  {id:'giant',label:'สินค้ายักษ์กลางเมือง',desc:'สินค้าขนาดยักษ์โผล่กลางถนนกรุงเทพฯ คนหยุดมอง (เทรนด์ FOOH)',brief:'FOOH (fake out of home) CGI: a giant version of the product appears in a busy Bangkok street or on a skyscraper, passers-by stop and look up, realistic phone-camera feel.'},
+  {id:'tiny',label:'คนจิ๋วบนสินค้า',desc:'คนตัวจิ๋วปีน ขัด ประกอบ หรือเที่ยวบนตัวสินค้า',brief:'Miniature world: tiny people work on or explore the product like a giant landscape (climbing, polishing, building), tilt-shift macro look.'},
+  {id:'pet',label:'น้องหมาแมวรีวิว',desc:'สัตว์เลี้ยงน่ารักมาเจอสินค้า รีแอ็กชันฮาๆ',brief:'Cute pet reaction: a dog or cat discovers the product at home, sniffs, plays or cuddles next to it, funny natural reaction.'},
+  {id:'grandma',label:'ยายรีวิวกวนๆ',desc:'คุณยายไทยวัย 70 ถือสินค้าพูดเร็วๆ กวนๆ ในบ้าน',brief:'A cheeky 70-year-old Thai grandma (fictional) in a cozy Thai home holds the product to camera and reviews it fast and funny, natural expressions.'},
+  {id:'street',label:'สัมภาษณ์ข้างทาง',desc:'นักข่าวสมมติยื่นไมค์ถามคนเดินถนนเกี่ยวกับสินค้า',brief:'Street interview format: a fictional host with a handheld mic stops a fictional passer-by on a Bangkok street, hands them the product, they try it and react.'},
+  {id:'transition',label:'วาร์ปเปลี่ยนลุค',desc:'จังหวะตบมือ/ปิดกล้องแล้วลุคเปลี่ยนทันที (แฟชั่น ความงาม ของแต่งบ้าน)',brief:'Transition trend: a quick hand-cover or snap transition, the outfit, room or look changes instantly thanks to the product, matched on the beat.'},
+  {id:'kdrama',label:'ฉากละครเกาหลี',desc:'โมเมนต์หวานๆ แบบซีรีส์ สินค้าเป็นของขวัญหรือตัวเชื่อม',brief:'K-drama romance moment: soft film look, two fictional adults, the product is handed over as a gift or saves the moment, gentle slow motion.'},
+  {id:'twist',label:'หักมุมสยองเบาๆ',desc:'บรรยากาศน่ากลัวในห้องมืด หักมุมว่าเป็นสินค้า',brief:'Light horror twist: a dark room, something creeps toward the camera, the twist reveals it is just the product doing its job, playful relief.'}
+);
+const CATS=[['hook','ฮุกยอดนิยม',['reveal','beforeafter','curiosity','priceshock','asmr','problem']],['product','โชว์สินค้า',['luxury','demo','unbox','compare','satisfy','cooking','explode']],['people','คนและสัตว์',['review','live','pov','grandma','street','pet','kdrama']],['cartoon','การ์ตูนและแอนิเมชัน',['mascot','body','ingredient','anime','clay']],['viral','แนวไวรัล',['giant','tiny','transition','twist']],['template','เทมเพลตของคุณ',['ledge']]];
+const TREND={styles:[],week:'',summary:'',source:'',loaded:false};
+async function loadTrends(force){if(TREND.loaded&&!force)return;TREND.loaded=true;let t=null;try{t=await api.trends()}catch(_){}
+  for(const x of TREND.styles){const i=STYLES.findIndex(y=>y.id===x.id);if(i>=0)STYLES.splice(i,1)}
+  TREND.styles=(t?.styles||[]).map(x=>({id:x.id,label:x.label,desc:x.desc||x.why_th||'',brief:x.brief,why:x.why_th||'',trend:true}));TREND.week=t?.week||'';TREND.summary=t?.summary_th||'';TREND.source=t?.source||'';
+  STYLES.push(...TREND.styles);renderCart()}
 const styleReq=id=>{const s=STYLES.find(x=>x.id===id);return {id,label:s.label,brief:s.brief,...(s.tpl?{template_image:s.tpl.image,template_video:s.tpl.video}:{})}};
 const twoStep=d=>!!(d&&d.image_prompt_en);
 const flowText=d=>twoStep(d)?`Make this in 2 steps.\n\nStep 1: create a vertical 9:16 photo with Nano Banana. The attached product photo is <<<image_1>>>.\n${d.image_prompt_en}\n\nStep 2: animate that photo into an ${C.dur}-second vertical 9:16 video with sound:\n${d.prompt_en}`+(d.negative_prompt?`\n\nAvoid: ${d.negative_prompt}`:''):d.prompt_en+(d.negative_prompt?`\n\nAvoid: ${d.negative_prompt}`:'');
@@ -1607,7 +1671,7 @@ function demoIdeas(b,imgUrl){
           dialogue_th:say,caption_th:`ยายโหนตึกมาบอก ${name.slice(0,50)} ${price?'ราคา '+price+' บาท ':''}กดตะกร้าด้านล่างเลย`,hashtags:['tiktokshop','ยายรีวิว','ของดีบอกต่อ','ปักตะกร้า']}}
       const hook={reveal:'reveal',beforeafter:'before_after',curiosity:'curiosity',unbox:'unboxing',pov:'pov',problem:'problem',demo:'asmr'}[st.id]||'reveal';
       const kw=name.split(' ').slice(0,3).join(' ');const P=`the product "${name.slice(0,40)}"`;
-      const look=S0.demo(name,P)||S0.brief;
+      const look=(S0.demo?S0.demo(name,P):"")||S0.brief;
       const vo=b.voice==='real'?`${kw} ตัวนี้ใครยังไม่มีต้องดู ${notes?notes.split(/[\n,]/)[0].slice(0,40)+' ':''}ใช้ง่ายมาก กดตะกร้าเหลืองด้านล่างได้เลย`:'';
       const say=b.voice==='ai'?line[i%line.length]:'';
       const pr=[`[FORMAT] Vertical 9:16 product video, ${b.duration||8} seconds, ${S0.label==='โฆษณาหรู'||st.id==='reveal'?'dark luxury cinematic':'clean bright'} look.`,
@@ -1632,7 +1696,12 @@ async function aiLabel(){if(!AI){try{AI=await api.aiGet()}catch(_){AI={provider:
   const n={gemini:'Gemini',anthropic:'Claude (Anthropic)',custom:'API อื่น'+(AI.base_url?' · '+AI.base_url.replace(/^https:\/\//,'').split('/')[0]:'')}[AI.provider]||'Gemini';
   $('#cAi').innerHTML=`AI ที่ใช้คิด prompt: <b style="color:var(--tx);font-weight:500">${esc(n)}</b> · <a class="link" href="#setup">เปลี่ยน</a>`}
 function renderCart(){
-  $('#cStyles').innerHTML=STYLES.map(s=>`<button type="button" class="sty" data-st="${s.id}" aria-pressed="${C.styles.has(s.id)}"><b>${esc(s.label)}</b><span>${esc(s.desc)}</span></button>`).join('');
+  const btn=s=>`<button type="button" class="sty" data-st="${s.id}" aria-pressed="${C.styles.has(s.id)}"><b>${esc(s.label)}</b><span>${esc(s.desc)}</span></button>`;
+  const cats=[...(TREND.styles.length||ME?.is_admin?[['trend',`🔥 มาแรงสัปดาห์นี้${TREND.week?' · '+TREND.week:''}${TREND.source==='ai_only'?' (AI คิด ไม่มีข้อมูลกระแสจริงสัปดาห์นี้)':''}`,TREND.styles.map(x=>x.id)]]:[]),...CATS];
+  const seen=new Set(cats.flatMap(c=>c[2]));const rest=STYLES.filter(x=>!seen.has(x.id)).map(x=>x.id);if(rest.length)cats.push(['other','อื่นๆ',rest]);
+  $('#cStyles').innerHTML=cats.map(([k,t,ids])=>`<div class="sty-h">${esc(t)}${k==='trend'&&ME?.is_admin?' <button type="button" class="btn btn-gh btn-xs" id="trRefresh" style="margin-left:8px">อัปเดตเทรนด์ตอนนี้</button>':''}</div>`+(k==='trend'&&TREND.summary?`<p class="hint sty-sum">${esc(TREND.summary)}</p>`:'')+(k==='trend'&&!TREND.styles.length?'<p class="hint sty-sum">ยังไม่มีแนวมาแรง ระบบจะอัปเดตให้ทุกวันจันทร์ 08:00 หรือกดอัปเดตตอนนี้</p>':'')+ids.map(id=>STYLES.find(x=>x.id===id)).filter(Boolean).map(btn).join('')).join('');
+  const trb=$('#trRefresh');if(trb)trb.onclick=async()=>{trb.disabled=true;trb.textContent='กำลังดูกระแส…';try{await api.trendsRefresh();await loadTrends(true);toast('อัปเดตแนวมาแรงแล้ว','ok')}catch(e){toast(e.message,'bad');trb.disabled=false;trb.textContent='อัปเดตเทรนด์ตอนนี้'}};
+  loadTrends();
   $$('#cStyles [data-st]').forEach(b=>b.onclick=()=>{const id=b.dataset.st;if(C.styles.has(id))C.styles.delete(id);else{if(C.styles.size>=4)return toast('เลือกได้ถึง 4 แนวต่อครั้ง');C.styles.add(id)}renderCart()});
   $('#cStyCount').textContent=`เลือก ${C.styles.size}/4 แนว`;
   $('#cImgs').innerHTML=C.imgs.map((m,i)=>`<div class="pi2"><img src="${m.url}" alt=""><button type="button" data-rm="${i}" aria-label="ลบรูป">×</button></div>`).join('')+(C.imgs.length<3?'<label for="cImgIn" title="เพิ่มรูปสินค้า">+</label>':'');

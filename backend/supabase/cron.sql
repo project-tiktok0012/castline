@@ -15,3 +15,14 @@ select cron.schedule('castline-publish', '* * * * *', $$
     timeout_milliseconds := 150000
   );
 $$);
+
+-- อัปเดตแนวคลิป "มาแรงสัปดาห์นี้" ทุกวันจันทร์ 08:00 เวลาไทย (01:00 UTC)
+select cron.unschedule('castline-trends') where exists (select 1 from cron.job where jobname = 'castline-trends');
+select cron.schedule('castline-trends', '0 1 * * 1', $$
+  select net.http_post(
+    url     := 'https://<PROJECT_REF>.supabase.co/functions/v1/trends',
+    headers := jsonb_build_object('Content-Type','application/json','x-cron-secret','<CRON_SECRET>'),
+    body    := '{"action":"refresh"}'::jsonb,
+    timeout_milliseconds := 150000
+  );
+$$);
