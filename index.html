@@ -849,7 +849,7 @@ function SupaAPI(){
   const SRC=['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js','https://unpkg.com/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js'];
   const ready=new Promise((ok,no)=>{let i=0;const load=()=>{const s=document.createElement('script');s.src=SRC[i];s.onload=()=>{sb=window.supabase.createClient(CONFIG.supabaseUrl,CONFIG.supabaseAnonKey);ok()};s.onerror=()=>{if(++i<SRC.length)load();else no(new Error('โหลดระบบสมาชิกไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่'))};document.head.appendChild(s)};load()});
   const MSG={'Invalid login credentials':'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง','User already registered':'ชื่อผู้ใช้นี้มีคนใช้แล้ว','Database error saving new user':'ชื่อผู้ใช้นี้มีคนใช้แล้ว','Password should be at least':'รหัสผ่านต้องมีอย่างน้อย 6 ตัว'};
-  const fail=e=>{const m=e?.message||String(e);throw new Error(MSG[Object.keys(MSG).find(k=>m.startsWith(k))]||m)};
+  const fail=e=>{const m=typeof e==='string'?e:(typeof e?.error==='string'?e.error:e?.error?.message)||e?.message||e?.msg||(e&&typeof e==='object'?JSON.stringify(e).slice(0,200):String(e));throw new Error(MSG[Object.keys(MSG).find(k=>m.startsWith(k))]||m)};
   const me=async()=>(await sb.auth.getSession()).data.session?.user?.id;
   const rpc=async(fn,args)=>{await ready;const{data,error}=await sb.rpc(fn,args);if(error)fail(error);return data};
   const thumbCache=new Map();
@@ -866,7 +866,7 @@ function SupaAPI(){
     async saveFlowGen(blob,j){await ready;const u=await me();const path=`${u}/gen/flow-${uid()}.mp4`;const{error}=await sb.storage.from('media').upload(path,blob,{contentType:'video/mp4'});if(error)fail(error);
       return rpc('add_flow_generation',{p_prompt:j.prompt,p_media:{path,kind:'video',mime:'video/mp4',width:j.aspect==='16:9'?1280:720,height:j.aspect==='16:9'?720:1280,duration:j.duration},p_aspect:j.aspect,p_duration:j.duration,p_image_path:j.image_path||null,p_meta:j.meta||{}})},
     async accounts(){await ready;const{data,error}=await sb.from('social_accounts').select('id,platform,external_id,name,handle,avatar_url,meta,status,connected_at').order('connected_at');if(error)fail(error);return data},
-    async connect(provider){await ready;const{data,error}=await sb.functions.invoke('connect',{body:{provider}});if(error)fail(await error.context?.json?.().catch(()=>null)||error);if(data?.error)throw new Error(data.error);location.href=data.url;return {redirect:true}},
+    async connect(provider){await ready;const{data,error}=await sb.functions.invoke('connect',{body:{provider}});if(error)fail(await error.context?.json?.().catch(()=>null)||error);if(data?.error)fail(data);location.href=data.url;return {redirect:true}},
     disconnect:id=>rpc('disconnect_account',{p_account:id}),
     async upload(m,onProg){await ready;const u=await me();const ext=(m.name.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'');const path=m.stored?m.stored.path:`${u}/${new Date().toISOString().slice(0,10)}/${m.id}.${ext}`;
       onProg&&onProg(.05);const{error}=m.stored?{error:null}:await sb.storage.from('media').upload(path,m.file,{contentType:m.mime,upsert:false});if(error)fail(/exceeded|too large|413/i.test(error.message)?new Error('ไฟล์ใหญ่เกินขนาดที่ Supabase รับ (แพ็กเกจฟรี 50MB/ไฟล์)'):error);
@@ -880,12 +880,12 @@ function SupaAPI(){
     retryTarget:async id=>{await rpc('retry_target',{p_target:id});},
     async thumbUrl(m){if(!m?.thumb)return null;if(thumbCache.has(m.thumb))return thumbCache.get(m.thumb);await ready;const{data}=await sb.storage.from('media').createSignedUrl(m.thumb,3600);const u=data?.signedUrl||null;thumbCache.set(m.thumb,u);return u},
     async genModels(){await ready;try{const{data}=await sb.functions.invoke('generate',{body:{action:'models'}});if(data?.models?.length)return data.models}catch(_){}return CONFIG.veoModels},
-    async genStart(o){await ready;const{data,error}=await sb.functions.invoke('generate',{body:{action:'start',...o}});if(data?.error)throw new Error(data.error);if(error)fail(await error.context?.json?.().catch(()=>null)||error);return data},
+    async genStart(o){await ready;const{data,error}=await sb.functions.invoke('generate',{body:{action:'start',...o}});if(data?.error)fail(data);if(error)fail(await error.context?.json?.().catch(()=>null)||error);return data},
     async genCheck(id){await ready;const{data}=await sb.functions.invoke('generate',{body:{action:'check',id}});return data},
-    async genImage(o){await ready;const{data,error}=await sb.functions.invoke('generate',{body:{action:'image',...o}});if(data?.error)throw new Error(data.error);if(error)fail(await error.context?.json?.().catch(()=>null)||error);return data},
+    async genImage(o){await ready;const{data,error}=await sb.functions.invoke('generate',{body:{action:'image',...o}});if(data?.error)fail(data);if(error)fail(await error.context?.json?.().catch(()=>null)||error);return data},
     async generations(){await ready;const{data,error}=await sb.from('generations').select('*').order('created_at',{ascending:false}).limit(40);if(error)fail(error);return data},
     async mediaUrl(path){if(thumbCache.has(path))return thumbCache.get(path);await ready;const{data}=await sb.storage.from('media').createSignedUrl(path,3600);const u=data?.signedUrl||null;thumbCache.set(path,u);return u},
-    async cartAnalyze(b){await ready;const{data,error}=await sb.functions.invoke('cartclip',{body:{action:'analyze',...b}});if(data?.error)throw new Error(data.error);if(error)fail(await error.context?.json?.().catch(()=>null)||error);return data},
+    async cartAnalyze(b){await ready;const{data,error}=await sb.functions.invoke('cartclip',{body:{action:'analyze',...b}});if(data?.error)fail(data);if(error)fail(await error.context?.json?.().catch(()=>null)||error);return data},
     async uploadProductImage(file){await ready;const u=await me();const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');const path=`${u}/products/${uid()}.${ext}`;const{error}=await sb.storage.from('media').upload(path,file,{contentType:file.type});if(error)fail(error);return path},
     aiGet:()=>rpc('get_ai_settings',{}),
     aiSet:o=>rpc('set_ai_settings',{p_provider:o.provider,p_format:o.format,p_base_url:o.base_url||null,p_model:o.model||null,p_api_key:o.api_key||null}),
