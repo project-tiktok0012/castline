@@ -174,7 +174,7 @@ const SCHEMA = {
         type: "OBJECT",
         properties: {
           style: { type: "STRING" }, title_th: { type: "STRING" }, explain_th: { type: "STRING" },
-          prompt_en: { type: "STRING" }, dialogue_th: { type: "STRING" }, caption_th: { type: "STRING" },
+          prompt_en: { type: "STRING" }, image_prompt_en: { type: "STRING", description: "Only for template styles that have template_image; otherwise empty string" }, dialogue_th: { type: "STRING" }, caption_th: { type: "STRING" },
           hashtags: { type: "ARRAY", items: { type: "STRING" } },
         },
         required: ["style", "title_th", "explain_th", "prompt_en", "caption_th", "hashtags"],
@@ -194,6 +194,11 @@ Rules:
 - For a human presenter style, the presenter is a fictional adult; the caption must not pretend it is a real customer review.
 - title_th: short Thai name of the idea. explain_th: 1-2 Thai sentences on what the finished clip shows and why it sells.
 - caption_th: Thai TikTok caption, max 150 characters, ends with a call to tap the basket (ตะกร้า). hashtags: 4-6, no # sign, Thai or English.
+TEMPLATE STYLES (a style that carries template_image / template_video): these override the length, language and dialogue rules above.
+- image_prompt_en = template_image copied word for word, except: replace the object she holds (the 1 Baht coin and every detail describing it: embossing, its text, "the coin") with the real product exactly as product.look (shape, colours, packaging, label facing the viewer), held in the same pose. Keep the marker <<<image_1>>> right after the product description (it stands for the attached product photo). Change nothing else.
+- prompt_en = template_video copied with every line and header kept, including persona, energy, pace, lip sync and the final NO TEXT line. Rewrite only the "Context / Situation" line and the quoted spoken line for this product.
+- The new spoken line keeps the same character voice and slang register as the template line (casual, cheeky Thai, may use the same pronouns as the template), opens with a hook question, then twists to this product's real price or its main benefit from the source, and must be speakable in ${dur} seconds at fast pace (about 18-28 Thai words). Never invent a price or a claim; if the price is unknown, twist to the main benefit. Put the same line in dialogue_th.
+- For other styles, image_prompt_en = empty string.
 Return JSON only.`;
 
 async function loadImage(db: SupabaseClient, path: string) {
@@ -216,7 +221,11 @@ Deno.serve(async (req) => {
 
   try {
     const styles = (Array.isArray(b.styles) ? b.styles : []).slice(0, 6)
-      .map((s: any) => ({ id: String(s.id).slice(0, 30), label: String(s.label ?? "").slice(0, 60), brief: String(s.brief ?? "").slice(0, 500) }));
+      .map((s: any) => ({
+        id: String(s.id).slice(0, 30), label: String(s.label ?? "").slice(0, 60), brief: String(s.brief ?? "").slice(0, 500),
+        ...(s.template_image ? { template_image: String(s.template_image).slice(0, 4000) } : {}),
+        ...(s.template_video ? { template_video: String(s.template_video).slice(0, 6000) } : {}),
+      }));
     if (!styles.length) throw new Error("เลือกแนวคลิปอย่างน้อย 1 แนว");
     const notes = String(b.notes ?? "").slice(0, 2000);
     const dur = [4, 6, 8].includes(Number(b.duration)) ? Number(b.duration) : 8;
@@ -281,6 +290,11 @@ Deno.serve(async (req) => {
     let data: any;
     try { data = JSON.parse(out); } catch { throw new Error("AI ตอบกลับไม่เป็นรูปแบบที่อ่านได้ ลองใหม่อีกครั้ง"); }
     data.ideas = (data.ideas ?? []).filter((i: any) => i?.prompt_en);
+    for (const i of data.ideas) {
+      const st = styles.find((x: any) => x.id === i.style);
+      if (!st?.template_image) delete i.image_prompt_en; // แนวปกติไม่ต้องทำภาพก่อน
+      else if (!i.image_prompt_en) i.image_prompt_en = st.template_image; // กันพลาด: AI ไม่ส่งมาก็ใช้เทมเพลตเดิม
+    }
     if (!data.ideas.length) throw new Error("ยังเขียน prompt ไม่ได้ ลองเพิ่มรายละเอียดสินค้า");
     return json({ ...data, image_path: imagePath, source });
   } catch (e) {

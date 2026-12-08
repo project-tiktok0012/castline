@@ -1,6 +1,7 @@
 // generate: เจนคลิปจาก prompt ด้วย Veo ผ่าน Gemini API (ทางการ) แล้วเก็บคลิปลง Storage ให้พร้อมโพสต์
 //   POST { action: "models" }                                                    -> { models: [{id, name}] }
 //   POST { action: "start", prompt, model, aspect, resolution, duration, negative, image_path?, meta? } -> generation row
+//   POST { action: "image", prompt, image_path?, aspect? }                       -> { image_path } (ภาพเฟรมแรกด้วย Nano Banana)
 //   POST { action: "check", id }                                                 -> generation row (เสร็จแล้วจะมี media)
 // ต้องล็อกอิน · Secret: GEMINI_API_KEY (จาก aistudio.google.com > Get API key, ต้องเปิด billing)
 // Deploy: supabase functions deploy generate --no-verify-jwt
@@ -78,6 +79,41 @@ Deno.serve(async (req) => {
       }).select().single();
       if (error) throw new Error(error.message);
       return json(data);
+    }
+
+    if (body.action === "image") {
+      // ทำภาพนิ่งด้วย Nano Banana (Gemini image) จากรูปสินค้า ใช้เป็นเฟรมแรกของคลิปแนวเทมเพลต
+      const prompt = String(body.prompt ?? "").trim();
+      if (prompt.length < 3 || prompt.length > 6000) throw new Error("prompt ภาพไม่ถูกต้อง");
+      const parts: any[] = [];
+      const ref = typeof body.image_path === "string" && body.image_path.startsWith(userId + "/") ? body.image_path : null;
+      if (ref) {
+        const { data: img } = await db.storage.from("media").download(ref);
+        if (img && img.size < 8_000_000) {
+          const buf = new Uint8Array(await img.arrayBuffer());
+          let s = ""; for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+          parts.push({ inline_data: { mime_type: img.type || "image/jpeg", data: btoa(s) } });
+        }
+      }
+      parts.push({ text: prompt.replaceAll("<<<image_1>>>", ref ? "(the product must look exactly like the attached product photo)" : "") });
+      const aspect = body.aspect === "16:9" ? "16:9" : "9:16";
+      const req = { contents: [{ parts }], generationConfig: { responseModalities: ["IMAGE"], imageConfig: { aspectRatio: aspect } } };
+      const models = [envOpt("IMAGE_MODEL") ?? "gemini-3.1-flash-image", "gemini-3.1-flash-image-preview", "gemini-2.5-flash-image"];
+      let j: any = null, lastErr = "";
+      for (const m of [...new Set(models)]) {
+        try { j = await gemini(`models/${m}:generateContent`, { method: "POST", body: JSON.stringify(req) }); break; }
+        catch (e) { lastErr = (e as Error).message; if (!/not found|404|not supported/i.test(lastErr)) break; }
+      }
+      if (!j) throw new Error(lastErr.replace(/^Veo/, "Nano Banana") || "ทำภาพไม่สำเร็จ");
+      const out = (j.candidates?.[0]?.content?.parts ?? []).find((p: any) => p.inlineData ?? p.inline_data);
+      const d = out?.inlineData ?? out?.inline_data;
+      if (!d?.data) throw new Error("Nano Banana ไม่ส่งภาพกลับมา (prompt อาจขัดนโยบายเนื้อหา ลองแก้ prompt ภาพ)");
+      const bin = Uint8Array.from(atob(d.data), (c) => c.charCodeAt(0));
+      const mime = d.mimeType ?? d.mime_type ?? "image/png";
+      const path = `${userId}/gen/frame-${crypto.randomUUID()}.${mime.includes("jpeg") ? "jpg" : "png"}`;
+      const up = await db.storage.from("media").upload(path, bin, { contentType: mime });
+      if (up.error) throw new Error(up.error.message);
+      return json({ image_path: path });
     }
 
     if (body.action === "check") {

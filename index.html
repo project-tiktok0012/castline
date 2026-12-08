@@ -677,7 +677,8 @@ a.btn{text-decoration:none}
         <div class="card"><h3>คลิปปักตะกร้าแบบเลือกเอง</h3><ol>
           <li>แปะลิงก์ เลือกแนว แล้วกด <b>เขียน prompt</b> จะได้ prompt อังกฤษ คำอธิบายไทย บทพูด และแคปชั่น แก้ prompt ได้ก่อนเจน</li>
           <li><b>คัดลอก + เปิด Flow</b>: คัดลอก prompt แล้วเปิด Google Flow ให้ วางแล้วเจนใน Flow (ใช้เครดิต Flow ของคุณ) ดาวน์โหลดคลิปมาอัปในหน้า สร้างโพสต์</li>
-          <li><b>เจนด้วย Veo ที่นี่</b>: เจนในเว็บนี้เลย เสร็จแล้วไปที่หน้า <a class="link" href="#generate">เจนคลิป</a> กด “ใช้คลิปนี้โพสต์” ระบบใส่แคปชั่นและตั้ง TikTok เป็นร่างให้</li></ol></div>
+          <li><b>เจนด้วย Veo ที่นี่</b>: เจนในเว็บนี้เลย เสร็จแล้วไปที่หน้า <a class="link" href="#generate">เจนคลิป</a> กด “ใช้คลิปนี้โพสต์” ระบบใส่แคปชั่นและตั้ง TikTok เป็นร่างให้</li>
+          <li><b>แนวยายโหนตึกยื่นสินค้า</b> (แนวเทมเพลต): AI เปลี่ยนเหรียญเป็นสินค้าของคุณและเขียนบทยายใหม่ ส่วนอื่นคงเดิม ทำ 2 ขั้น: ภาพนิ่งด้วย Nano Banana (ใช้รูปสินค้าเป็น &lt;&lt;&lt;image_1&gt;&gt;&gt;) แล้วเอาภาพนั้นไปทำคลิป ถ้าเจนด้วย Flow บน Mac ระบบส่งทั้ง 2 ขั้นให้ Flow ทำต่อกันเอง ถ้าเจนด้วย Veo ระบบทำภาพด้วย Gemini ก่อน (ราว 2-3 บาทต่อภาพ) แล้วค่อยทำคลิป</li></ol></div>
         <div class="card"><h3>โพสต์คลิปหรือรูปทั่วไป</h3><ol>
           <li><a class="link" href="#compose">สร้างโพสต์</a>: เลือกช่อง (เลือกได้หลายช่องหลายแพลตฟอร์ม) อัปคลิปหรือรูป</li>
           <li>เขียนแคปชั่น ถ้าอยากให้แต่ละแพลตฟอร์มต่างกัน เปิด “แยกแคปชั่นตามแพลตฟอร์ม”</li>
@@ -881,6 +882,7 @@ function SupaAPI(){
     async genModels(){await ready;try{const{data}=await sb.functions.invoke('generate',{body:{action:'models'}});if(data?.models?.length)return data.models}catch(_){}return CONFIG.veoModels},
     async genStart(o){await ready;const{data,error}=await sb.functions.invoke('generate',{body:{action:'start',...o}});if(data?.error)throw new Error(data.error);if(error)fail(await error.context?.json?.().catch(()=>null)||error);return data},
     async genCheck(id){await ready;const{data}=await sb.functions.invoke('generate',{body:{action:'check',id}});return data},
+    async genImage(o){await ready;const{data,error}=await sb.functions.invoke('generate',{body:{action:'image',...o}});if(data?.error)throw new Error(data.error);if(error)fail(await error.context?.json?.().catch(()=>null)||error);return data},
     async generations(){await ready;const{data,error}=await sb.from('generations').select('*').order('created_at',{ascending:false}).limit(40);if(error)fail(error);return data},
     async mediaUrl(path){if(thumbCache.has(path))return thumbCache.get(path);await ready;const{data}=await sb.storage.from('media').createSignedUrl(path,3600);const u=data?.signedUrl||null;thumbCache.set(path,u);return u},
     async cartAnalyze(b){await ready;const{data,error}=await sb.functions.invoke('cartclip',{body:{action:'analyze',...b}});if(data?.error)throw new Error(data.error);if(error)fail(await error.context?.json?.().catch(()=>null)||error);return data},
@@ -1005,6 +1007,7 @@ function DemoAPI(){
     async aiGet(){const a=store.get('castline_ai',{provider:'gemini',format:'openai'});return {...a,api_key:undefined,key_hint:a.api_key?'••••'+a.api_key.slice(-4):null}},
     async aiSet(o){const a=store.get('castline_ai',{});const n={...a,...o,api_key:o.api_key||a.api_key};store.set('castline_ai',n);return this.aiGet()},
     async genModels(){return CONFIG.veoModels},
+    async genImage(o){await new Promise(r=>setTimeout(r,700));return {image_path:o.image_path||null}},
     async genStart(o){const d=db();const u=cur(d);u.gens=u.gens||[];
       if(u.gens.filter(g=>g.status==='running').length>=3)throw new Error('มีคลิปกำลังเจนอยู่ 3 คลิปแล้ว รอให้เสร็จก่อน');
       const g={id:uid(),meta:o.meta||{},image_path:o.image_path||null,prompt:o.prompt,negative:o.negative||null,model:o.model,aspect:o.aspect,resolution:o.resolution,duration:o.duration,status:'running',created_at:new Date().toISOString(),est_usd:o.est_usd};
@@ -1055,6 +1058,14 @@ async function flowCheck(id){const g=FLOW.jobs.find(x=>x.id===id);if(!g||g.statu
   api.generations=async()=>[...FLOW.jobs.filter(j=>j.status==='running'||j.status==='failed'),...(await _gens())].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
   api.genCheck=id=>String(id).startsWith('flow-')?flowCheck(id):_check(id)}
 const genAny=o=>ENGINE==='flow'&&has('flow')?flowStart(o):api.genStart(o);
+/* เจนจากไอเดียในหน้าปักตะกร้า แนวเทมเพลตทำ 2 ขั้น: ภาพ (Nano Banana) แล้วค่อยเป็นคลิป */
+async function ideaGen(d,r,model,meta){
+  const base={model,aspect:'9:16',duration:C.dur,resolution:'720p',meta};
+  if(!twoStep(d))return genAny({...base,prompt:d.prompt_en,image_path:r.image_path||null,est_usd:+(usdRate(model,'720p')*C.dur).toFixed(2)});
+  if(ENGINE==='flow'&&has('flow'))return genAny({...base,prompt:flowText(d),image_path:r.image_path||null,est_usd:0});
+  toast('ขั้นที่ 1: กำลังทำภาพด้วย Nano Banana…');
+  const fr=await api.genImage({prompt:d.image_prompt_en,image_path:r.image_path||null,aspect:'9:16'});
+  return genAny({...base,prompt:d.prompt_en,image_path:fr.image_path,meta:{...meta,first_frame:fr.image_path},est_usd:+((usdRate(model,'720p')*C.dur)+0.07).toFixed(2)})}
 const engineName=()=>ENGINE==='flow'&&has('flow')?'Flow บน Mac':'Veo';
 function drawEngine(){
   $$('[data-engine]').forEach(box=>{box.hidden=!has('flow');
@@ -1517,6 +1528,21 @@ async function pollGens(){const run=G.list.filter(g=>g.status==='running');if(!r
 /* =====================================================================
    CART (คลิปปักตะกร้า)
    ===================================================================== */
+/* แนวเทมเพลต: AI เปลี่ยนแค่ตัวสินค้า (แทนเหรียญ) และบทพูด ส่วนอื่นคงเดิม */
+const TPL_LEDGE_IMG=`A photorealistic, high-contrast, documentary-style photograph from an extreme high-angle vantage point, looking directly down onto an elderly Thai woman. The woman, with grey hair and weathered features, is precariously perched, clinging to the edge of a modern glass high-rise building's concrete ledge, far above a sprawling Bangkok cityscape. Her expression is intense and focused. She is wearing a simple blue cotton shirt and a patterned traditional Thai sarong. One of her flip-flops hangs from her back. With her right hand gripping the ledge, she extends her left hand towards the viewer, holding out a large, heavy Thai 1 Baht coin. The coin is clearly detailed, showing the embossed spires of Wat Phra Kaew and the text 'ประเทศไทย' and '๑ บาท' in Thai <<<image_1>>>. Far below, a complex web of roads filled with miniature cars and tiny people emphasizes the extreme height. The surrounding cityscape of mirrored glass towers stretches to the horizon. The light is natural daylight, casting deep shadows. Focus is sharp on the woman and the coin, with a blurred, distant background.`;
+const TPL_LEDGE_VID=`[SCENE 1]
+Character / Persona – คุณยายไทยอายุ 70 ปี เป็นผู้พูดหลัก บุคลิกสนุก กวน เป็นกันเอง มีพลังแบบครีเอเตอร์สายรีวิวสินค้า แม้อายุ 70 ปีแต่พูดคล่อง กระฉับกระเฉง และเป็นธรรมชาติ
+Context / Situation – กำลังเปิดประเด็นเรื่องมูลค่าของเงิน 1 บาท ก่อนหักมุมเข้าสู่สินค้าที่ราคาเพียง 1 บาท
+Emotion – กวน ๆ สงสัยในช่วงแรก แล้วเปลี่ยนเป็นตื่นเต้นและมั่นใจ
+Energy – พลังสูง กระฉับกระเฉง เร็ว และดึงความสนใจทันที
+Rhythm / Pace – คุณยายอายุ 70 ปีพูดภาษาไทยเร็วมากประมาณ 2 เท่าของความเร็วปกติ พูดต่อเนื่อง กระชับ ชัดเจน ไม่พูดช้า ไม่ลากเสียง ต้องพูดจบภายใน 8 วินาที
+Expression – คุณยายมองกล้องตรง เปิดด้วยสีหน้ากวน ๆ เลิกคิ้วเล็กน้อย ก่อนเปลี่ยนเป็นสีหน้ามั่นใจ ใช้มือช่วยเน้นจังหวะอย่างเป็นธรรมชาติ
+Conversation Style – คุณยายพูดกับผู้ชมตรงหน้ากล้องเหมือนกำลังคุยกับเพื่อนสนิท แชร์ข้อมูลแบบกันเอง
+Tone – สนุก กวน เป็นธรรมชาติ และชวนสงสัย
+Lip Sync – เสียงทั้งหมดต้องเป็นเสียงของคุณยายอายุ 70 ปีคนนี้เท่านั้น คำพูดออกจากปากคุณยายโดยตรง ขยับริมฝีปากตรงกับเสียงภาษาไทยอย่างแม่นยำ ไม่มีเสียงพากย์นอกภาพ ไม่มีเสียงบุคคลอื่น และไม่มีเสียงพูดซ้อน
+กำลังพูดภาษาไทยอย่างรวดเร็วและชัดเจนว่า
+“มึงว่าเงิน 1 บาทจะซื้ออะไรได้บ้างวะ ลูกอมยังไม่ได้เลย แต่กูกำลังจะบอกว่า 1 บาทมันยังมีค่ากว่าที่มึงคิด”
+NO TEXT, NO SUBTITLES, NO CAPTIONS, NO TITLE, NO LOGO, NO WATERMARK, NO LETTERS, NO WORDS, NO NUMBERS, NO TYPOGRAPHY, NO ON-SCREEN TEXT, NO BACKGROUND TEXT, NO READABLE TEXT OF ANY KIND.`;
 const STYLES=[
   {id:'mascot',label:'สินค้าพูดได้',desc:'ตัวสินค้ากลายเป็นการ์ตูนมีหน้าตา แขนขา พูดชวนซื้อ',brief:'The product itself becomes a cute 3D animated character with an expressive face and tiny arms, talking to camera and showing off its main benefit.',
    demo:(n,l)=>`Cute 3D animated character: the ${l} comes to life with big expressive eyes and tiny arms, standing on a glossy pastel stage. It waves at the camera, spins to show its label, then proudly points to itself as sparkles burst around it. Soft studio lighting, shallow depth of field, smooth slow push-in, vertical 9:16.`},
@@ -1541,8 +1567,14 @@ const STYLES=[
   {id:'clay',label:'ดินน้ำมัน / สต็อปโมชัน',desc:'ฉากดินน้ำมันน่ารัก ขยับทีละเฟรม',brief:'Charming claymation stop-motion scene where clay figures interact with the product.',
    demo:(n,l)=>`Charming claymation stop-motion: little clay figures carry the ${l} across a handmade clay town, place it on a pedestal and cheer. Visible fingerprints in the clay, slightly choppy frame rate, soft warm lighting, vertical 9:16.`},
   {id:'live',label:'พิธีกรขายของแนวไลฟ์',desc:'พิธีกร AI พูดเร็ว ชูสินค้า บรรยากาศไลฟ์ขายของ',brief:'Energetic fictional live-selling host in a colourful studio holds up the product and presents its best points to camera.',
-   demo:(n,l)=>`Energetic live-selling style: a cheerful fictional Thai host in a colourful studio with ring light holds up the ${l}, points to its best feature and gives an excited thumbs up to camera. Fast punchy camera push, vibrant colours, vertical 9:16.`}
+   demo:(n,l)=>`Energetic live-selling style: a cheerful fictional Thai host in a colourful studio with ring light holds up the ${l}, points to its best feature and gives an excited thumbs up to camera. Fast punchy camera push, vibrant colours, vertical 9:16.`},
+  {id:'ledge',label:'ยายโหนตึกยื่นสินค้า',desc:'ยาย 70 ห้อยขอบตึกสูงกลางกรุงเทพฯ ยื่นสินค้าให้กล้อง พูดกวนๆ เร็วๆ (ทำภาพก่อน แล้วค่อยทำคลิป)',tpl:{image:TPL_LEDGE_IMG,video:TPL_LEDGE_VID},
+   brief:'Template style. A 70-year-old cheeky Thai grandma clinging to a Bangkok skyscraper ledge holds the product out to the camera and talks fast in casual Thai slang.',
+   demo:()=>TPL_LEDGE_VID}
 ];
+const styleReq=id=>{const s=STYLES.find(x=>x.id===id);return {id,label:s.label,brief:s.brief,...(s.tpl?{template_image:s.tpl.image,template_video:s.tpl.video}:{})}};
+const twoStep=d=>!!(d&&d.image_prompt_en);
+const flowText=d=>twoStep(d)?`Make this in 2 steps.\n\nStep 1: create a vertical 9:16 photo with Nano Banana. The attached product photo is <<<image_1>>>.\n${d.image_prompt_en}\n\nStep 2: animate that photo into an ${C.dur}-second vertical 9:16 video with sound:\n${d.prompt_en}`:d.prompt_en;
 const C={styles:new Set(['mascot','body']),voice:'th',dur:8,imgs:[],result:null,busy:false};
 function demoIdeas(b,imgUrl){
   let name='';try{const u=new URL(b.url);const seg=decodeURIComponent(u.pathname.split('/').filter(Boolean).pop()||'');name=seg.replace(/-i\.\d+\.\d+$/,'').replace(/[-_]+/g,' ').trim();if(/^\d+$/.test(name)||name.length<4)name=''}catch(_){}
@@ -1552,7 +1584,13 @@ function demoIdeas(b,imgUrl){
   const line=['ใช้แล้วติดใจ ลองเลย กดตะกร้าเลยนะ','ของมันต้องมี กดตะกร้าด้านล่างได้เลย','ตัวนี้แหละที่ตามหา จิ้มตะกร้าเลย','ราคาดี ของดี กดตะกร้าเลยค่ะ'];
   return {product:{name,brand:'',price:price?price+' บาท':'',category:'',key_points:notes?notes.split(/[\n,]/).map(x=>x.trim()).filter(Boolean).slice(0,4):['(โหมดทดลอง) ระบบจริงจะอ่านจุดเด่นจากหน้าสินค้าให้'],audience:'',look},
     image_path:b.image_paths?.[0]||null,source:{url:b.url||'',shop},
-    ideas:b.styles.map((st,i)=>{const S0=STYLES.find(x=>x.id===st.id);let pr=S0.demo(name,`product "${name.slice(0,40)}"`);
+    ideas:b.styles.map((st,i)=>{const S0=STYLES.find(x=>x.id===st.id);
+      if(S0.tpl){const say=`มึงว่าของดีๆ อย่าง${name.slice(0,30)} ต้องแพงใช่ไหมวะ ผิดละ${price?' ราคาแค่ '+price+' บาท':''} กูใช้เองยังติดใจเลย กดตะกร้าเลยมึง`;
+        return {style:st.id,title_th:S0.label+' · '+name.slice(0,24),explain_th:'(ตัวอย่างจากโหมดทดลอง) ทำ 2 ขั้น: ภาพยายโหนตึกถือสินค้าก่อน แล้วเอาภาพนั้นไปทำคลิปยายพูด ระบบจริงให้ AI เขียนบทใหม่ตามสินค้า',
+          image_prompt_en:S0.tpl.image.replace(/holding out a large, heavy Thai 1 Baht coin\. The coin is clearly detailed, showing the embossed spires of Wat Phra Kaew and the text 'ประเทศไทย' and '๑ บาท' in Thai/,`holding out the product "${name.slice(0,40)}" exactly as in the reference photo, label facing the viewer`).replace('the woman and the coin','the woman and the product'),
+          prompt_en:S0.tpl.video.replace(/Context \/ Situation – .*/,`Context / Situation – กำลังหยอกคนดูเรื่องราคา ก่อนหักมุมโชว์ ${name.slice(0,40)} ในมือ`).replace(/“.*”/,`“${say}”`),
+          dialogue_th:say,caption_th:`ยายโหนตึกมาบอก ${name.slice(0,50)} ${price?'ราคา '+price+' บาท ':''}กดตะกร้าด้านล่างเลย`,hashtags:['tiktokshop','ยายรีวิว','ของดีบอกต่อ','ปักตะกร้า']}}
+      let pr=S0.demo(name,`product "${name.slice(0,40)}"`);
       pr+=b.voice==='th'?` Dialogue (Thai): "${line[i%line.length]}". Audio: upbeat light music, soft whoosh sound effects.`:' Audio: upbeat instrumental music and playful sound effects, no speech.';
       return {style:st.id,title_th:S0.label+' · '+name.slice(0,24),explain_th:`(ตัวอย่างจากโหมดทดลอง) คลิป ${b.duration||8} วินาทีแนว${S0.label}: ${S0.desc} ระบบจริงจะให้ AI เขียนจากข้อมูลสินค้าจริง`,
         prompt_en:pr,dialogue_th:b.voice==='th'?line[i%line.length]:'',caption_th:`${name.slice(0,60)} ${price?'ราคา '+price+' บาท ':''}ของดีที่อยากบอกต่อ กดตะกร้าด้านล่างได้เลย`,hashtags:['tiktokshop','ของดีบอกต่อ','รีวิว','ปักตะกร้า']}})};
@@ -1583,7 +1621,7 @@ $('#cGo').onclick=async()=>{
   C.busy=true;renderCart();
   try{for(const m of C.imgs)if(!m.path)m.path=await api.uploadProductImage(m.file);
     C.result=await api.cartAnalyze({url:url||null,notes,image_paths:C.imgs.map(m=>m.path),voice:C.voice,duration:C.dur,
-      styles:[...C.styles].map(id=>{const s=STYLES.find(x=>x.id===id);return {id,label:s.label,brief:s.brief}})});
+      styles:[...C.styles].map(styleReq)});
     toast(`เขียน prompt ได้ ${C.result.ideas.length} แนว`,'ok')}
   catch(e){toast(e.message,'bad')}
   C.busy=false;renderCart();
@@ -1599,22 +1637,27 @@ async function renderIdeas(){
     r.ideas.map((d,i)=>{const st=STYLES.find(x=>x.id===d.style);const cap=(d.caption_th||'')+(d.hashtags?.length?'\n'+d.hashtags.map(h=>'#'+String(h).replace(/^#/,'')).join(' '):'');
       return `<article class="idea" data-i="${i}"><div class="hd"><span class="pill info">${esc(st?.label||d.style)}</span><h4>${esc(d.title_th||'')}</h4></div>
         <p class="hint" style="color:var(--tx2)">${esc(d.explain_th||'')}</p>
-        <textarea class="inp" rows="6" data-pr="${i}" aria-label="prompt ภาษาอังกฤษ">${esc(d.prompt_en)}</textarea>
+        ${twoStep(d)?`<label class="hint" style="display:block;margin:8px 0 4px">ขั้นที่ 1 · prompt ภาพ (Nano Banana) ใช้รูปสินค้าแทน &lt;&lt;&lt;image_1&gt;&gt;&gt;</label>
+        <textarea class="inp" rows="6" data-ip="${i}" aria-label="prompt ภาพ">${esc(d.image_prompt_en)}</textarea>
+        <label class="hint" style="display:block;margin:10px 0 4px">ขั้นที่ 2 · prompt คลิป (เอาภาพจากขั้นที่ 1 มาทำคลิป)</label>`:''}
+        <textarea class="inp" rows="${twoStep(d)?10:6}" data-pr="${i}" aria-label="prompt คลิป">${esc(d.prompt_en)}</textarea>
         ${d.dialogue_th?`<div class="say">บทพูด: “${esc(d.dialogue_th)}”</div>`:''}
         <div class="capx">${esc(cap)}</div>
         <div class="ac"><a class="btn btn-pri btn-sm" href="${esc(CONFIG.flowUrl)}" target="_blank" rel="noopener" data-flow="${i}">คัดลอก + เปิด Flow ↗</a>
           <button class="btn btn-gh btn-sm" data-veo="${i}">เจนด้วย ${engineName()} ที่นี่</button>
-          <button class="btn btn-gh btn-sm" data-cp="${i}">คัดลอก prompt</button>
+          ${twoStep(d)?`<button class="btn btn-gh btn-sm" data-ci="${i}">คัดลอก prompt ภาพ</button>`:''}
+          <button class="btn btn-gh btn-sm" data-cp="${i}">คัดลอก prompt${twoStep(d)?' คลิป':''}</button>
           <button class="btn btn-gh btn-sm" data-cc="${i}">คัดลอกแคปชั่น</button></div></article>`}).join('')+
     `<p class="hint" style="margin-top:12px">คลิปที่ใช้คนจริงสร้างด้วย AI ระบบติดป้าย “สร้างด้วย AI” ให้เองตอนโพสต์ TikTok/YouTube ตามกติกาแพลตฟอร์ม แคปชั่นไม่ควรบอกว่าเป็นรีวิวจากลูกค้าจริง</p>`;
-  const cur=i=>({...r.ideas[i],prompt_en:$(`[data-pr="${i}"]`).value});
+  const cur=i=>{const ip=$(`[data-ip="${i}"]`);return {...r.ideas[i],prompt_en:$(`[data-pr="${i}"]`).value,...(ip?{image_prompt_en:ip.value}:{})}};
   $$('#cIdeas [data-pr]').forEach(t=>t.oninput=()=>{r.ideas[+t.dataset.pr].prompt_en=t.value});
+  $$('#cIdeas [data-ip]').forEach(t=>t.oninput=()=>{r.ideas[+t.dataset.ip].image_prompt_en=t.value});
+  $$('#cIdeas [data-ci]').forEach(b=>b.onclick=()=>copyText(cur(+b.dataset.ci).image_prompt_en,'คัดลอก prompt ภาพแล้ว'));
   $$('#cIdeas [data-cp]').forEach(b=>b.onclick=()=>copyText(cur(+b.dataset.cp).prompt_en,'คัดลอก prompt แล้ว'));
-  $$('#cIdeas [data-flow]').forEach(a=>a.onclick=()=>copyText(cur(+a.dataset.flow).prompt_en,'คัดลอก prompt แล้ว วางใน Flow ได้เลย'));
+  $$('#cIdeas [data-flow]').forEach(a=>a.onclick=()=>copyText(flowText(cur(+a.dataset.flow)),'คัดลอก prompt แล้ว วางใน Flow ได้เลย'));
   $$('#cIdeas [data-cc]').forEach(b=>b.onclick=()=>{const d=r.ideas[+b.dataset.cc];copyText((d.caption_th||'')+'\n'+(d.hashtags||[]).map(h=>'#'+String(h).replace(/^#/,'')).join(' '),'คัดลอกแคปชั่นแล้ว')});
   const veo=async i=>{const d=cur(i);const models=G.models||await api.genModels();G.models=models;const model=(models[0]||{}).id||'veo-3.1-fast-generate-preview';
-    return genAny({prompt:d.prompt_en,model,aspect:'9:16',duration:C.dur,resolution:'720p',image_path:r.image_path||null,est_usd:+(usdRate(model,'720p')*C.dur).toFixed(2),
-      meta:{source:'cart',caption:d.caption_th,hashtags:d.hashtags,title:p.name,style:d.style,product_url:r.source?.url||''}})};
+    return ideaGen(d,r,model,{source:'cart',caption:d.caption_th,hashtags:d.hashtags,title:p.name,style:d.style,product_url:r.source?.url||''})};
   $$('#cIdeas [data-veo]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await veo(+b.dataset.veo);G.list=await api.generations();updGenCount();toast(has('generate')?'เริ่มเจนแล้ว ดูได้ในหน้า “เจนคลิป”':'เริ่มเจนแล้ว','ok');b.textContent='กำลังเจน…'}catch(e){toast(e.message,'bad');b.disabled=false}});
   const all=$('#cAllVeo');if(all)all.onclick=async()=>{all.disabled=true;let n=0;for(let i=0;i<r.ideas.length;i++){try{await veo(i);n++}catch(e){toast(e.message,'bad');break}}G.list=await api.generations();updGenCount();if(n){toast(`เริ่มเจน ${n} คลิป`,'ok');location.hash='#generate'}all.disabled=false};
 }
@@ -1671,13 +1714,12 @@ $('#aGo').onclick=async()=>{
   if(n<1)return toast('มีคลิปกำลังเจนอยู่ 3 คลิปแล้ว รอให้เสร็จก่อน','bad');
   AUTO.busy=true;renderAuto();
   try{for(const m of C.imgs)if(!m.path)m.path=await api.uploadProductImage(m.file);
-    const styles=[...C.styles].slice(0,n).map(id=>{const s=STYLES.find(x=>x.id===id);return {id,label:s.label,brief:s.brief}});
+    const styles=[...C.styles].slice(0,n).map(styleReq);
     const r=await api.cartAnalyze({url:url||null,notes,image_paths:C.imgs.map(m=>m.path),voice:C.voice,duration:C.dur,styles});
     C.result=r;renderIdeas();
     const models=G.models||await api.genModels();G.models=models;const model=(models[0]||{}).id||'veo-3.1-fast-generate-preview';
     let k=0;for(const d of r.ideas.slice(0,n)){
-      const g=await genAny({prompt:d.prompt_en,model,aspect:'9:16',duration:C.dur,resolution:'720p',image_path:r.image_path||null,est_usd:+(usdRate(model,'720p')*C.dur).toFixed(2),
-        meta:{source:'cart',auto:true,caption:d.caption_th,hashtags:d.hashtags,title:r.product?.name,style:d.style,product_url:r.source?.url||url||''}});
+      const g=await ideaGen(d,r,model,{source:'cart',auto:true,caption:d.caption_th,hashtags:d.hashtags,title:r.product?.name,style:d.style,product_url:r.source?.url||url||''});
       AUTO.jobs.unshift({gen_id:g.id,status:'gen',title:`${(STYLES.find(x=>x.id===d.style)||{}).label||d.style} · ${(r.product?.name||'สินค้า').slice(0,30)}`,account_ids:[...AUTO.sel],at:Date.now()});k++}
     saveJobs();G.list=await api.generations();updGenCount();
     toast(`เริ่มเจน ${k} คลิป เสร็จแล้วระบบส่งเข้าช่องให้เอง`,'ok')}
