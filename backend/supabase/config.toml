@@ -1,0 +1,12 @@
+# ใช้กับ Supabase CLI: ฟังก์ชันทั้งสองตรวจสิทธิ์เอง (callback ของ OAuth และ cron ไม่มี JWT)
+[functions.connect]
+verify_jwt = false
+
+[functions.publish]
+verify_jwt = false
+
+[functions.generate]
+verify_jwt = false
+
+[functions.cartclip]
+verify_jwt = false

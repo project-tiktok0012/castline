@@ -1,0 +1,7 @@
+.env
+.env.*
+*.local.json
+backend/supabase/.temp/
+backend/supabase/.branches/
+node_modules/
+.DS_Store

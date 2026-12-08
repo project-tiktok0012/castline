@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Castline · โพสต์ครั้งเดียว ลงครบทุกแพลตฟอร์ม</title>
+<meta name="description" content="โพสต์คลิปและรูปครั้งเดียว ลง Facebook, Instagram, TikTok และ YouTube ได้หลายช่องพร้อมกัน">
+<meta name="theme-color" content="#0A0A0B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A0A0B'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%23D9BE8C'/%3E%3Cpath d='M9.5 22.5a9.2 9.2 0 0 1 0-13M22.5 9.5a9.2 9.2 0 0 1 0 13' stroke='%23D9BE8C' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0A0B; --s1:#101012; --s2:#16161A; --s3:#1D1D22; --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.12);
+  --tx:#ECE8E1; --tx2:#B9B5AE; --mu:#7E7B76; --acc:#D9BE8C; --acc2:#F1DDB5; --accInk:#1A1408;
+  --ok:#7FD1A4; --warn:#E8C26A; --bad:#F08A7E; --info:#8DB5F0;
+  --fb:#1877F2; --ig1:#F58529; --ig2:#DD2A7B; --ig3:#8134AF; --tt1:#25F4EE; --tt2:#FE2C55; --yt:#FF0033;
+  --f-ui:"Inter Tight","IBM Plex Sans Thai",system-ui,sans-serif;
+  --f-th:"IBM Plex Sans Thai","Inter Tight",system-ui,sans-serif;
+  --f-serif:"Instrument Serif","IBM Plex Sans Thai",Georgia,serif;
+  --f-mono:"JetBrains Mono",ui-monospace,monospace;
+  --r:14px; --r2:20px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{color-scheme:dark;-webkit-text-size-adjust:100%}
+body{font-family:var(--f-th);background:var(--bg);color:var(--tx);font-size:14.5px;line-height:1.55;min-height:100vh;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(900px 500px at 85% -10%,rgba(217,190,140,.07),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(129,52,175,.05),transparent 60%)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+.mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.02em}
+.serif{font-family:var(--f-serif);font-weight:400;letter-spacing:-.01em}
+.mu{color:var(--mu)}
+
+/* ---------- icons ---------- */
+.pi{width:18px;height:18px;flex:none;display:inline-grid;place-items:center;border-radius:6px}
+.pi svg{width:100%;height:100%;display:block}
+.pi.lg{width:34px;height:34px;border-radius:10px;padding:7px}
+.pi.fb{color:#fff;background:var(--fb)}
+.pi.ig{color:#fff;background:linear-gradient(45deg,var(--ig1),var(--ig2) 55%,var(--ig3))}
+.pi.tt{color:#fff;background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.pi.yt{color:#fff;background:var(--yt)}
+.pi.sm{width:16px;height:16px;padding:2.5px;border-radius:5px}
+.pi.md{width:22px;height:22px;padding:4px;border-radius:7px}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:11px;font-family:var(--f-ui);font-weight:500;font-size:14px;transition:background .2s,border-color .2s,transform .2s var(--ease),opacity .2s;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn-pri{background:linear-gradient(180deg,var(--acc2),var(--acc));color:var(--accInk);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 8px 24px -8px rgba(217,190,140,.45)}
+.btn-pri:hover{filter:brightness(1.05)}
+.btn-pri:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.btn-gh{border:1px solid var(--line2);background:rgba(255,255,255,.02)}
+.btn-gh:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.2)}
+.btn-sm{height:32px;padding:0 12px;font-size:13px;border-radius:9px}
+.btn-xs{height:26px;padding:0 10px;font-size:12px;border-radius:7px}
+.btn-dg{color:var(--bad)}
+.btn-dg:hover{background:rgba(240,138,126,.08)}
+.link{color:var(--acc);text-decoration:none;border-bottom:1px solid rgba(217,190,140,.3)}
+.link:hover{border-color:var(--acc)}
+
+/* ---------- auth ---------- */
+#auth{position:relative;z-index:1;min-height:100vh;display:grid;grid-template-columns:1.15fr 1fr}
+.au-hero{padding:56px clamp(28px,6vw,88px);display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--line);position:relative;overflow:hidden}
+.au-hero h1{font-family:var(--f-serif);font-weight:400;font-size:clamp(48px,7vw,104px);line-height:.92;letter-spacing:-.025em;margin:40px 0 22px}
+.au-hero h1 em{color:var(--acc);font-style:italic}
+.au-hero p{color:var(--tx2);max-width:460px;font-size:16px}
+.au-rail{display:flex;gap:10px;margin-top:34px}
+.au-rail .pi{width:44px;height:44px;border-radius:13px;padding:10px}
+.au-foot{color:var(--mu);font-size:12.5px}
+.au-orbit{position:absolute;right:-180px;bottom:-180px;width:520px;height:520px;border-radius:50%;border:1px solid var(--line);pointer-events:none}
+.au-orbit::before,.au-orbit::after{content:"";position:absolute;inset:60px;border-radius:50%;border:1px solid var(--line)}
+.au-orbit::after{inset:130px;border-color:rgba(217,190,140,.18)}
+.au-card{align-self:center;justify-self:center;width:min(400px,calc(100vw - 40px));padding:8px}
+.au-card h2{font-family:var(--f-serif);font-weight:400;font-size:34px;margin-bottom:6px}
+.seg{display:inline-flex;background:var(--s1);border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px}
+.seg button{height:32px;padding:0 14px;border-radius:8px;color:var(--mu);font-size:13.5px;transition:all .2s}
+.seg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:var(--s3);color:var(--tx);box-shadow:0 1px 0 rgba(255,255,255,.05) inset}
+.field{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.field label,.lbl{font-size:12.5px;color:var(--tx2);font-weight:500}
+.inp{height:44px;border-radius:11px;background:var(--s1);border:1px solid var(--line2);padding:0 14px;outline:none;transition:border-color .2s,box-shadow .2s;width:100%}
+.inp:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(217,190,140,.12)}
+textarea.inp{height:auto;padding:12px 14px;resize:vertical;line-height:1.6}
+select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mu) 50%),linear-gradient(135deg,var(--mu) 50%,transparent 50%);background-position:calc(100% - 18px) 19px,calc(100% - 13px) 19px;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+.err{color:var(--bad);font-size:13px;min-height:20px;margin-top:10px}
+.demo-flag{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:11px;color:var(--acc);border:1px dashed rgba(217,190,140,.4);border-radius:8px;padding:5px 9px;letter-spacing:.02em}
+
+/* ---------- shell ---------- */
+#app{position:relative;z-index:1;display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:22px;background:rgba(10,10,11,.6);backdrop-filter:blur(20px)}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px}
+.brand b{font-family:var(--f-serif);font-weight:400;font-size:25px;letter-spacing:-.01em}
+.brand svg{width:28px;height:28px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:11px;height:40px;padding:0 12px;border-radius:10px;color:var(--tx2);text-decoration:none;font-size:14px;transition:background .2s,color .2s;position:relative}
+.nav a svg{width:18px;height:18px;opacity:.8}
+.nav a:hover{background:rgba(255,255,255,.03);color:var(--tx)}
+.nav a[aria-current="page"]{background:var(--s2);color:var(--tx);box-shadow:inset 0 0 0 1px var(--line)}
+.nav a[aria-current="page"]::before{content:"";position:absolute;left:-14px;top:10px;bottom:10px;width:2px;border-radius:2px;background:var(--acc)}
+.nav .count{margin-left:auto;font-family:var(--f-mono);font-size:11px;color:var(--mu);background:var(--s3);border-radius:6px;padding:1px 7px}
+.side-foot{margin-top:auto;display:flex;flex-direction:column;gap:12px}
+.me{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--s1)}
+.av{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--f-ui);font-weight:600;font-size:12.5px;color:#111;background:linear-gradient(135deg,var(--acc2),var(--acc));overflow:hidden;position:relative}
+.av img{width:100%;height:100%;object-fit:cover}
+.me .nm{font-weight:500;font-size:13.5px;line-height:1.2}
+.me .sub{font-size:11.5px;color:var(--mu)}
+main{min-width:0;padding:30px clamp(18px,3.2vw,44px) 120px}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:26px;flex-wrap:wrap}
+.ph h1{font-family:var(--f-serif);font-weight:400;font-size:clamp(34px,3.6vw,46px);line-height:1;letter-spacing:-.02em}
+.ph h1 em{font-style:italic;color:var(--acc)}
+.ph p{color:var(--mu);margin-top:8px}
+.kicker{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin-bottom:10px}
+
+/* ---------- cards ---------- */
+.card{background:linear-gradient(180deg,rgba(255,255,255,.022),rgba(255,255,255,.008));border:1px solid var(--line);border-radius:var(--r2);padding:20px}
+.card+.card{margin-top:14px}
+.card-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.card-h .n{font-family:var(--f-mono);font-size:11px;color:var(--acc);border:1px solid rgba(217,190,140,.3);border-radius:6px;padding:1px 6px}
+.card-h h3{font-size:15px;font-weight:500;font-family:var(--f-th)}
+.card-h .r{margin-left:auto;display:flex;gap:8px;align-items:center}
+.hint{font-size:12.5px;color:var(--mu)}
+
+/* ---------- compose ---------- */
+.compose{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:22px;align-items:start}
+.prow{display:flex;align-items:flex-start;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.prow:first-of-type{border-top:0;padding-top:2px}
+.prow .plab{display:flex;align-items:center;gap:10px;width:132px;flex:none;padding-top:5px;font-size:13.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;flex:1}
+.chip{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 12px 0 4px;border-radius:999px;border:1px solid var(--line2);background:var(--s1);font-size:13px;transition:all .2s var(--ease);position:relative}
+.chip .av{width:30px;height:30px;font-size:11px}
+.chip small{color:var(--mu);font-size:11.5px}
+.chip:hover{border-color:rgba(255,255,255,.22)}
+.chip[aria-pressed="true"]{border-color:var(--acc);background:rgba(217,190,140,.08);box-shadow:0 0 0 3px rgba(217,190,140,.08)}
+.chip[aria-pressed="true"]::after{content:"";position:absolute;left:24px;top:22px;width:13px;height:13px;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6.2l2 2 4-4.4' stroke='%231A1408' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/10px no-repeat;box-shadow:0 0 0 2px var(--bg)}
+.chip.add{border-style:dashed;color:var(--mu);padding:0 14px}
+.chip.add:hover{color:var(--tx)}
+.chip[data-status="expired"]{opacity:.5}
+.drop{border:1px dashed var(--line2);border-radius:16px;padding:26px;display:flex;align-items:center;gap:18px;transition:all .2s;background:rgba(255,255,255,.01);cursor:pointer}
+.drop:hover,.drop.over{border-color:var(--acc);background:rgba(217,190,140,.04)}
+.drop .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--s2);border:1px solid var(--line);flex:none}
+.drop .ic svg{width:24px;height:24px;color:var(--acc)}
+.drop b{font-weight:500;display:block}
+.mgrid{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.mitem{position:relative;width:118px;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:var(--s2);border:1px solid var(--line)}
+.mitem.wide{aspect-ratio:1}
+.mitem img,.mitem video{width:100%;height:100%;object-fit:cover;display:block}
+.mitem .tag{position:absolute;left:6px;bottom:6px;font-family:var(--f-mono);font-size:10px;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);border-radius:5px;padding:2px 5px}
+.mitem .tag.r{left:auto;right:6px}
+.mitem .x{position:absolute;right:6px;top:6px;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.6);display:grid;place-items:center;font-size:14px;line-height:1}
+.mitem .x:hover{background:var(--bad);color:#000}
+.mitem .bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.1)}
+.mitem .bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .2s}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}
+.tab{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:9px;color:var(--mu);font-size:13px;border:1px solid transparent}
+.tab[aria-selected="true"]{color:var(--tx);background:var(--s2);border-color:var(--line)}
+.tab .dot{width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.capwrap{position:relative}
+.capmeta{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:var(--mu);gap:12px;flex-wrap:wrap}
+.capmeta .over{color:var(--bad)}
+.tgl{display:inline-flex;align-items:center;gap:10px;font-size:13.5px;cursor:pointer;user-select:none}
+.tgl input{appearance:none;width:36px;height:21px;border-radius:999px;background:var(--s3);border:1px solid var(--line2);position:relative;transition:all .2s;flex:none;cursor:pointer}
+.tgl input::after{content:"";position:absolute;left:2px;top:2px;width:15px;height:15px;border-radius:50%;background:var(--tx2);transition:all .2s var(--ease)}
+.tgl input:checked{background:var(--acc);border-color:var(--acc)}
+.tgl input:checked::after{left:17px;background:var(--accInk)}
+.acc{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.acc+.acc{margin-top:10px}
+.acc summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;background:var(--s1)}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary .st{margin-left:auto;font-size:12px}
+.acc summary .chev{width:14px;height:14px;color:var(--mu);transition:transform .2s}
+.acc[open] summary .chev{transform:rotate(180deg)}
+.acc .bd{padding:16px;display:grid;gap:14px;border-top:1px solid var(--line)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.note{font-size:12.5px;color:var(--tx2);background:rgba(217,190,140,.06);border:1px solid rgba(217,190,140,.18);border-radius:11px;padding:10px 12px;line-height:1.55}
+.note.blue{background:rgba(141,181,240,.06);border-color:rgba(141,181,240,.2)}
+.note b{color:var(--tx);font-weight:500}
+.checks{display:flex;flex-wrap:wrap;gap:8px 18px}
+.when{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.quick{display:flex;gap:6px;flex-wrap:wrap}
+.actionbar{position:sticky;bottom:16px;margin-top:18px;z-index:5;display:flex;align-items:center;gap:14px;padding:12px 12px 12px 18px;border-radius:18px;border:1px solid var(--line2);background:rgba(22,22,26,.82);backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 20px 50px -20px rgba(0,0,0,.8)}
+.actionbar .sum{flex:1;min-width:0;font-size:13px;color:var(--tx2);display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center}
+.actionbar .btn-pri{height:44px;padding:0 22px;font-size:14.5px}
+.pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:999px;font-size:12px;border:1px solid var(--line2);white-space:nowrap}
+.pill i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.ok{color:var(--ok);border-color:rgba(127,209,164,.3);background:rgba(127,209,164,.06)}
+.pill.bad{color:var(--bad);border-color:rgba(240,138,126,.3);background:rgba(240,138,126,.06)}
+.pill.warn{color:var(--warn);border-color:rgba(232,194,106,.3);background:rgba(232,194,106,.06)}
+.pill.info{color:var(--info);border-color:rgba(141,181,240,.3);background:rgba(141,181,240,.06)}
+.pill.mut{color:var(--mu)}
+.pill.run i{animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.25}}
+
+/* preview */
+.pv{position:sticky;top:24px}
+.pv-tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.pv-tabs button{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 11px 0 7px;border-radius:9px;border:1px solid var(--line);font-size:12.5px;color:var(--mu)}
+.pv-tabs button[aria-selected="true"]{color:var(--tx);border-color:var(--line2);background:var(--s2)}
+.phone{width:100%;max-width:300px;margin:0 auto;aspect-ratio:9/19.2;border-radius:40px;padding:9px;background:linear-gradient(160deg,#2a2a2f,#0d0d10 40%,#1c1c21);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 80px -30px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.04)}
+.screen{position:relative;width:100%;height:100%;border-radius:32px;overflow:hidden;background:#000;isolation:isolate}
+.screen .media{position:absolute;inset:0;display:grid;place-items:center;background:#0b0b0d}
+.screen .media img,.screen .media video{width:100%;height:100%;object-fit:cover}
+.screen .media.contain img,.screen .media.contain video{object-fit:contain}
+.screen .empty{color:#5a5a60;font-size:12.5px;text-align:center;padding:30px;line-height:1.6}
+.screen .grad{position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(transparent,rgba(0,0,0,.75));pointer-events:none}
+.screen .top{position:absolute;top:0;left:0;right:0;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-family:var(--f-ui);font-size:12px;font-weight:600;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.screen .notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:84px;height:22px;border-radius:999px;background:#000;z-index:3}
+.screen .rail{position:absolute;right:10px;bottom:92px;display:flex;flex-direction:column;gap:16px;align-items:center;color:#fff;font-family:var(--f-ui);font-size:10px;font-weight:600}
+.screen .rail span{display:flex;flex-direction:column;align-items:center;gap:3px}
+.screen .rail svg{width:25px;height:25px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.4))}
+.screen .cap{position:absolute;left:14px;right:62px;bottom:22px;color:#fff;font-size:12px;line-height:1.45;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.screen .cap .who{display:flex;align-items:center;gap:8px;font-family:var(--f-ui);font-weight:600;font-size:12.5px;margin-bottom:7px}
+.screen .cap .who .av{width:26px;height:26px;font-size:10px}
+.screen .cap .who .fl{border:1px solid rgba(255,255,255,.7);border-radius:6px;padding:0 6px;font-size:10.5px;font-weight:500}
+.screen .cap p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.screen .ytt{font-weight:600;font-size:12.5px;margin-bottom:3px}
+.screen .tagpriv{position:absolute;top:44px;left:50%;transform:translateX(-50%);font-family:var(--f-ui);font-size:10.5px;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);padding:3px 9px;border-radius:999px;color:#fff;white-space:nowrap;z-index:2}
+.pv-checks{margin-top:18px;display:grid;gap:8px}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:12.8px;padding:10px 12px;border-radius:12px;background:var(--s1);border:1px solid var(--line)}
+.ck .s{flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:#000;margin-top:1px}
+.ck.ok .s{background:var(--ok)} .ck.bad .s{background:var(--bad)} .ck.warn .s{background:var(--warn)}
+.ck ul{list-style:none;color:var(--tx2)}
+.ck b{font-weight:500;color:var(--tx)}
+
+/* ---------- lists ---------- */
+.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.plist{display:grid;gap:12px}
+.post{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:start;padding:16px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.006))}
+.thumb{width:64px;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:var(--s3);position:relative}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb .k{position:absolute;bottom:4px;left:4px;font-family:var(--f-mono);font-size:9px;background:rgba(0,0,0,.6);padding:1px 4px;border-radius:4px}
+.post .cap{white-space:pre-line;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--tx);font-size:14px}
+.post .meta{display:flex;gap:10px;align-items:center;margin-top:6px;font-size:12px;color:var(--mu);flex-wrap:wrap}
+.tg{margin-top:12px;display:grid;gap:6px}
+.tg .t{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:8px 10px;border-radius:11px;background:var(--s1);border:1px solid var(--line);font-size:13px}
+.tg .t .who{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tg .t .who small{color:var(--mu);margin-left:6px}
+.tg .t .e{grid-column:2/-1;color:var(--bad);font-size:12px;margin-top:-2px}
+.tg .t .prog{grid-column:2/-1;height:3px;border-radius:2px;background:var(--s3);overflow:hidden}
+.tg .t .prog i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .6s var(--ease)}
+.empty-st{text-align:center;padding:60px 20px;color:var(--mu);border:1px dashed var(--line2);border-radius:20px}
+.empty-st h3{font-family:var(--f-serif);font-weight:400;font-size:28px;color:var(--tx);margin-bottom:6px}
+.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;margin-bottom:20px}
+.day{border:1px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center;background:var(--s1);min-height:74px;display:flex;flex-direction:column;gap:4px;align-items:center}
+.day .d{font-family:var(--f-mono);font-size:10px;color:var(--mu);text-transform:uppercase}
+.day .n{font-family:var(--f-serif);font-size:22px;line-height:1}
+.day .dots{display:flex;gap:3px;flex-wrap:wrap;justify-content:center}
+.day .dots i{width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.day.today{border-color:rgba(217,190,140,.45)}
+
+/* accounts */
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pcard{border:1px solid var(--line);border-radius:22px;padding:20px;background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.006));display:flex;flex-direction:column;gap:14px}
+.pcard .hd{display:flex;gap:14px;align-items:center}
+.pcard .hd h3{font-family:var(--f-ui);font-weight:600;font-size:16px}
+.pcard .hd p{font-size:12.5px;color:var(--mu)}
+.pcard .hd .btn{margin-left:auto}
+.alist{display:grid;gap:6px}
+.arow{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:12px;background:var(--s1);border:1px solid var(--line)}
+.arow .who{flex:1;min-width:0}
+.arow .who b{display:block;font-weight:500;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arow .who small{color:var(--mu);font-size:12px}
+.lim{font-size:12px;color:var(--mu);border-top:1px solid var(--line);padding-top:12px;line-height:1.6}
+.lim b{color:var(--tx2);font-weight:500}
+
+/* setup */
+.steps{counter-reset:s;display:grid;gap:10px}
+.step{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--s1)}
+.step::before{content:counter(s,decimal-leading-zero);font-family:var(--f-mono);font-size:12px;color:var(--acc);padding-top:2px}
+.step b{font-weight:500}
+.step p{color:var(--tx2);font-size:13px;margin-top:3px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:13px}
+.kv dt{color:var(--mu)}
+code{font-family:var(--f-mono);font-size:12px;background:var(--s3);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--acc2)}
+
+/* modal + toast */
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(5,5,6,.7);backdrop-filter:blur(8px);animation:fade .2s}
+.sheet{width:min(460px,100%);background:var(--s1);border:1px solid var(--line2);border-radius:22px;padding:22px;box-shadow:0 40px 100px -30px #000;animation:rise .3s var(--ease)}
+.sheet h3{font-family:var(--f-serif);font-weight:400;font-size:28px;line-height:1.1}
+.sheet .opts{display:grid;gap:8px;margin:16px 0}
+.sheet .opt{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--s2);cursor:pointer}
+.sheet .opt input{accent-color:var(--acc);width:16px;height:16px}
+.sheet .foot{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+.consent-brand{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:12.5px;color:var(--mu)}
+@keyframes fade{from{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}}
+#toasts{position:fixed;right:20px;bottom:20px;z-index:60;display:grid;gap:8px;max-width:min(380px,calc(100vw - 40px))}
+.toast{padding:12px 14px;border-radius:13px;background:var(--s2);border:1px solid var(--line2);box-shadow:0 20px 40px -16px #000;font-size:13.5px;display:flex;gap:10px;align-items:flex-start;animation:rise .3s var(--ease)}
+.toast .s{width:8px;height:8px;border-radius:50%;background:var(--acc);margin-top:7px;flex:none}
+.toast.ok .s{background:var(--ok)} .toast.bad .s{background:var(--bad)}
+
+/* generate */
+.gen{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:22px;align-items:start}
+.gen .card{position:sticky;top:24px}
+.gset{display:grid;gap:14px;margin-top:16px}
+.gset .lbl{display:block;margin-bottom:8px}
+.cost{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding:14px 14px 14px 16px;border-radius:16px;border:1px solid var(--line2);background:var(--s2)}
+.cost b{font-family:var(--f-serif);font-weight:400;font-size:26px;line-height:1}
+.cost small{display:block;color:var(--mu);font-size:11.5px;margin-top:3px}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.gcard{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--s1);display:flex;flex-direction:column}
+.gcard .vb{position:relative;aspect-ratio:9/16;background:#08080a;overflow:hidden}
+.gcard .vb.w{aspect-ratio:16/9}
+.gcard .vb video,.gcard .vb img{width:100%;height:100%;object-fit:cover;display:block}
+.gcard .run{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:10px;color:var(--tx2);font-size:12.5px;text-align:center;padding:16px;
+  background:linear-gradient(110deg,#121215 30%,#1d1b18 50%,#121215 70%);background-size:300% 100%;animation:sheen 2.2s linear infinite}
+.gcard .run .ring{width:44px;height:44px;border-radius:50%;border:2px solid rgba(217,190,140,.2);border-top-color:var(--acc);animation:spin 1s linear infinite}
+.gcard .run .tm{font-family:var(--f-mono);font-size:12px;color:var(--acc)}
+.gcard .bd{padding:12px;display:grid;gap:8px}
+.gcard .pr{font-size:12.8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:var(--tx)}
+.gcard .mt{font-size:11.5px;color:var(--mu);display:flex;gap:8px;flex-wrap:wrap}
+.gcard .ac{display:flex;gap:6px;flex-wrap:wrap}
+.gcard .er{font-size:12px;color:var(--bad)}
+@keyframes sheen{to{background-position:-300% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:1100px){.gen{grid-template-columns:1fr}.gen .card{position:static}}
+
+/* cart */
+.cart{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:22px;align-items:start}
+.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sty{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:11px 12px;border-radius:13px;border:1px solid var(--line2);background:var(--s1);transition:all .2s var(--ease);min-height:74px}
+.sty b{font-weight:500;font-size:13.5px}
+.sty span{font-size:11.8px;color:var(--mu);line-height:1.45}
+.sty:hover{border-color:rgba(255,255,255,.22)}
+.sty[aria-pressed="true"]{border-color:var(--acc);background:rgba(217,190,140,.08);box-shadow:0 0 0 3px rgba(217,190,140,.08)}
+.sty[aria-pressed="true"] b::after{content:" ✓";color:var(--acc)}
+.auto-card{border-color:rgba(217,190,140,.35);background:linear-gradient(180deg,rgba(217,190,140,.06),transparent 60%),var(--s1)}
+.auto-chans{display:flex;flex-direction:column;gap:10px;margin:4px 0 12px}
+.auto-chans .prow{display:flex;gap:10px;align-items:flex-start}
+.auto-chans .plab{min-width:92px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx2);padding-top:6px}
+.steps-mini{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px;counter-reset:s}
+.steps-mini li{counter-increment:s;font-size:12.5px;color:var(--tx2);display:flex;gap:8px;line-height:1.5}
+.steps-mini li::before{content:counter(s);flex:0 0 18px;height:18px;border-radius:50%;background:rgba(217,190,140,.14);color:var(--acc);font-size:11px;display:grid;place-items:center;margin-top:1px}
+.jobs{display:grid;gap:8px;margin-top:12px}
+.job{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line2);border-radius:12px;font-size:13px}
+.job b{font-weight:500}.job .r{margin-left:auto;white-space:nowrap}
+.guide{max-width:860px;display:grid;gap:16px}
+.eng{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}.eng[hidden]{display:none}
+.eng .seg button{white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.flow-dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:var(--mu)}.flow-dot.on{background:#5ad69a;box-shadow:0 0 0 3px rgba(90,214,154,.18)}.flow-dot.warn{background:var(--warn)}.flow-dot.off{background:#6b6b6b}
+.nav a.locked{opacity:.55}.nav a.locked::after{content:"🔒";font-size:11px;margin-left:auto}
+.mlist{display:grid;gap:10px;max-width:900px}
+.mrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 16px;border:1px solid var(--line2);border-radius:16px;background:var(--s1)}
+.mrow .nm{font-weight:500;min-width:120px}.mrow .fs{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.mrow .fs label{display:inline-flex;gap:6px;align-items:center;font-size:12.5px;padding:6px 10px;border:1px solid var(--line2);border-radius:999px;cursor:pointer;color:var(--tx2)}
+.mrow .fs input:checked+span{color:var(--acc)}
+.guide h3{font-weight:500;font-size:17px;margin-bottom:10px}
+.guide ol,.guide ul{margin:0;padding-left:20px;display:grid;gap:7px;color:var(--tx2);font-size:14px;line-height:1.65}
+.guide b{color:var(--tx);font-weight:500}
+.guide .tip{margin-top:12px;padding:10px 14px;border-radius:12px;background:rgba(217,190,140,.07);border:1px solid rgba(217,190,140,.22);font-size:13px;color:var(--tx2);line-height:1.6}
+.guide .toc{display:flex;flex-wrap:wrap;gap:8px}
+.pimgs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pimgs .pi2{position:relative;width:64px;height:64px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--s2)}
+.pimgs .pi2 img{width:100%;height:100%;object-fit:cover}
+.pimgs .pi2 button{position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.65);font-size:12px;line-height:1}
+.pimgs label{width:64px;height:64px;border-radius:10px;border:1px dashed var(--line2);display:grid;place-items:center;color:var(--mu);font-size:22px;cursor:pointer}
+.prod{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:start}
+.prod .im{width:96px;height:96px;border-radius:14px;overflow:hidden;background:var(--s3);display:grid;place-items:center;color:var(--mu);font-size:11px}
+.prod .im img{width:100%;height:100%;object-fit:cover}
+.prod h3{font-size:16px;font-weight:500;line-height:1.35}
+.prod ul{margin:8px 0 0 18px;color:var(--tx2);font-size:13px}
+.idea{border:1px solid var(--line);border-radius:18px;padding:16px;background:linear-gradient(180deg,rgba(255,255,255,.022),rgba(255,255,255,.006));display:grid;gap:10px}
+.idea+.idea{margin-top:12px}
+.idea .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.idea .hd h4{font-weight:500;font-size:15px}
+.idea textarea{font-family:var(--f-mono);font-size:12.5px;line-height:1.6}
+.idea .say{font-size:13px;color:var(--tx2);border-left:2px solid var(--acc);padding-left:10px}
+.idea .capx{font-size:13px;background:var(--s1);border:1px solid var(--line);border-radius:11px;padding:10px 12px;white-space:pre-line}
+.idea .ac{display:flex;gap:6px;flex-wrap:wrap}
+.ai-src{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mu);flex-wrap:wrap}
+.cost .ai-src b{font:500 12.5px var(--f-th);color:var(--tx)}
+a.btn{text-decoration:none}
+.seg button{white-space:nowrap}
+@media (max-width:1100px){.cart{grid-template-columns:1fr}}
+@media (max-width:480px){.sgrid{grid-template-columns:1fr}}
+
+/* responsive */
+@media (max-width:1180px){.compose{grid-template-columns:1fr}.pv{position:static}.phone{max-width:260px}}
+@media (max-width:900px){
+  #auth{grid-template-columns:1fr}.au-hero{border-right:0;border-bottom:1px solid var(--line);padding:34px 24px;gap:22px}.au-hero h1{margin:26px 0 14px}.au-card{padding:30px 0 50px}
+  #app{grid-template-columns:1fr}
+  .side{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;z-index:20;flex-direction:row;padding:8px;border-right:0;border-top:1px solid var(--line);background:rgba(10,10,11,.9)}
+  .side .brand,.side-foot{display:none}
+  .nav{flex-direction:row;flex:1;justify-content:space-around}
+  .nav a{flex-direction:column;height:auto;padding:6px 4px;gap:3px;font-size:10.5px}
+  .nav a[aria-current="page"]::before{display:none}
+  .nav .count{position:absolute;top:0;right:8px;padding:0 5px;font-size:9.5px}
+  main{padding:22px 16px 110px}
+  .pgrid{grid-template-columns:1fr}
+  .prow{flex-direction:column;gap:8px}.prow .plab{width:auto;padding:0}
+  .days{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .post{grid-template-columns:52px minmax(0,1fr)}.post .acts{grid-column:1/-1}
+  .actionbar{bottom:76px;padding:10px 10px 10px 14px;gap:10px}.actionbar #resetBtn{display:none}.actionbar .btn-pri{height:42px;padding:0 16px;font-size:13.5px}.actionbar .sum{font-size:12px;gap:4px 10px}
+  .row2{grid-template-columns:1fr}
+  .mobile-me{display:flex!important}
+}
+.mobile-me{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- svg sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7.6h2.6l.4-3.1h-3V8.4c0-.9.3-1.5 1.5-1.5h1.6V4.1c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.3H7.8v3.1h2.6V21h3.1z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M16.2 3c.3 2.3 1.8 3.9 4 4.1v3.1c-1.5.1-2.8-.4-4-1.2v6.2A5.6 5.6 0 1 1 10.6 9.6v3.2a2.5 2.5 0 1 0 2.5 2.4V3h3.1z"/></symbol>
+    <symbol id="i-yt" viewBox="0 0 24 24"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3L10 15z"/></symbol>
+    <symbol id="i-compose" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-queue" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4M12 8v4.5l3 2" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-accounts" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M15.5 6.2a3 3 0 0 1 0 5.6M18 14.8c1.3.7 2.1 2 2.5 4.2" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-setup" viewBox="0 0 24 24"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M19.4 13.5l1.6 1.2-2 3.4-1.9-.7a7 7 0 0 1-2 1.2L14.8 21h-4l-.3-2.4a7 7 0 0 1-2-1.2l-1.9.7-2-3.4 1.6-1.2a7 7 0 0 1 0-2.4L4.6 9.9l2-3.4 1.9.7a7 7 0 0 1 2-1.2L10.8 3h4l.3 2.4a7 7 0 0 1 2 1.2l1.9-.7 2 3.4-1.6 1.2a7 7 0 0 1 0 2.4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zM18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.2l2.1 10.2a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2L20.5 8H6.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19.5" r="1.4" fill="currentColor"/><circle cx="17" cy="19.5" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5M8 7h8M8 11h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.3l-1.3-1.2C5.4 14.4 2 11.3 2 7.6 2 4.5 4.4 2 7.5 2c1.7 0 3.4.8 4.5 2.1A6 6 0 0 1 16.5 2C19.6 2 22 4.5 22 7.6c0 3.7-3.4 6.8-8.7 11.5L12 20.3z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C6.5 3 2 6.9 2 11.6c0 2.6 1.4 4.9 3.6 6.5L5 21.5l3.7-2.1c1 .3 2.1.4 3.3.4 5.5 0 10-3.9 10-8.6S17.5 3 12 3z"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path fill="currentColor" d="M14 4l8 7.5-8 7.5v-4.6C8.5 14.4 5 16 2 20c.8-5.6 4-10.6 12-11.5V4z"/></symbol>
+    <symbol id="i-logo" viewBox="0 0 32 32"><circle cx="16" cy="16" r="3.4" fill="#D9BE8C"/><path d="M9.3 22.7a9.5 9.5 0 0 1 0-13.4M22.7 9.3a9.5 9.5 0 0 1 0 13.4" stroke="#D9BE8C" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M5.2 26.8a15.3 15.3 0 0 1 0-21.6M26.8 5.2a15.3 15.3 0 0 1 0 21.6" stroke="#D9BE8C" stroke-opacity=".45" stroke-width="1.6" fill="none" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ AUTH ============ -->
+<section id="auth" hidden>
+  <div class="au-hero">
+    <div class="brand"><svg><use href="#i-logo"/></svg><b>Castline</b></div>
+    <div>
+      <div class="kicker">Multi-platform publisher</div>
+      <h1>One take.<br><em>Every feed.</em></h1>
+      <p>อัปคลิปครั้งเดียว ลง Facebook, Instagram, TikTok และ YouTube ได้ทุกช่องที่คุณดูแล พร้อมตั้งเวลาและดูผลการโพสต์ในที่เดียว</p>
+      <div class="au-rail" aria-hidden="true">
+        <span class="pi fb"><svg><use href="#i-fb"/></svg></span>
+        <span class="pi ig"><svg><use href="#i-ig"/></svg></span>
+        <span class="pi tt"><svg><use href="#i-tt"/></svg></span>
+        <span class="pi yt"><svg><use href="#i-yt"/></svg></span>
+      </div>
+    </div>
+    <div class="au-foot">เชื่อมต่อผ่าน API ทางการของ Meta, TikTok และ Google เท่านั้น</div>
+    <div class="au-orbit" aria-hidden="true"></div>
+  </div>
+  <div class="au-card">
+    <h2 id="auTitle">เข้าสู่ระบบ</h2>
+    <p class="mu" style="margin-bottom:18px">ใช้ชื่อผู้ใช้และรหัสผ่าน ไม่ต้องใช้อีเมล</p>
+    <div class="seg" role="tablist">
+      <button type="button" role="tab" id="tabLogin" aria-selected="true">เข้าสู่ระบบ</button>
+      <button type="button" role="tab" id="tabSignup" aria-selected="false">สมัครสมาชิก</button>
+    </div>
+    <form id="authForm" novalidate>
+      <div class="field"><label for="auUser">ชื่อผู้ใช้</label><input class="inp" id="auUser" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+      <div class="field"><label for="auPass">รหัสผ่าน</label><input class="inp" id="auPass" type="password" autocomplete="current-password" required></div>
+      <div class="field" id="auPass2Wrap" hidden><label for="auPass2">ยืนยันรหัสผ่าน</label><input class="inp" id="auPass2" type="password" autocomplete="new-password"></div>
+      <p class="hint" id="auHint" hidden style="margin-top:8px">ภาษาอังกฤษตัวเล็ก ตัวเลข หรือ _ 3–20 ตัว · รหัสผ่านอย่างน้อย 6 ตัว</p>
+      <div class="err" id="authErr" role="alert"></div>
+      <button class="btn btn-pri" id="authSubmit" style="width:100%;height:46px;margin-top:6px">เข้าสู่ระบบ</button>
+    </form>
+    <p style="margin-top:18px"><span class="demo-flag" id="authDemo" hidden>โหมดทดลอง · ใส่ชื่อ/รหัสอะไรก็ได้ ข้อมูลอยู่ในเบราว์เซอร์นี้</span></p>
+  </div>
+</section>
+
+<!-- ============ APP ============ -->
+<div id="app" hidden>
+  <aside class="side">
+    <div class="brand"><svg><use href="#i-logo"/></svg><b>Castline</b></div>
+    <nav class="nav" aria-label="เมนูหลัก">
+      <a href="#compose" data-view="compose"><svg><use href="#i-compose"/></svg>สร้างโพสต์</a>
+      <a href="#generate" data-view="generate"><svg><use href="#i-spark"/></svg>เจนคลิป<span class="count" id="cGen" hidden></span></a>
+      <a href="#cart" data-view="cart"><svg><use href="#i-cart"/></svg>คลิปปักตะกร้า</a>
+      <a href="#queue" data-view="queue"><svg><use href="#i-queue"/></svg>คิวตั้งเวลา<span class="count" id="cQueue" hidden></span></a>
+      <a href="#history" data-view="history"><svg><use href="#i-history"/></svg>ประวัติ<span class="count" id="cRun" hidden></span></a>
+      <a href="#accounts" data-view="accounts"><svg><use href="#i-accounts"/></svg>ช่องที่เชื่อม<span class="count" id="cAcc" hidden></span></a>
+      <a href="#setup" data-view="setup"><svg><use href="#i-setup"/></svg>ตั้งค่าระบบ</a>
+      <a href="#members" data-view="members" id="navMembers" hidden><svg><use href="#i-accounts"/></svg>สมาชิก</a>
+      <a href="#guide" data-view="guide"><svg><use href="#i-book"/></svg>วิธีใช้</a>
+    </nav>
+    <div class="side-foot">
+      <span class="demo-flag" id="demoFlag" hidden>DEMO · ข้อมูลอยู่ในเบราว์เซอร์นี้</span>
+      <div class="me"><div class="av" id="meAv">T</div><div style="min-width:0;flex:1"><div class="nm" id="meName">—</div><div class="sub" id="meRole">สมาชิก</div></div>
+        <button class="btn btn-gh btn-xs" id="logout">ออก</button></div>
+    </div>
+  </aside>
+
+  <main id="main">
+    <!-- COMPOSE -->
+    <section data-page="compose">
+      <div class="ph">
+        <div><div class="kicker">Compose</div><h1>โพสต์ครั้งเดียว <em>ลงทุกช่อง</em></h1><p>เหมาะกับคลิปแนวตั้ง 9:16 สำหรับ Reels, Shorts และ TikTok โพสต์รูปก็ได้</p></div>
+        <div class="mobile-me" style="gap:8px;align-items:center"><span class="demo-flag" id="demoFlagM" hidden>DEMO</span><button class="btn btn-gh btn-sm" id="logoutM">ออกจากระบบ</button></div>
+      </div>
+      <div class="compose">
+        <div>
+          <div class="card">
+            <div class="card-h"><span class="n">01</span><h3>เลือกช่องที่จะลง</h3><div class="r"><span class="hint" id="selCount">ยังไม่ได้เลือก</span><button class="btn btn-gh btn-xs" id="selAll">เลือกทั้งหมด</button></div></div>
+            <div id="chanRows"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-h"><span class="n">02</span><h3>คลิปหรือรูป</h3><div class="r"><span class="hint">คลิป 1 คลิป หรือรูปได้ถึง 10 รูป</span></div></div>
+            <label class="drop" id="drop" for="fileIn">
+              <span class="ic"><svg><use href="#i-up"/></svg></span>
+              <span><b>ลากคลิปแนวตั้งมาวาง หรือกดเพื่อเลือกไฟล์</b><span class="hint">MP4 / MOV แนะนำ 1080×1920, 3 วินาที – 3 นาที · หรือ JPG / PNG</span></span>
+            </label>
+            <input type="file" id="fileIn" accept="video/mp4,video/quicktime,video/*,image/jpeg,image/png,image/webp" multiple hidden>
+            <div class="mgrid" id="mgrid"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-h"><span class="n">03</span><h3>แคปชั่น</h3><div class="r"><label class="tgl" id="splitWrap"><input type="checkbox" id="splitCap"><span>แยกข้อความรายแพลตฟอร์ม</span></label></div></div>
+            <div class="tabs" id="capTabs" role="tablist" hidden></div>
+            <div class="field" id="ytTitleWrap" hidden style="margin-top:0;margin-bottom:12px"><label for="ytTitle">ชื่อคลิป YouTube <span class="mu">(จำเป็น ไม่เกิน 100 ตัว)</span></label><input class="inp" id="ytTitle" maxlength="100" placeholder="เช่น รีวิวไอเทมใหม่ใน 30 วินาที"></div>
+            <div class="capwrap"><textarea class="inp" id="cap" rows="6" placeholder="เขียนแคปชั่น ใส่ #แฮชแท็ก ได้เลย…"></textarea></div>
+            <div class="capmeta"><span id="capInfo"></span><span id="capCount" class="mono"></span></div>
+          </div>
+
+          <div class="card" id="optCard" hidden>
+            <div class="card-h"><span class="n">04</span><h3>ตั้งค่าแต่ละแพลตฟอร์ม</h3></div>
+            <div id="optBox"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-h"><span class="n" id="whenN">05</span><h3>เวลาโพสต์</h3></div>
+            <div class="when">
+              <div class="seg" role="radiogroup" aria-label="เวลาโพสต์">
+                <button type="button" id="wNow" aria-pressed="true">โพสต์เลย</button>
+                <button type="button" id="wLater" aria-pressed="false">ตั้งเวลา</button>
+              </div>
+              <div id="laterBox" hidden style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+                <input class="inp" type="datetime-local" id="when" style="width:auto;height:38px">
+                <div class="quick">
+                  <button type="button" class="btn btn-gh btn-xs" data-q="20">คืนนี้ 20:00</button>
+                  <button type="button" class="btn btn-gh btn-xs" data-q="t12">พรุ่งนี้ 12:00</button>
+                  <button type="button" class="btn btn-gh btn-xs" data-q="t19">พรุ่งนี้ 19:00</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="actionbar">
+            <div class="sum" id="sum"></div>
+            <button class="btn btn-gh btn-sm" id="resetBtn" type="button">ล้าง</button>
+            <button class="btn btn-pri" id="goBtn" type="button" disabled>โพสต์</button>
+          </div>
+        </div>
+
+        <aside class="pv" aria-label="ตัวอย่าง">
+          <div class="pv-tabs" id="pvTabs" role="tablist"></div>
+          <div class="phone"><div class="screen" id="screen"></div></div>
+          <div class="pv-checks" id="pvChecks"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- GENERATE -->
+    <section data-page="generate" hidden>
+      <div class="ph"><div><div class="kicker">Generate · Veo</div><h1>เจนคลิป<em>จาก prompt</em></h1><p>ใช้ Veo โมเดลเดียวกับใน Google Flow ผ่าน Gemini API ทางการ เจนเสร็จแล้วกดส่งไปหน้าโพสต์ได้ทันที</p></div></div>
+      <div class="gen">
+        <div class="card">
+          <div class="card-h"><h3>Prompt</h3><div class="r"><span class="hint mono" id="gLen">0 / 4000</span></div></div>
+          <textarea class="inp" id="gPrompt" rows="7" maxlength="4000" placeholder="อธิบายฉาก กล้อง แสง และเสียง เช่น Slow dolly-in on a glowing gold scroll floating above a dark marble table, cinematic rim light, soft particles, deep bass whoosh"></textarea>
+          <div class="quick" id="gPresets" style="margin-top:10px"></div>
+          <div class="gset">
+            <div class="field" style="margin:0"><label for="gModel">รุ่น</label><select class="inp" id="gModel"></select></div>
+            <div class="row2">
+              <div><span class="lbl">สัดส่วน</span><div class="seg" id="gAspect"><button type="button" data-v="9:16" aria-pressed="true">9:16 แนวตั้ง</button><button type="button" data-v="16:9" aria-pressed="false">16:9</button></div></div>
+              <div><span class="lbl">ความยาว</span><div class="seg" id="gDur"><button type="button" data-v="4" aria-pressed="false">4 วิ</button><button type="button" data-v="6" aria-pressed="false">6 วิ</button><button type="button" data-v="8" aria-pressed="true">8 วิ</button></div></div>
+            </div>
+            <div><span class="lbl">ความละเอียด</span><div class="seg" id="gRes"><button type="button" data-v="720p" aria-pressed="true">720p</button><button type="button" data-v="1080p" aria-pressed="false">1080p</button></div></div>
+            <div class="field" style="margin:0"><label for="gNeg">ไม่เอาอะไรในคลิป <span class="mu">(ไม่ใส่ก็ได้)</span></label><input class="inp" id="gNeg" placeholder="text, watermark, blurry, distorted hands"></div>
+          </div>
+          <div class="eng" data-engine id="gEng" hidden><span class="lbl">เจนด้วย</span><div class="seg"><button type="button" data-v="veo" aria-pressed="true">Veo (Gemini API)</button><button type="button" data-v="flow" aria-pressed="false"><span class="flow-dot off"></span>Flow บน Mac</button></div></div>
+          <div class="cost"><div><b id="gCost">≈ ฿0</b><small id="gCostSub">ราคาประมาณ จ่ายกับ Google ตามวินาทีที่เจน</small></div><button class="btn btn-pri" id="gGo" type="button" style="height:46px;padding:0 22px" disabled>เจนคลิป</button></div>
+          <p class="hint" id="gNote" style="margin-top:12px"></p>
+        </div>
+        <div><div class="toolbar"><h3 style="font-weight:500;font-size:15px">คลิปที่เจนแล้ว</h3><span class="hint" id="gCount"></span></div><div class="ggrid" id="gList"></div></div>
+      </div>
+    </section>
+
+    <!-- CART -->
+    <section data-page="cart" hidden>
+      <div class="ph"><div><div class="kicker">Affiliate · ปักตะกร้า</div><h1>คลิป<em>ปักตะกร้า</em></h1><p>แปะลิงก์สินค้า ระบบอ่านสินค้าแล้วเขียน prompt ตามแนวที่เลือก เอาไปเจนใน Google Flow หรือเจนด้วย Veo ที่นี่ แล้วส่งเข้า TikTok เป็นร่างเพื่อปักตะกร้า</p></div></div>
+      <div class="cart">
+        <div>
+          <div class="card">
+            <div class="card-h"><span class="n">01</span><h3>สินค้า</h3></div>
+            <div class="field" style="margin-top:0"><label for="cUrl">ลิงก์สินค้า</label><input class="inp" id="cUrl" inputmode="url" placeholder="https://shopee.co.th/… หรือ Lazada, TikTok Shop"></div>
+            <div class="field"><label for="cNotes">รายละเอียดเพิ่ม <span class="mu">(ไม่ใส่ก็ได้ ช่วยให้ prompt แม่นขึ้น)</span></label><textarea class="inp" id="cNotes" rows="3" placeholder="เช่น ยาสีฟันสมุนไพร ฟันขาว ลมหายใจหอม ราคา 99 บาท ซื้อ 1 แถม 1"></textarea></div>
+            <div class="field"><span class="lbl">รูปสินค้า <span class="mu">(ใช้เป็นเฟรมแรกของคลิป ช่วยให้หน้าตาสินค้าตรงของจริง)</span></span>
+              <div class="pimgs" id="cImgs"></div><input type="file" id="cImgIn" accept="image/jpeg,image/png,image/webp" multiple hidden></div>
+          </div>
+          <div class="card">
+            <div class="card-h"><span class="n">02</span><h3>เลือกแนวคลิป</h3><div class="r"><span class="hint" id="cStyCount">เลือกได้ถึง 4 แนว</span></div></div>
+            <div class="sgrid" id="cStyles"></div>
+          </div>
+          <div class="card">
+            <div class="card-h"><span class="n">03</span><h3>เสียงและความยาว</h3></div>
+            <div class="when" style="gap:18px">
+              <div><span class="lbl" style="display:block;margin-bottom:8px">เสียงพูด</span><div class="seg" id="cVoice"><button type="button" data-v="th" aria-pressed="true">พากย์ไทย</button><button type="button" data-v="none" aria-pressed="false">เพลงอย่างเดียว</button></div></div>
+              <div><span class="lbl" style="display:block;margin-bottom:8px">ความยาว</span><div class="seg" id="cDur"><button type="button" data-v="6" aria-pressed="false">6 วิ</button><button type="button" data-v="8" aria-pressed="true">8 วิ</button></div></div>
+            </div>
+            <div class="eng" data-engine id="cEng" hidden><span class="lbl">เจนด้วย</span><div class="seg"><button type="button" data-v="veo" aria-pressed="true">Veo (Gemini API)</button><button type="button" data-v="flow" aria-pressed="false"><span class="flow-dot off"></span>Flow บน Mac</button></div></div>
+            <div class="cost"><div><span class="ai-src" id="cAi"></span><small id="cHint">ให้ AI อ่านสินค้าแล้วเขียน prompt ภาษาอังกฤษ พร้อมคำอธิบายไทยและแคปชั่น</small></div><button class="btn btn-pri" id="cGo" type="button" style="height:46px;padding:0 20px">เขียน prompt</button></div>
+          </div>
+          <div class="card auto-card" id="aCard">
+            <div class="card-h"><span class="n">⚡</span><h3>เจนแล้วส่งเข้าช่องเลย</h3><div class="r"><span class="pill mut">ปุ่มเดียวจบ</span></div></div>
+            <ol class="steps-mini"><li>AI อ่านสินค้าจากลิงก์ แล้วเขียน prompt ตามแนวที่เลือก</li><li>Veo เจนคลิปแนวละ 1 คลิป (สูงสุด 3 คลิปต่อครั้ง)</li><li>ส่งคลิป + แคปชั่นเข้าช่องที่เลือกให้เอง TikTok เข้ากล่องร่างในแอป ให้คุณกดปักตะกร้าแล้วโพสต์</li></ol>
+            <span class="lbl" style="display:block;margin-bottom:6px">ส่งเข้าช่องไหน</span>
+            <div class="auto-chans" id="aChans"></div>
+            <p class="hint" id="aNote">FB / IG / YouTube ไม่มีตะกร้า ระบบใส่ลิงก์สินค้าท้ายแคปชั่นให้ · เปิดหน้าเว็บค้างไว้จนคลิปเจนเสร็จ (ประมาณ 1-3 นาที)</p>
+            <div class="cost"><div><small id="aCost">เลือกแนวและช่องก่อน</small></div><button class="btn btn-pri" id="aGo" type="button" style="height:46px;padding:0 20px">⚡ เจนแล้วส่งเลย</button></div>
+            <div class="jobs" id="aJobs"></div>
+          </div>
+        </div>
+        <div>
+          <div class="card" id="cProd" hidden></div>
+          <div id="cIdeas"><div class="empty-st"><h3>ยังไม่มี prompt</h3><p>แปะลิงก์สินค้า เลือกแนว แล้วกด “เขียน prompt”</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUEUE -->
+    <section data-page="queue" hidden>
+      <div class="ph"><div><div class="kicker">Schedule</div><h1>คิว<em>ตั้งเวลา</em></h1><p>โพสต์ที่รอลงตามเวลา ระบบจะลงให้เองแม้ปิดหน้าเว็บ</p></div>
+        <a class="btn btn-pri" href="#compose">+ สร้างโพสต์</a></div>
+      <div class="days" id="days"></div>
+      <div class="plist" id="queueList"></div>
+    </section>
+
+    <!-- HISTORY -->
+    <section data-page="history" hidden>
+      <div class="ph"><div><div class="kicker">History</div><h1>ประวัติ<em>การโพสต์</em></h1><p>สถานะแยกทุกช่อง กดดูโพสต์จริงหรือสั่งลองใหม่เฉพาะช่องที่พลาดได้</p></div>
+        <div class="seg" id="hFilter">
+          <button type="button" data-f="all" aria-pressed="true">ทั้งหมด</button>
+          <button type="button" data-f="run" aria-pressed="false">กำลังลง</button>
+          <button type="button" data-f="ok" aria-pressed="false">สำเร็จ</button>
+          <button type="button" data-f="bad" aria-pressed="false">มีปัญหา</button>
+        </div></div>
+      <div class="plist" id="histList"></div>
+    </section>
+
+    <!-- ACCOUNTS -->
+    <section data-page="accounts" hidden>
+      <div class="ph"><div><div class="kicker">Channels</div><h1>ช่องที่<em>เชื่อมไว้</em></h1><p>เชื่อมได้หลายเพจ หลายบัญชี หลายช่องต่อแพลตฟอร์ม ผ่านหน้ายินยอมของแพลตฟอร์มเอง ระบบไม่เห็นรหัสผ่านของคุณ</p></div></div>
+      <div class="pgrid" id="pgrid"></div>
+    </section>
+
+    <!-- SETUP -->
+    <section data-page="locked" hidden>
+      <div class="ph"><div><div class="kicker">Locked</div><h1>ยังไม่ได้<em>ปลดล็อก</em></h1><p id="lockMsg">บัญชีนี้ยังใช้หน้านี้ไม่ได้ ติดต่อเจ้าของระบบเพื่อปลดล็อก</p></div></div>
+      <div class="card" style="max-width:560px"><p class="hint" style="font-size:14px;color:var(--tx2)">หน้าที่ใช้ได้เลย: <a class="link" href="#compose">สร้างโพสต์</a> · <a class="link" href="#queue">คิวตั้งเวลา</a> · <a class="link" href="#history">ประวัติ</a> · <a class="link" href="#accounts">ช่องที่เชื่อม</a></p></div>
+    </section>
+
+    <section data-page="members" hidden>
+      <div class="ph"><div><div class="kicker">Members</div><h1>สมาชิก<em>และสิทธิ์</em></h1><p>บัญชีเจ้าของใช้ได้ทุกอย่าง สมาชิกคนอื่นใช้ได้แค่ โพสต์ คิว ประวัติ และเชื่อมช่อง จนกว่าคุณจะกดปลดล็อกให้</p></div></div>
+      <div class="mlist" id="mList"></div>
+    </section>
+
+    <section data-page="guide" hidden>
+      <div class="ph"><div><div class="kicker">Guide</div><h1>วิธี<em>ใช้งาน</em></h1><p>ทุกหน้าในเว็บนี้ทำอะไรได้ และต้องกดอะไรตามลำดับ</p></div></div>
+      <div class="guide">
+        <div class="card"><h3>เริ่มต้นครั้งแรก</h3><ol>
+          <li>ไปที่ <a class="link" href="#accounts">ช่องที่เชื่อม</a> กดเชื่อม Facebook (ได้ทั้งเพจและ IG ที่ผูกกับเพจ), TikTok, YouTube ล็อกอินบัญชีไหนก็ได้หลายบัญชี</li>
+          <li>ไปที่ <a class="link" href="#setup">ตั้งค่าระบบ</a> เลือก AI ที่ใช้คิด prompt: Gemini, Claude หรือ <b>API อื่น</b> (เช่น fableai: Base URL <code>https://api.fableaiapi.com</code>, รูปแบบ Anthropic, รุ่น <code>claude-fable-5-2</code>) แล้วกดบันทึก</li>
+          <li>ถ้าจะเจนคลิปด้วย Veo ในเว็บ ต้องตั้งคีย์ Gemini ที่ผูกบัตรไว้ในหลังบ้าน (ดู SETUP-TH.md)</li></ol></div>
+        <div class="card"><h3>⚡ คลิปปักตะกร้าแบบปุ่มเดียว</h3><ol>
+          <li>เปิด <a class="link" href="#cart">คลิปปักตะกร้า</a> แปะลิงก์สินค้า (Shopee, Lazada, TikTok Shop) ใส่รายละเอียดเพิ่มหรืออัปรูปสินค้าได้ ยิ่งข้อมูลเยอะ prompt ยิ่งแม่น</li>
+          <li>เลือกแนวคลิป 1-3 แนว เลือกเสียงพากย์และความยาว</li>
+          <li>ในการ์ด <b>เจนแล้วส่งเข้าช่องเลย</b> เลือกช่องปลายทาง แล้วกด <b>⚡ เจนแล้วส่งเลย</b></li>
+          <li>รอ 1-3 นาที (เปิดหน้าเว็บค้างไว้) ระบบเจนคลิปแล้วส่งเข้าช่องเอง ดูสถานะได้ที่การ์ดเดียวกันและหน้า <a class="link" href="#history">ประวัติ</a></li>
+          <li><b>TikTok:</b> เปิดแอป TikTok ดูการแจ้งเตือน/กล่องร่าง กดคลิปนั้น > เพิ่มลิงก์ > สินค้า > เลือกสินค้า > โพสต์</li></ol>
+          <div class="tip">API ของ TikTok ปักตะกร้าให้อัตโนมัติไม่ได้ (เป็นแบบนี้ทุกเครื่องมือ) เลยส่งเป็นร่างให้กดปักเองในแอป ใช้เวลาประมาณ 30 วินาทีต่อคลิป และส่งร่างค้างได้ไม่เกิน 5 คลิปต่อวันต่อบัญชี</div></div>
+        <div class="card"><h3>คลิปปักตะกร้าแบบเลือกเอง</h3><ol>
+          <li>แปะลิงก์ เลือกแนว แล้วกด <b>เขียน prompt</b> จะได้ prompt อังกฤษ คำอธิบายไทย บทพูด และแคปชั่น แก้ prompt ได้ก่อนเจน</li>
+          <li><b>คัดลอก + เปิด Flow</b>: คัดลอก prompt แล้วเปิด Google Flow ให้ วางแล้วเจนใน Flow (ใช้เครดิต Flow ของคุณ) ดาวน์โหลดคลิปมาอัปในหน้า สร้างโพสต์</li>
+          <li><b>เจนด้วย Veo ที่นี่</b>: เจนในเว็บนี้เลย เสร็จแล้วไปที่หน้า <a class="link" href="#generate">เจนคลิป</a> กด “ใช้คลิปนี้โพสต์” ระบบใส่แคปชั่นและตั้ง TikTok เป็นร่างให้</li></ol></div>
+        <div class="card"><h3>โพสต์คลิปหรือรูปทั่วไป</h3><ol>
+          <li><a class="link" href="#compose">สร้างโพสต์</a>: เลือกช่อง (เลือกได้หลายช่องหลายแพลตฟอร์ม) อัปคลิปหรือรูป</li>
+          <li>เขียนแคปชั่น ถ้าอยากให้แต่ละแพลตฟอร์มต่างกัน เปิด “แยกแคปชั่นตามแพลตฟอร์ม”</li>
+          <li>ตั้งค่าแต่ละแพลตฟอร์ม (Reels/สตอรี่, ใครดูได้, ชื่อคลิป YouTube) ดูตัวอย่างบนจอมือถือด้านขวา</li>
+          <li>เลือก <b>โพสต์เลย</b> หรือ <b>ตั้งเวลา</b> โพสต์ที่ตั้งเวลาไว้ระบบลงให้เองแม้ปิดเว็บ ดูได้ที่ <a class="link" href="#queue">คิวตั้งเวลา</a></li>
+          <li>ช่องไหนลงไม่สำเร็จ ไปที่ <a class="link" href="#history">ประวัติ</a> กด “ลองใหม่” เฉพาะช่องนั้น</li></ol></div>
+        <div class="card"><h3>เจนคลิปจาก prompt ของคุณเอง</h3><ol>
+          <li><a class="link" href="#generate">เจนคลิป</a>: พิมพ์ prompt (อังกฤษได้ผลดีสุด) หรือกดแนวตัวอย่าง เลือกรุ่น สัดส่วน ความยาว ความละเอียด ดูราคาประมาณก่อนกด</li>
+          <li>เจนได้พร้อมกันสูงสุด 3 คลิป เสร็จแล้วกด “ใช้คลิปนี้โพสต์”</li></ol></div>
+        <div class="card"><h3>เจนด้วยเครดิต Google Flow (ตัวช่วยบน Mac)</h3><ol>
+          <li>บน Mac ดับเบิลคลิก <code>start.command</code> ในโฟลเดอร์ <code>~/Claude/castline-flow</code> ครั้งแรกให้ล็อกอิน Google ในหน้าต่าง Chrome ของตัวช่วย</li>
+          <li>เปิด Castline บน Mac เครื่องเดียวกัน ในหน้า คลิปปักตะกร้า หรือ เจนคลิป เลือก <b>เจนด้วย: Flow บน Mac</b> จุดสีเขียว = ตัวช่วยพร้อม</li>
+          <li>กดเจนหรือ ⚡ เหมือนเดิม ตัวช่วยจะวาง prompt ใส่รูปสินค้า กดเจนใน Flow ดาวน์โหลด แล้วส่งคลิปกลับมาให้เอง ทำทีละคลิป</li></ol>
+          <div class="tip">การคุมเว็บ Flow อัตโนมัติผิดข้อตกลงของ Google บัญชีอาจถูกจำกัดได้ ถ้า Flow ขึ้นยืนยันตัวตน เครดิตหมด หรือหน้าเว็บเปลี่ยน ตัวช่วยจะหยุดและแจ้ง ไม่พยายามข้าม</div></div>
+        <div class="card"><h3>บัญชีเจ้าของและสมาชิก</h3><ul>
+          <li>บัญชีเจ้าของใช้ได้ทุกหน้า ทุกปุ่ม สมาชิกคนอื่นใช้ได้แค่ โพสต์ คิว ประวัติ และเชื่อมช่อง</li>
+          <li>ปลดล็อกให้สมาชิกรายคนที่หน้า <a class="link" href="#members">สมาชิก</a> (เห็นเฉพาะเจ้าของ): เจนคลิป, คลิปปักตะกร้า, ⚡ เจนแล้วส่งเลย, Flow บน Mac</li></ul></div>
+        <div class="card"><h3>ข้อจำกัดที่ควรรู้</h3><ul>
+          <li>TikTok ที่ยังไม่ผ่าน audit โพสต์ตรงได้แค่ “เฉพาะฉัน” (โหมดส่งร่างไม่ติดข้อนี้)</li>
+          <li>YouTube ที่โปรเจกต์ยังไม่ผ่าน verify คลิปจะขึ้นเป็นส่วนตัว</li>
+          <li>คลิปที่มีคน AI ระบบติดป้าย “สร้างด้วย AI” ให้เอง และแคปชั่นไม่ควรบอกว่าเป็นรีวิวจากลูกค้าจริง</li>
+          <li>Shopee / TikTok Shop บางหน้าอ่านจากลิงก์ไม่ได้ ให้พิมพ์ชื่อและจุดเด่นในช่องรายละเอียด หรืออัปรูปเอง</li></ul></div>
+      </div>
+    </section>
+
+    <section data-page="setup" hidden>
+      <div class="ph"><div><div class="kicker">Setup</div><h1>ตั้งค่า<em>ระบบ</em></h1><p>สถานะการเชื่อมต่อหลังบ้าน และสิ่งที่ต้องสมัครกับแต่ละแพลตฟอร์ม</p></div></div>
+      <div class="card"><div class="card-h"><h3>สถานะตอนนี้</h3></div><dl class="kv" id="sysKv"></dl></div>
+      <div class="card"><div class="card-h"><h3>ขั้นตอนเปิดใช้งานจริง</h3><div class="r"><span class="hint">รายละเอียดเต็มใน backend/SETUP-TH.md</span></div></div>
+        <div class="steps">
+          <div class="step"><div><b>Supabase</b><p>สร้างโปรเจกต์ (สิงคโปร์) › รัน <code>schema.sql</code> › ปิด Confirm email › ใส่ Project URL + anon key ใน <code>CONFIG</code> ของหน้านี้</p></div></div>
+          <div class="step"><div><b>Meta (Facebook + Instagram)</b><p>สร้างแอปที่ developers.facebook.com แบบ Business › เพิ่ม Facebook Login + Instagram › ใส่ Redirect URI › คุณเป็นแอดมินแอปจึงใช้กับเพจของตัวเองได้ทันที (ต้องผ่าน App Review เมื่อให้คนอื่นใช้)</p></div></div>
+          <div class="step"><div><b>TikTok</b><p>สร้างแอปที่ developers.tiktok.com › เพิ่ม Login Kit + Content Posting API (เปิด Direct Post) › ก่อนผ่าน audit โพสต์ได้แบบ “ส่วนตัว” เท่านั้น</p></div></div>
+          <div class="step"><div><b>YouTube</b><p>Google Cloud › เปิด YouTube Data API v3 › OAuth consent + Client ID แบบ Web › ก่อนผ่าน audit คลิปที่อัปผ่าน API จะเป็น “ส่วนตัว”</p></div></div>
+          <div class="step"><div><b>Gemini (เจนคลิป Veo + อ่านสินค้า)</b><p>aistudio.google.com › Get API key › เปิด billing › ใส่ secret <code>GEMINI_API_KEY</code> · ถ้าจะใช้ Claude หรือ API อื่นคิด prompt ตั้งได้ที่ “AI สำหรับคิด prompt” ด้านล่าง</p></div></div>
+          <div class="step"><div><b>Deploy</b><p>ตั้ง Secrets › deploy ฟังก์ชัน <code>connect</code> <code>publish</code> <code>generate</code> <code>cartclip</code> › รัน <code>cron.sql</code> ให้ลงตามเวลาอัตโนมัติ</p></div></div>
+        </div>
+      </div>
+      <div class="card" id="aiCard"><div class="card-h"><h3>AI สำหรับคิด prompt</h3><div class="r"><span class="hint" id="aiHint"></span></div></div>
+        <p class="hint" style="margin-bottom:12px">ใช้ในหน้า “คลิปปักตะกร้า” เพื่ออ่านสินค้าและเขียน prompt (ไม่เกี่ยวกับการเจนคลิป ซึ่งใช้ Veo หรือ Flow)</p>
+        <div class="seg" id="aiProv"><button type="button" data-v="gemini" aria-pressed="true">Gemini</button><button type="button" data-v="anthropic" aria-pressed="false">Claude (Anthropic)</button><button type="button" data-v="custom" aria-pressed="false">API อื่น</button></div>
+        <div id="aiBox" style="display:grid;gap:12px;margin-top:14px"></div>
+        <div style="display:flex;gap:10px;align-items:center;margin-top:14px"><button class="btn btn-pri btn-sm" id="aiSave" type="button">บันทึก</button><span class="hint" id="aiSaved"></span></div>
+      </div>
+      <div class="card" id="demoTools"><div class="card-h"><h3>โหมดทดลอง</h3></div>
+        <p class="hint" style="margin-bottom:12px">ล้างข้อมูลทดลองทั้งหมดในเบราว์เซอร์นี้ แล้วเริ่มใหม่พร้อมตัวอย่าง</p>
+        <button class="btn btn-gh btn-sm btn-dg" id="demoReset">รีเซ็ตข้อมูลทดลอง</button></div>
+    </section>
+  </main>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+<div id="modalRoot"></div>
+
+<script>
+/* ===================== ตั้งค่า =====================
+   ใส่ 2 ค่าจาก Supabase > Project Settings > API เพื่อเปิดระบบจริง
+   ถ้าเว้นว่าง หน้าเว็บจะทำงานใน "โหมดทดลอง" (ข้อมูลอยู่ในเบราว์เซอร์นี้ ไม่โพสต์จริง) */
+const CONFIG = {
+  supabaseUrl: "https://znyrukwmmpebzbhgmahj.supabase.co",
+  supabaseAnonKey: "sb_publishable_Eg6SeDXQlUO5NV8U2TZdYg_bIQgt6i1",
+  emailDomain: "member.castline.app",  // ใช้ภายใน ให้สมัครด้วยชื่อผู้ใช้ได้
+  tiktokAudited: false,   // เปลี่ยนเป็น true หลังแอป TikTok ผ่าน audit (ก่อนหน้านั้นโพสต์ได้แค่ส่วนตัว)
+  youtubeAudited: false,  // เปลี่ยนเป็น true หลังโปรเจกต์ Google ผ่าน audit (ก่อนหน้านั้นคลิปเป็นส่วนตัว)
+  tiktokPhotos: false,    // true เมื่อยืนยันโดเมนสำหรับโพสต์รูปลง TikTok แล้ว
+  // รุ่น Veo ที่แสดงในหน้า "เจนคลิป" (ระบบจริงจะดึงรายชื่อรุ่นล่าสุดจาก Gemini API แทนให้เอง)
+  veoModels: [
+    {id:"veo-3.1-fast-generate-preview", name:"Veo 3.1 Fast"},
+    {id:"veo-3.1-lite-generate-preview", name:"Veo 3.1 Lite"},
+    {id:"veo-3.1-generate-preview", name:"Veo 3.1 (คุณภาพสูงสุด)"}
+  ],
+  usdToThb: 35,
+  flowUrl: "https://flow.google.com"  // ปุ่ม “เจนใน Flow” คัดลอก prompt แล้วเปิดลิงก์นี้
+};
+/* ================================================== */
+(function(){
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(_){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast('พื้นที่เก็บข้อมูลในเบราว์เซอร์เต็ม ลองรีเซ็ตข้อมูลทดลอง','bad')}}};
+const ALL_FEAT=['generate','cart','auto','flow'];
+const blobB64=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res({mime:b.type||'image/jpeg',data:String(r.result).split(',')[1]});r.onerror=rej;r.readAsDataURL(b)});
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+const USER_RE=/^[a-z0-9_]{3,20}$/;
+const TH_MON=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const TH_DAY=['อา','จ','อ','พ','พฤ','ศ','ส'];
+const pad=n=>String(n).padStart(2,'0');
+const fmtT=d=>{d=new Date(d);return `${d.getDate()} ${TH_MON[d.getMonth()]} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const fmtDur=s=>s==null?'':`${Math.floor(s/60)}:${pad(Math.round(s%60))}`;
+const fmtSize=b=>b>1048576?(b/1048576).toFixed(1)+' MB':Math.round(b/1024)+' KB';
+const rel=d=>{const ms=new Date(d)-Date.now(),a=Math.abs(ms),m=Math.round(a/60000),h=Math.round(a/3600000),dd=Math.round(a/86400000);
+  const t=a<60000?'ไม่ถึงนาที':m<60?m+' นาที':h<48?h+' ชม.':dd+' วัน';return ms>0?'อีก '+t:t+'ที่แล้ว'};
+const initials=s=>(String(s||'?').replace(/^@/,'').trim()[0]||'?').toUpperCase();
+
+/* ---------- แพลตฟอร์ม ---------- */
+const P={
+  facebook:{key:'facebook',ab:'fb',name:'Facebook',provider:'meta',providerName:'Meta',capMax:63206,unit:'เพจ',
+    desc:'เพจ Facebook ที่คุณเป็นแอดมิน · ลง Reels, วิดีโอ หรือโพสต์รูป'},
+  instagram:{key:'instagram',ab:'ig',name:'Instagram',provider:'meta',providerName:'Meta',capMax:2200,unit:'บัญชี',
+    desc:'บัญชี Business / Creator ที่ผูกกับเพจ · Reels, โพสต์, อัลบั้ม, สตอรี่'},
+  tiktok:{key:'tiktok',ab:'tt',name:'TikTok',provider:'tiktok',providerName:'TikTok',capMax:2200,unit:'บัญชี',
+    desc:'บัญชี TikTok ส่วนตัวหรือธุรกิจ · ลงคลิปตรงถึงโปรไฟล์'},
+  youtube:{key:'youtube',ab:'yt',name:'YouTube',provider:'google',providerName:'Google',capMax:5000,unit:'ช่อง',
+    desc:'ช่อง YouTube รวม Brand Account · Shorts หรือวิดีโอปกติ'}
+};
+const ORDER=['facebook','instagram','tiktok','youtube'];
+const picon=(p,cls='')=>`<span class="pi ${P[p].ab} ${cls}"><svg><use href="#i-${P[p].ab}"/></svg></span>`;
+const avatar=(a,cls='')=>a.avatar_url?`<span class="av ${cls}"><img src="${esc(a.avatar_url)}" alt=""></span>`:`<span class="av ${cls}" style="background:${a.color||'linear-gradient(135deg,var(--acc2),var(--acc))'}">${esc(initials(a.name))}</span>`;
+
+const TT_PRIV={PUBLIC_TO_EVERYONE:'ทุกคน',MUTUAL_FOLLOW_FRIENDS:'เพื่อน (ติดตามกันและกัน)',FOLLOWER_OF_CREATOR:'ผู้ติดตาม',SELF_ONLY:'เฉพาะฉัน'};
+const T_STATUS={queued:['รอคิว','mut'],uploading:['กำลังอัปโหลด','info run'],processing:['แพลตฟอร์มกำลังประมวลผล','info run'],published:['เผยแพร่แล้ว','ok'],failed:['ล้มเหลว','bad'],canceled:['ยกเลิก','mut']};
+const POST_STATUS={scheduled:['ตั้งเวลาไว้','warn'],publishing:['กำลังลง','info run'],done:['ลงครบทุกช่อง','ok'],partial:['ลงได้บางช่อง','warn'],failed:['ไม่สำเร็จ','bad'],canceled:['ยกเลิกแล้ว','mut']};
+
+/* ---------- toast + modal ---------- */
+function toast(msg,kind=''){const t=document.createElement('div');t.className='toast '+kind;t.innerHTML=`<span class="s"></span><div>${esc(msg)}</div>`;$('#toasts').appendChild(t);setTimeout(()=>{t.style.transition='opacity .3s';t.style.opacity='0';setTimeout(()=>t.remove(),300)},4200)}
+function modal(html,onMount){const root=$('#modalRoot');root.innerHTML=`<div class="modal" role="dialog" aria-modal="true"><div class="sheet">${html}</div></div>`;const m=root.firstElementChild;const close=()=>{root.innerHTML='';document.removeEventListener('keydown',k)};const k=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',k);m.addEventListener('click',e=>{if(e.target===m)close()});onMount&&onMount(m.querySelector('.sheet'),close);const f=m.querySelector('button,input');f&&f.focus();return close}
+function confirmBox(title,body,okText,danger){return new Promise(res=>{modal(`<h3>${esc(title)}</h3><p class="mu" style="margin:10px 0 18px">${esc(body)}</p><div class="foot"><button class="btn btn-gh btn-sm" data-x>ยกเลิก</button><button class="btn ${danger?'btn-gh btn-dg':'btn-pri'} btn-sm" data-ok>${esc(okText)}</button></div>`,(s,close)=>{s.querySelector('[data-x]').onclick=()=>{close();res(false)};s.querySelector('[data-ok]').onclick=()=>{close();res(true)}})})}
+
+/* ---------- สื่อ: อ่านข้อมูลคลิป/รูป + ทำภาพปก ---------- */
+function probe(file){
+  return new Promise((ok,no)=>{
+    const url=URL.createObjectURL(file);
+    const isV=file.type.startsWith('video/')||/\.(mp4|mov|m4v|webm)$/i.test(file.name);
+    const out={id:uid(),file,url,kind:isV?'video':'image',mime:file.type||(isV?'video/mp4':'image/jpeg'),size:file.size,name:file.name};
+    const snap=(el,w,h)=>{const c=document.createElement('canvas');const s=Math.min(1,320/Math.max(w,h));c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(h*s));c.getContext('2d').drawImage(el,0,0,c.width,c.height);try{return c.toDataURL('image/jpeg',.72)}catch(_){return null}};
+    if(isV){
+      const v=document.createElement('video');v.preload='metadata';v.muted=true;v.playsInline=true;v.src=url;
+      const t=setTimeout(()=>no(new Error('อ่านคลิปไม่ได้ ลองไฟล์ MP4 (H.264)')),15000);
+      v.onloadedmetadata=()=>{out.width=v.videoWidth;out.height=v.videoHeight;out.duration=isFinite(v.duration)?v.duration:null;v.currentTime=isFinite(v.duration)?Math.min(.5,v.duration/3):.5};
+      v.onseeked=()=>{clearTimeout(t);out.thumb=snap(v,v.videoWidth,v.videoHeight);ok(out)};
+      v.onerror=()=>{clearTimeout(t);no(new Error('เบราว์เซอร์เปิดคลิปนี้ไม่ได้ ลองแปลงเป็น MP4 (H.264)'))};
+    }else{
+      const im=new Image();im.onload=()=>{out.width=im.naturalWidth;out.height=im.naturalHeight;out.thumb=snap(im,im.naturalWidth,im.naturalHeight);ok(out)};
+      im.onerror=()=>no(new Error('เปิดรูปนี้ไม่ได้'));im.src=url;
+    }
+  });
+}
+/* โหมดทดลอง: สร้างคลิปตัวอย่างจาก prompt ด้วย canvas (แทนคลิปจาก Veo) */
+async function demoVideo(prompt,aspect,secs,imgUrl){
+  let pimg=null;if(imgUrl){pimg=await new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=imgUrl})}
+  const W=aspect==='9:16'?360:640,H=aspect==='9:16'?640:360;
+  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  if(!c.captureStream||!window.MediaRecorder)return null;
+  const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm','video/mp4'].find(t=>MediaRecorder.isTypeSupported(t));if(!mime)return null;
+  const rec=new MediaRecorder(c.captureStream(30),{mimeType:mime,videoBitsPerSecond:1.6e6});const chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  let hue=0;for(const ch of prompt)hue=(hue*31+ch.charCodeAt(0))%360;
+  const words=prompt.split(/\s+/).slice(0,18);const lines=[];let ln='';g.font='italic 22px Georgia,serif';
+  for(const w of words){const t=ln?ln+' '+w:w;if(g.measureText(t).width>W-56){lines.push(ln);ln=w}else ln=t}if(ln)lines.push(ln);
+  const t0=performance.now();
+  const draw=()=>{const t=(performance.now()-t0)/1000;
+    const gr=g.createLinearGradient(0,0,W*Math.cos(t*.3),H);gr.addColorStop(0,`hsl(${hue},45%,${16+6*Math.sin(t)}%)`);gr.addColorStop(1,`hsl(${(hue+50)%360},60%,6%)`);g.fillStyle=gr;g.fillRect(0,0,W,H);
+    for(let i=0;i<4;i++){g.strokeStyle=`rgba(217,190,140,${.5-i*.1})`;g.lineWidth=1.2;g.beginPath();g.arc(W*.62+Math.sin(t*.8+i)*18,H*.36,40+i*34+Math.sin(t*2+i)*6,0,Math.PI*2);g.stroke()}
+    for(let i=0;i<40;i++){const x=(i*97+t*20*(1+i%3))%W,y=(i*61-t*30*(1+i%4)+H*2)%H;g.fillStyle=`rgba(241,221,181,${.15+.25*((i%5)/5)})`;g.fillRect(x,y,2,2)}
+    if(pimg){const sc=Math.min(W*.62/pimg.width,H*.42/pimg.height)*(1+t*.05);const iw=pimg.width*sc,ih=pimg.height*sc;g.save();g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=30;g.translate(W/2,H*.38+Math.sin(t*1.6)*8);g.rotate(Math.sin(t*.9)*.05);g.drawImage(pimg,-iw/2,-ih/2,iw,ih);g.restore()}
+    g.fillStyle='#F1DDB5';g.font='italic 22px Georgia,serif';lines.slice(0,3).forEach((l,i)=>g.fillText(l,28,72+i*28));
+    g.fillStyle='rgba(255,255,255,.55)';g.font='11px monospace';g.fillText('DEMO · VEO PREVIEW',28,44)};
+  draw();const iv=setInterval(draw,33);rec.start(250);
+  await new Promise(r=>setTimeout(r,secs*1000));const thumb=c.toDataURL('image/jpeg',.7);rec.stop();clearInterval(iv);await new Promise(r=>rec.onstop=r);
+  return {blob:new Blob(chunks,{type:mime.split(';')[0]}),thumb};
+}
+const dataUrlToBlob=d=>{const[h,b]=d.split(',');const bin=atob(b);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:h.match(/:(.*?);/)[1]})};
+
+/* =====================================================================
+   หลังบ้านจริง: Supabase
+   ===================================================================== */
+function SupaAPI(){
+  let sb;
+  const SRC=['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js','https://unpkg.com/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js'];
+  const ready=new Promise((ok,no)=>{let i=0;const load=()=>{const s=document.createElement('script');s.src=SRC[i];s.onload=()=>{sb=window.supabase.createClient(CONFIG.supabaseUrl,CONFIG.supabaseAnonKey);ok()};s.onerror=()=>{if(++i<SRC.length)load();else no(new Error('โหลดระบบสมาชิกไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่'))};document.head.appendChild(s)};load()});
+  const MSG={'Invalid login credentials':'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง','User already registered':'ชื่อผู้ใช้นี้มีคนใช้แล้ว','Database error saving new user':'ชื่อผู้ใช้นี้มีคนใช้แล้ว','Password should be at least':'รหัสผ่านต้องมีอย่างน้อย 6 ตัว'};
+  const fail=e=>{const m=e?.message||String(e);throw new Error(MSG[Object.keys(MSG).find(k=>m.startsWith(k))]||m)};
+  const me=async()=>(await sb.auth.getSession()).data.session?.user?.id;
+  const rpc=async(fn,args)=>{await ready;const{data,error}=await sb.rpc(fn,args);if(error)fail(error);return data};
+  const thumbCache=new Map();
+  return {
+    demo:false,
+    async init(cb){await ready;sb.auth.onAuthStateChange((_e,s)=>cb(!!s));return !!(await sb.auth.getSession()).data.session},
+    async signUp(u,p){await ready;const{data,error}=await sb.auth.signUp({email:`${u}@${CONFIG.emailDomain}`,password:p,options:{data:{username:u}}});if(error)fail(error);if(!data.session)throw new Error('ปิด "Confirm email" ใน Supabase > Authentication ก่อน')},
+    async signIn(u,p){await ready;const{error}=await sb.auth.signInWithPassword({email:`${u}@${CONFIG.emailDomain}`,password:p});if(error)fail(error)},
+    async signOut(){await ready;await sb.auth.signOut()},
+    async me(){await ready;return rpc('my_profile',{})},
+    members:()=>rpc('admin_list_members',{}),
+    setFeatures:(id,f)=>rpc('admin_set_features',{p_user:id,p_features:f}),
+    async imageB64(path){await ready;const{data,error}=await sb.storage.from('media').download(path);if(error)fail(error);return blobB64(data)},
+    async saveFlowGen(blob,j){await ready;const u=await me();const path=`${u}/gen/flow-${uid()}.mp4`;const{error}=await sb.storage.from('media').upload(path,blob,{contentType:'video/mp4'});if(error)fail(error);
+      return rpc('add_flow_generation',{p_prompt:j.prompt,p_media:{path,kind:'video',mime:'video/mp4',width:j.aspect==='16:9'?1280:720,height:j.aspect==='16:9'?720:1280,duration:j.duration},p_aspect:j.aspect,p_duration:j.duration,p_image_path:j.image_path||null,p_meta:j.meta||{}})},
+    async accounts(){await ready;const{data,error}=await sb.from('social_accounts').select('id,platform,external_id,name,handle,avatar_url,meta,status,connected_at').order('connected_at');if(error)fail(error);return data},
+    async connect(provider){await ready;const{data,error}=await sb.functions.invoke('connect',{body:{provider}});if(error)fail(await error.context?.json?.().catch(()=>null)||error);if(data?.error)throw new Error(data.error);location.href=data.url;return {redirect:true}},
+    disconnect:id=>rpc('disconnect_account',{p_account:id}),
+    async upload(m,onProg){await ready;const u=await me();const ext=(m.name.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'');const path=m.stored?m.stored.path:`${u}/${new Date().toISOString().slice(0,10)}/${m.id}.${ext}`;
+      onProg&&onProg(.05);const{error}=m.stored?{error:null}:await sb.storage.from('media').upload(path,m.file,{contentType:m.mime,upsert:false});if(error)fail(/exceeded|too large|413/i.test(error.message)?new Error('ไฟล์ใหญ่เกินขนาดที่ Supabase รับ (แพ็กเกจฟรี 50MB/ไฟล์)'):error);
+      let thumb=null;if(m.thumb){thumb=`${path}.thumb.jpg`;await sb.storage.from('media').upload(thumb,dataUrlToBlob(m.thumb),{contentType:'image/jpeg',upsert:true})}
+      onProg&&onProg(1);return {path,kind:m.kind,mime:m.mime,size:m.size,width:m.width,height:m.height,duration:m.duration?+m.duration.toFixed(2):null,thumb}},
+    async createPost(p){return rpc('create_post',{p_caption:p.caption,p_media:p.media,p_options:p.options,p_account_ids:p.account_ids,p_scheduled_at:p.scheduled_at})},
+    async publishNow(id){await ready;sb.functions.invoke('publish',{body:{post_id:id}}).catch(()=>{})},
+    async posts(){await ready;const{data,error}=await sb.from('posts').select('id,caption,media,options,scheduled_at,status,created_at,post_targets(id,account_id,platform,status,remote_url,error,published_at,updated_at,state)').order('created_at',{ascending:false}).limit(60);if(error)fail(error);
+      return data.map(p=>({...p,targets:(p.post_targets||[]).map(t=>({...t,stage:t.status==='processing'?((t.state&&Object.keys(t.state).length)?'processing':'uploading'):t.status}))}))},
+    cancelPost:id=>rpc('cancel_post',{p_post:id}),
+    retryTarget:async id=>{await rpc('retry_target',{p_target:id});},
+    async thumbUrl(m){if(!m?.thumb)return null;if(thumbCache.has(m.thumb))return thumbCache.get(m.thumb);await ready;const{data}=await sb.storage.from('media').createSignedUrl(m.thumb,3600);const u=data?.signedUrl||null;thumbCache.set(m.thumb,u);return u},
+    async genModels(){await ready;try{const{data}=await sb.functions.invoke('generate',{body:{action:'models'}});if(data?.models?.length)return data.models}catch(_){}return CONFIG.veoModels},
+    async genStart(o){await ready;const{data,error}=await sb.functions.invoke('generate',{body:{action:'start',...o}});if(data?.error)throw new Error(data.error);if(error)fail(await error.context?.json?.().catch(()=>null)||error);return data},
+    async genCheck(id){await ready;const{data}=await sb.functions.invoke('generate',{body:{action:'check',id}});return data},
+    async generations(){await ready;const{data,error}=await sb.from('generations').select('*').order('created_at',{ascending:false}).limit(40);if(error)fail(error);return data},
+    async mediaUrl(path){if(thumbCache.has(path))return thumbCache.get(path);await ready;const{data}=await sb.storage.from('media').createSignedUrl(path,3600);const u=data?.signedUrl||null;thumbCache.set(path,u);return u},
+    async cartAnalyze(b){await ready;const{data,error}=await sb.functions.invoke('cartclip',{body:{action:'analyze',...b}});if(data?.error)throw new Error(data.error);if(error)fail(await error.context?.json?.().catch(()=>null)||error);return data},
+    async uploadProductImage(file){await ready;const u=await me();const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');const path=`${u}/products/${uid()}.${ext}`;const{error}=await sb.storage.from('media').upload(path,file,{contentType:file.type});if(error)fail(error);return path},
+    aiGet:()=>rpc('get_ai_settings',{}),
+    aiSet:o=>rpc('set_ai_settings',{p_provider:o.provider,p_format:o.format,p_base_url:o.base_url||null,p_model:o.model||null,p_api_key:o.api_key||null}),
+    async genFile(g){const u=await this.mediaUrl(g.media.path);const b=await (await fetch(u)).blob();return new File([b],g.id+'.mp4',{type:'video/mp4'})}
+  };
+}
+
+/* =====================================================================
+   โหมดทดลอง: เก็บในเบราว์เซอร์ จำลองการเชื่อมช่องและการโพสต์
+   ===================================================================== */
+function DemoAPI(){
+  const K='castline_demo_v1';
+  const COLORS=['linear-gradient(135deg,#F1DDB5,#B8925A)','linear-gradient(135deg,#9EC5FF,#3D6FD8)','linear-gradient(135deg,#FFB3C7,#C2456B)','linear-gradient(135deg,#B9F3D6,#2F9E6E)','linear-gradient(135deg,#D6C2FF,#7650D9)','linear-gradient(135deg,#FFD29E,#D9772B)'];
+  const POOL={
+    meta:[
+      {platform:'facebook',name:'TAWAN SHOP',handle:'เพจ · 12K ผู้ติดตาม'},{platform:'facebook',name:'Tawan Studio',handle:'เพจ · 3.4K ผู้ติดตาม'},{platform:'facebook',name:'Tawan Gaming TH',handle:'เพจ · 890 ผู้ติดตาม'},
+      {platform:'instagram',name:'TAWAN SHOP',handle:'@tawanshop.aotr',via:'TAWAN SHOP'},{platform:'instagram',name:'Tawan Studio',handle:'@tawan.studio',via:'Tawan Studio'}],
+    tiktok:[{platform:'tiktok',name:'TAWAN SHOP',handle:'@tawanshop'},{platform:'tiktok',name:'Tawan Clips',handle:'@tawan.clips'},{platform:'tiktok',name:'Tawan Gaming',handle:'@tawangaming'}],
+    google:[{platform:'youtube',name:'TAWAN SHOP',handle:'@tawanshop'},{platform:'youtube',name:'Tawan Gaming',handle:'@tawangaming'},{platform:'youtube',name:'Tawan Shorts',handle:'@tawanshorts'}]
+  };
+  const blank=()=>({users:{},session:null});
+  const db=()=>store.get(K,blank());
+  const save=d=>store.set(K,d);
+  const h=s=>{let x=5381;for(const c of s)x=((x<<5)+x+c.charCodeAt(0))|0;return String(x)};
+  const cur=d=>{const u=d.users[d.session];if(!u)throw new Error('กรุณาเข้าสู่ระบบ');return u};
+  const mkAcc=(t,i)=>({id:uid(),platform:t.platform,external_id:uid(),name:t.name,handle:t.handle,avatar_url:null,color:COLORS[i%COLORS.length],meta:t.via?{page_name:t.via}:{},status:'active',connected_at:new Date().toISOString()});
+  const live=new Map(); // ไฟล์จริงของรอบนี้ (ไม่เก็บลง localStorage)
+
+  function poster(title,sub,hue){const c=document.createElement('canvas');c.width=180;c.height=320;const g=c.getContext('2d');
+    const gr=g.createLinearGradient(0,0,180,320);gr.addColorStop(0,`hsl(${hue},45%,22%)`);gr.addColorStop(1,`hsl(${(hue+40)%360},55%,8%)`);g.fillStyle=gr;g.fillRect(0,0,180,320);
+    g.strokeStyle='rgba(217,190,140,.5)';g.lineWidth=1;g.beginPath();g.arc(140,70,60,0,Math.PI*2);g.stroke();g.beginPath();g.arc(140,70,34,0,Math.PI*2);g.stroke();
+    g.fillStyle='#F1DDB5';g.font='italic 28px Georgia,serif';g.fillText(title,16,240);g.fillStyle='rgba(255,255,255,.6)';g.font='11px sans-serif';g.fillText(sub,16,262);return c.toDataURL('image/jpeg',.7)}
+
+  function seed(u){
+    const accs=[POOL.meta[0],POOL.meta[1],POOL.meta[3],POOL.meta[4],POOL.tiktok[0],POOL.tiktok[1],POOL.google[0],POOL.google[1]].map(mkAcc);
+    u.accounts=accs;
+    const byP=p=>accs.filter(a=>a.platform===p);
+    const now=Date.now(),H=3600e3;
+    const mk=(cap,th,mins,targets,sched)=>({id:uid(),caption:cap,media:[{kind:'video',width:1080,height:1920,duration:24,thumbData:th}],options:{},scheduled_at:sched||null,created_at:new Date(now-mins*60e3).toISOString(),targets});
+    const T=(a,status,extra={})=>({id:uid(),account_id:a.id,platform:a.platform,status,stage:status,run_at:new Date().toISOString(),...extra});
+    const url=a=>a.platform==='youtube'?'https://youtube.com/shorts/demo':a.platform==='tiktok'?'https://www.tiktok.com/':a.platform==='instagram'?'https://www.instagram.com/':'https://www.facebook.com/';
+    u.posts=[
+      mk('Memory Scroll ลดราคา! เหลือชิ้นละ 0.8 บาท 🔥\nสั่งผ่านแชตได้เลย #AOTR #Roblox',poster('Scroll','AOTR · 0:24',38),60*26,
+        [...byP('facebook').slice(0,1),...byP('instagram').slice(0,1),...byP('tiktok').slice(0,1),...byP('youtube').slice(0,1)].map(a=>T(a,'published',{remote_url:url(a),published_at:new Date(now-26*H).toISOString()}))),
+      mk('รีวิว Boost Potion 2X ใช้ยังไงให้คุ้ม ⏱️ #AOTR',poster('Boost','Potion 2X · 0:31',210),60*5,
+        [T(byP('facebook')[1],'published',{remote_url:url(byP('facebook')[1])}),T(byP('instagram')[1],'failed',{error:'Instagram ประมวลผลไฟล์ไม่ผ่าน: วิดีโอต้องยาว 3 วินาที – 15 นาที และใช้ H.264/AAC'}),T(byP('youtube')[1],'published',{remote_url:url(byP('youtube')[1])})]),
+    ];
+    u.posts.unshift({...mk('อัปเดตร้านประจำสัปดาห์ ของเข้าใหม่เพียบ ✨ #TAWANSHOP',poster('Weekly','Drop · 0:18',330),2,
+      [...byP('instagram'),...byP('tiktok').slice(0,1)].map(a=>T(a,'queued'))),scheduled_at:new Date(now+26*H).toISOString()});
+  }
+
+  // จำลองการโพสต์: queued → uploading → processing → published/failed
+  const FAILS={instagram:'Instagram: อัตราส่วนภาพต้องอยู่ระหว่าง 4:5 ถึง 1.91:1 (code 36003)',tiktok:'TikTok: rate_limit_exceeded ลองใหม่ภายหลัง',facebook:'Meta: (#200) เพจนี้ยังไม่ได้ให้สิทธิ์ pages_manage_posts',youtube:'YouTube: quotaExceeded โควตาวันนี้หมดแล้ว'};
+  function step(){
+    const d=db();const u=d.users[d.session];if(!u)return false;let changed=false;const now=Date.now();
+    for(const p of u.posts||[]){
+      if(p.scheduled_at&&new Date(p.scheduled_at)>now)continue;
+      for(const t of p.targets){
+        if(t.status==='queued'){t.status='processing';t.stage='uploading';t.t0=now;t.plan=2500+Math.random()*3500;changed=true}
+        else if(t.status==='processing'){
+          const el=now-t.t0;t.progress=Math.min(1,el/t.plan);
+          if(t.stage==='uploading'&&el>t.plan*.55){t.stage='processing';changed=true}
+          if(el>=t.plan){
+            const media=p.media[0]||{};
+            let fail=null;
+            if(t.platform==='instagram'&&media.kind==='image'&&media.width&&media.height){const r=media.width/media.height;if(r<0.8-0.01||r>1.91)fail=FAILS.instagram}
+            if(!fail&&!t.retried&&Math.random()<.07)fail=FAILS[t.platform];
+            if(fail){t.status='failed';t.stage='failed';t.error=fail}
+            else{const a=(u.accounts||[]).find(x=>x.id===t.account_id);t.status='published';t.stage='published';t.published_at=new Date().toISOString();
+              t.remote_url=t.platform==='youtube'?'https://youtube.com/':t.platform==='tiktok'?'https://www.tiktok.com/':t.platform==='instagram'?'https://www.instagram.com/':'https://www.facebook.com/';
+              if(t.platform==='tiktok'&&p.options?.tiktok?.mode==='inbox'){t.note='ส่งเข้า inbox ของแอป TikTok แล้ว เปิดแอปเพื่อปักตะกร้าแล้วกดโพสต์';t.remote_url=null}
+              else if(t.platform==='tiktok'&&!CONFIG.tiktokAudited)t.note='ลงเป็น “เฉพาะฉัน” (แอปยังไม่ผ่าน audit)';
+              if(t.platform==='youtube'&&!CONFIG.youtubeAudited)t.note='คลิปเป็น “ส่วนตัว” (โปรเจกต์ยังไม่ผ่าน audit)';
+              a&&0}
+            changed=true;
+          }
+        }
+      }
+    }
+    if(changed)save(d);return changed;
+  }
+  const statusOf=p=>{const ts=p.targets,c=s=>ts.filter(t=>t.status===s).length;const open=c('queued')+c('processing');
+    if(ts.length&&c('canceled')===ts.length)return 'canceled';
+    if(open)return (p.scheduled_at&&new Date(p.scheduled_at)>Date.now()&&!c('processing'))?'scheduled':'publishing';
+    if(!c('failed'))return 'done';if(!c('published'))return 'failed';return 'partial'};
+  let cb=()=>{};
+  return {
+    demo:true,POOL,
+    async init(f){cb=f;return !!db().session},
+    async signUp(u,p){const d=db();if(d.users[u])throw new Error('ชื่อผู้ใช้นี้มีคนใช้แล้ว');d.users[u]={pw:h(p),admin:Object.keys(d.users).length===0};seed(d.users[u]);d.session=u;save(d);cb(true)},
+    async signIn(u,p){const d=db();const x=d.users[u];if(!x){d.users[u]={pw:h(p),admin:Object.keys(d.users).length===0};seed(d.users[u]);}else if(x.pw!==h(p))throw new Error('รหัสผ่านไม่ถูกต้อง');d.session=u;save(d);cb(true)},
+    async signOut(){const d=db();d.session=null;save(d);cb(false)},
+    async me(){const d=db();const u=cur(d);const own=u.admin||d.session==='tawan';return {username:d.session,is_admin:own,features:own?ALL_FEAT:(u.features||[])}},
+    async members(){const d=db();return Object.entries(d.users).map(([n,u])=>({id:n,username:n,is_admin:u.admin||n==='tawan',features:u.features||[]}))},
+    async setFeatures(id,f){const d=db();if(!d.users[id])throw new Error('ไม่พบสมาชิก');d.users[id].features=[...new Set(f)];save(d)},
+    async imageB64(path){const u=live.get(path);if(!u)return null;return blobB64(await (await fetch(u)).blob())},
+    async saveFlowGen(blob,j){const d=db();const u=cur(d);u.gens=u.gens||[];const id=uid();live.set('gen-'+id,URL.createObjectURL(blob));
+      const g={id,meta:{...(j.meta||{}),via:'flow'},image_path:j.image_path||null,prompt:j.prompt,model:'google-flow',aspect:j.aspect,resolution:'720p',duration:j.duration,status:'done',created_at:j.created_at,finished_at:new Date().toISOString(),est_usd:0,
+        media:{path:'gen-'+id,kind:'video',mime:blob.type||'video/mp4',width:j.aspect==='16:9'?1280:720,height:j.aspect==='16:9'?720:1280,duration:j.duration}};
+      u.gens.unshift(g);u.gens=u.gens.slice(0,30);save(d);return g},
+    async accounts(){return cur(db()).accounts||[]},
+    async connect(provider){return {choices:POOL[provider]}},
+    async addAccounts(list){const d=db();const u=cur(d);let n=0;for(const t of list){if(u.accounts.some(a=>a.platform===t.platform&&a.name===t.name&&a.handle===t.handle))continue;u.accounts.push(mkAcc(t,u.accounts.length));n++}save(d);return n},
+    async disconnect(id){const d=db();const u=cur(d);u.accounts=u.accounts.filter(a=>a.id!==id);save(d)},
+    async upload(m,onProg){for(let i=1;i<=5;i++){await new Promise(r=>setTimeout(r,90));onProg&&onProg(i/5)}live.set(m.id,m.url);
+      return {path:'demo/'+m.id,id:m.id,kind:m.kind,mime:m.mime,size:m.size,width:m.width,height:m.height,duration:m.duration?+m.duration.toFixed(2):null,thumbData:m.thumb}},
+    async createPost(p){const d=db();const u=cur(d);const id=uid();
+      u.posts.unshift({id,caption:p.caption,media:p.media,options:p.options,scheduled_at:p.scheduled_at,created_at:new Date().toISOString(),
+        targets:p.account_ids.map(aid=>{const a=u.accounts.find(x=>x.id===aid);return {id:uid(),account_id:aid,platform:a.platform,status:'queued',stage:'queued'}})});
+      u.posts=u.posts.slice(0,40);save(d);return id},
+    async publishNow(id){const d=db();const p=cur(d).posts.find(x=>x.id===id);if(p&&p.scheduled_at&&new Date(p.scheduled_at)>Date.now()){p.scheduled_at=new Date().toISOString();save(d)}},
+    async posts(){step();return (cur(db()).posts||[]).map(p=>({...p,status:statusOf(p)}))},
+    async cancelPost(id){const d=db();const p=cur(d).posts.find(x=>x.id===id);if(!p)throw new Error('ไม่พบโพสต์');p.targets.forEach(t=>{if(t.status==='queued'){t.status='canceled';t.stage='canceled'}});save(d)},
+    async retryTarget(id){const d=db();for(const p of cur(d).posts){const t=p.targets.find(x=>x.id===id);if(t){Object.assign(t,{status:'queued',stage:'queued',error:null,retried:true});if(p.scheduled_at&&new Date(p.scheduled_at)>Date.now())p.scheduled_at=new Date().toISOString()}}save(d)},
+    async thumbUrl(m){return m?.thumbData||null},
+    liveUrl:id=>live.get(id),
+    async uploadProductImage(file){const id='prod-'+uid();live.set(id,URL.createObjectURL(file));return id},
+    async cartAnalyze(b){await new Promise(r=>setTimeout(r,1400));return demoIdeas(b,live.get(b.image_paths?.[0]))},
+    async aiGet(){const a=store.get('castline_ai',{provider:'gemini',format:'openai'});return {...a,api_key:undefined,key_hint:a.api_key?'••••'+a.api_key.slice(-4):null}},
+    async aiSet(o){const a=store.get('castline_ai',{});const n={...a,...o,api_key:o.api_key||a.api_key};store.set('castline_ai',n);return this.aiGet()},
+    async genModels(){return CONFIG.veoModels},
+    async genStart(o){const d=db();const u=cur(d);u.gens=u.gens||[];
+      if(u.gens.filter(g=>g.status==='running').length>=3)throw new Error('มีคลิปกำลังเจนอยู่ 3 คลิปแล้ว รอให้เสร็จก่อน');
+      const g={id:uid(),meta:o.meta||{},image_path:o.image_path||null,prompt:o.prompt,negative:o.negative||null,model:o.model,aspect:o.aspect,resolution:o.resolution,duration:o.duration,status:'running',created_at:new Date().toISOString(),est_usd:o.est_usd};
+      if(/\b(gore|blood|nude|naked)\b/i.test(o.prompt)){g.fail='Veo ไม่ส่งคลิปกลับมา (prompt อาจขัดนโยบายเนื้อหา ลองเขียนใหม่)'}
+      u.gens.unshift(g);u.gens=u.gens.slice(0,30);save(d);
+      demoVideo(o.prompt,o.aspect,4,o.image_path?live.get(o.image_path):null).then(r=>{if(r){live.set('gen-'+g.id,URL.createObjectURL(r.blob));const d2=db();const x=(cur(d2).gens||[]).find(y=>y.id===g.id);if(x){x.thumbData=r.thumb;save(d2)}}});
+      return g},
+    async genCheck(id){const d=db();const g=(cur(d).gens||[]).find(x=>x.id===id);if(!g||g.status!=='running')return g;
+      if(Date.now()-new Date(g.created_at)<9000)return g;
+      if(g.fail){g.status='failed';g.error=g.fail}else{if(!live.get('gen-'+g.id))return g;g.status='done';
+        g.media={path:'gen-'+g.id,kind:'video',mime:'video/webm',width:g.aspect==='9:16'?720:1280,height:g.aspect==='9:16'?1280:720,duration:g.duration}}
+      g.finished_at=new Date().toISOString();save(d);return g},
+    async generations(){return (cur(db()).gens||[])},
+    async mediaUrl(path){return live.get(path)||null},
+    async genFile(g){const u=live.get(g.media.path);if(!u)throw new Error('คลิปทดลองหายไปหลังรีโหลดหน้า ลองเจนใหม่');const b=await (await fetch(u)).blob();return new File([b],g.id+'.webm',{type:b.type||'video/webm'})},
+    step,
+    reset(){localStorage.removeItem(K)}
+  };
+}
+
+const api=(CONFIG.supabaseUrl&&CONFIG.supabaseAnonKey)?SupaAPI():DemoAPI();
+
+/* ---------- Google Flow บน Mac (ตัวช่วย castline-flow ที่ 127.0.0.1:7788) ---------- */
+const FLOW={url:CONFIG.flowHelper||'http://127.0.0.1:7788',online:false,info:null,jobs:store.get('castline_flow_jobs',[])};
+let ENGINE=store.get('castline_engine','veo');
+const saveFlow=()=>{FLOW.jobs=FLOW.jobs.slice(0,30);store.set('castline_flow_jobs',FLOW.jobs)};
+async function flowPing(){try{const r=await fetch(FLOW.url+'/status',{signal:AbortSignal.timeout(2500)});const j=await r.json();FLOW.online=!!j.ok;FLOW.info=j}catch(_){FLOW.online=false;FLOW.info=null}drawEngine()}
+async function flowStart(o){
+  if(!has('flow'))throw new Error('บัญชีนี้ยังไม่ได้ปลดล็อก Flow');
+  if(!FLOW.online){await flowPing();if(!FLOW.online)throw new Error('ยังไม่ได้เปิดตัวช่วย Flow บน Mac (ดับเบิลคลิก start.command ในโฟลเดอร์ castline-flow)')}
+  if(FLOW.info&&FLOW.info.logged_in===false)throw new Error('ตัวช่วย Flow ยังไม่ได้ล็อกอิน Google ให้ล็อกอินใน Chrome ของตัวช่วยก่อน');
+  let img=null;if(o.image_path){try{img=await api.imageB64(o.image_path)}catch(_){}}
+  const r=await fetch(FLOW.url+'/jobs',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({prompt:o.prompt,aspect:o.aspect||'9:16',duration:o.duration||8,image_base64:img?.data||null,image_mime:img?.mime||null,meta:o.meta||{}})});
+  const j=await r.json().catch(()=>({}));if(!r.ok||!j.id)throw new Error('ตัวช่วย Flow: '+(j.error||r.status));
+  const g={id:'flow-'+j.id,jid:j.id,via:'flow',prompt:o.prompt,model:'google-flow',aspect:o.aspect||'9:16',resolution:'720p',duration:o.duration||8,image_path:o.image_path||null,meta:o.meta||{},status:'running',created_at:new Date().toISOString(),est_usd:0};
+  FLOW.jobs.unshift(g);saveFlow();return g}
+const FLOW_ERR={not_logged_in:'ตัวช่วย Flow หลุดล็อกอิน Google ให้รัน npm run login ในโฟลเดอร์ castline-flow',out_of_credits:'เครดิต Google Flow หมด',captcha:'Flow ขอยืนยันตัวตน ให้เปิดหน้าต่าง Chrome ของตัวช่วยแล้วยืนยันเอง',page_changed:'หน้า Flow เปลี่ยน ตัวช่วยต้องอัปเดต',timeout:'Flow เจนนานเกิน 15 นาที ลองใหม่',policy:'Flow ไม่ยอมสร้างคลิปนี้ (ขัดนโยบายเนื้อหา) ลองแก้ prompt'};
+const flowErr=e=>{const k=String(e||'').split(/[:\s]/)[0];return FLOW_ERR[k]||('ตัวช่วย Flow: '+(e||'ไม่สำเร็จ'))};
+async function flowCheck(id){const g=FLOW.jobs.find(x=>x.id===id);if(!g||g.status!=='running')return g;
+  try{const r=await fetch(`${FLOW.url}/jobs/${g.jid}`,{signal:AbortSignal.timeout(4000)});const j=await r.json();
+    if(j.status==='failed'||r.status===404){g.status='failed';g.error=r.status===404?'ตัวช่วย Flow หาไม่เจองานนี้ (อาจถูกปิดไประหว่างทำ)':flowErr(j.error_code||j.error);saveFlow();return g}
+    g.progress=j.progress||null;
+    if(j.status==='done'){const v=await fetch(`${FLOW.url}/jobs/${g.jid}/video`);if(!v.ok)throw new Error('ดาวน์โหลดคลิปจากตัวช่วยไม่ได้');
+      const real=await api.saveFlowGen(await v.blob(),g);g.status='saved';g.real_id=real.id;saveFlow();return real}}
+  catch(e){g.netErr=e.message}
+  return g}
+{const _gens=api.generations.bind(api),_check=api.genCheck.bind(api);
+  api.generations=async()=>[...FLOW.jobs.filter(j=>j.status==='running'||j.status==='failed'),...(await _gens())].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+  api.genCheck=id=>String(id).startsWith('flow-')?flowCheck(id):_check(id)}
+const genAny=o=>ENGINE==='flow'&&has('flow')?flowStart(o):api.genStart(o);
+const engineName=()=>ENGINE==='flow'&&has('flow')?'Flow บน Mac':'Veo';
+function drawEngine(){
+  $$('[data-engine]').forEach(box=>{box.hidden=!has('flow');
+    box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===ENGINE))});
+  $$('.flow-dot').forEach(d=>{d.className='flow-dot '+(FLOW.online?(FLOW.info?.logged_in===false?'warn':'on'):'off');d.title=FLOW.online?(FLOW.info?.logged_in===false?'ตัวช่วยเปิดอยู่ แต่ยังไม่ได้ล็อกอิน':'ตัวช่วย Flow ออนไลน์'+(FLOW.info?.queued?` · คิว ${FLOW.info.queued}`:'')):'ตัวช่วย Flow ยังไม่ได้เปิด'})}
+function setEngine(v){ENGINE=v;store.set('castline_engine',v);drawEngine();if(v==='flow')flowPing();
+  const pg=(location.hash.slice(1)||'compose').split('?')[0];if(pg==='cart'){renderAuto();renderIdeas()}if(pg==='generate')genMeta()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-engine] button');if(b)setEngine(b.dataset.v)});
+
+/* ---------- สิทธิ์รายฟีเจอร์ ---------- */
+const FEAT_INFO={generate:['เจนคลิป','หน้าเจนคลิปจาก prompt ด้วย Veo'],cart:['คลิปปักตะกร้า','แปะลิงก์สินค้าให้ AI เขียน prompt'],auto:['⚡ เจนแล้วส่งเลย','ปุ่มเดียว เจนแล้วส่งเข้าช่องอัตโนมัติ'],flow:['Flow บน Mac','เจนด้วยเครดิต Google Flow ผ่านตัวช่วยบน Mac']};
+const PAGE_FEAT={generate:'generate',cart:'cart'};
+const has=f=>!!(ME&&(ME.is_admin||(ME.features||[]).includes(f)));
+
+/* =====================================================================
+   สถานะหน้าเว็บ
+   ===================================================================== */
+let ME=null, ACCS=[], POSTS=[];
+const S={aiClip:false,sel:new Set(),media:[],caption:'',split:false,caps:{},ytTitle:'',capTab:'all',pvTab:null,when:'now',at:'',
+  opt:{facebook:{format:'reel'},instagram:{format:'reel',share_to_feed:true},tiktok:{mode:'direct',privacy_level:'',disable_comment:false,disable_duet:false,disable_stitch:false,disclose:false,brand_organic:false,brand_content:false,is_aigc:false},youtube:{format:'short',privacy:'public',made_for_kids:null,tags:''}}};
+const selAccs=()=>ACCS.filter(a=>S.sel.has(a.id));
+const selPlatforms=()=>ORDER.filter(p=>selAccs().some(a=>a.platform===p));
+const capFor=p=>S.split&&S.caps[p]!=null?S.caps[p]:S.caption;
+const video=()=>S.media.find(m=>m.kind==='video');
+const images=()=>S.media.filter(m=>m.kind==='image');
+
+/* ---------- auth ---------- */
+let authMode='login';
+function setAuthMode(m){authMode=m;$('#tabLogin').setAttribute('aria-selected',m==='login');$('#tabSignup').setAttribute('aria-selected',m==='signup');
+  $('#auPass2Wrap').hidden=m!=='signup';$('#auHint').hidden=m!=='signup';$('#auTitle').textContent=m==='signup'?'สมัครสมาชิก':'เข้าสู่ระบบ';
+  $('#authSubmit').textContent=m==='signup'?'สร้างบัญชี':'เข้าสู่ระบบ';$('#auPass').autocomplete=m==='signup'?'new-password':'current-password';$('#authErr').textContent=''}
+$('#tabLogin').onclick=()=>setAuthMode('login');$('#tabSignup').onclick=()=>setAuthMode('signup');
+$('#authForm').addEventListener('submit',async e=>{e.preventDefault();const u=$('#auUser').value.trim().toLowerCase(),p=$('#auPass').value,err=$('#authErr');err.textContent='';
+  if(!USER_RE.test(u))return err.textContent='ชื่อผู้ใช้: ภาษาอังกฤษตัวเล็ก ตัวเลข หรือ _ 3–20 ตัว';
+  if(p.length<6)return err.textContent='รหัสผ่านต้องมีอย่างน้อย 6 ตัว';
+  if(authMode==='signup'&&p!==$('#auPass2').value)return err.textContent='รหัสผ่านสองช่องไม่ตรงกัน';
+  const b=$('#authSubmit');b.disabled=true;try{authMode==='signup'?await api.signUp(u,p):await api.signIn(u,p);await enter()}catch(x){err.textContent=x.message}finally{b.disabled=false}});
+const doLogout=async()=>{await api.signOut();showAuth()};
+$('#logout').onclick=doLogout;$('#logoutM').onclick=doLogout;
+
+function showAuth(){$('#app').hidden=true;$('#auth').hidden=false;$('#authDemo').hidden=!api.demo;if(api.demo){$('#auUser').value||='tawan';}}
+async function enter(){
+  ME=await api.me();$('#auth').hidden=true;$('#app').hidden=false;
+  $('#meName').textContent=ME.username;$('#meAv').textContent=initials(ME.username);$('#meRole').textContent=ME.is_admin?'เจ้าของ · ปลดล็อกทุกอย่าง':'สมาชิก';
+  $('#navMembers').hidden=!ME.is_admin;$$('.nav a').forEach(a=>a.classList.toggle('locked',!!PAGE_FEAT[a.dataset.view]&&!has(PAGE_FEAT[a.dataset.view])));
+  $('#aCard').hidden=!has('auto');drawEngine();if(has('flow'))flowPing();
+  $('#demoFlag').hidden=$('#demoFlagM').hidden=!api.demo;$('#demoTools').hidden=!api.demo;
+  await refreshAccounts();await refreshPosts();try{G.list=await api.generations()}catch(_){}updGenCount();handleHash();renderCompose();
+}
+
+/* ---------- router ---------- */
+function handleHash(){
+  const raw=location.hash.slice(1)||'compose';const [view,qs]=raw.split('?');const v0=['compose','generate','cart','queue','history','accounts','setup','guide','members'].includes(view)?view:'compose';
+  let v=v0;if(PAGE_FEAT[v]&&!has(PAGE_FEAT[v])){$('#lockMsg').textContent=`บัญชีนี้ยังใช้หน้า “${FEAT_INFO[PAGE_FEAT[v]][0]}” ไม่ได้ ติดต่อเจ้าของระบบเพื่อปลดล็อก`;v='locked'}
+  if(v==='members'&&!ME?.is_admin)v='compose';
+  $$('[data-page]').forEach(s=>s.hidden=s.dataset.page!==v);
+  $$('.nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.view===v)||a.dataset.view===v&&a.setAttribute('aria-current','page'));
+  $$('.nav a').forEach(a=>a.dataset.view===v0?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(qs){const q=new URLSearchParams(qs);if(q.get('connected')){toast(`เชื่อมสำเร็จ ${q.get('connected')} ช่อง`,'ok');refreshAccounts()}if(q.get('error'))toast('เชื่อมไม่สำเร็จ: '+q.get('error'),'bad');history.replaceState(null,'','#'+v)}
+  if(v==='generate')renderGen();if(v==='cart'){renderCart();renderAuto()}if(v==='queue')renderQueue();if(v==='history')renderHistory();if(v==='accounts')renderAccounts();if(v==='setup'){renderSetup();renderAi()}if(v==='members')renderMembers();if(v==='cart'||v==='generate'){drawEngine();if(has('flow'))flowPing()}
+  window.scrollTo({top:0});
+}
+addEventListener('hashchange',handleHash);
+
+async function refreshAccounts(){try{ACCS=await api.accounts()}catch(e){toast(e.message,'bad');ACCS=[]}
+  for(const id of [...S.sel])if(!ACCS.some(a=>a.id===id&&a.status==='active'))S.sel.delete(id);
+  const c=$('#cAcc');c.hidden=!ACCS.length;c.textContent=ACCS.length;}
+async function refreshPosts(){try{POSTS=await api.posts()}catch(e){POSTS=[]}
+  const q=POSTS.filter(p=>p.status==='scheduled').length,r=POSTS.filter(p=>p.status==='publishing').length;
+  $('#cQueue').hidden=!q;$('#cQueue').textContent=q;$('#cRun').hidden=!r;$('#cRun').textContent=r;}
+
+/* =====================================================================
+   COMPOSE
+   ===================================================================== */
+function renderChannels(){
+  const box=$('#chanRows');
+  box.innerHTML=ORDER.map(p=>{
+    const list=ACCS.filter(a=>a.platform===p);
+    const chips=list.map(a=>`<button type="button" class="chip" data-acc="${a.id}" data-status="${a.status}" aria-pressed="${S.sel.has(a.id)}" ${a.status!=='active'?'disabled title="หลุดการเชื่อมต่อ เชื่อมใหม่ในหน้า ช่องที่เชื่อม"':''}>${avatar(a)}<span>${esc(a.name)} <small>${esc(a.handle||'')}</small></span></button>`).join('');
+    return `<div class="prow"><div class="plab">${picon(p,'md')}${P[p].name}</div><div class="chips">${chips}<a class="chip add" href="#accounts">+ เชื่อม${P[p].unit}</a></div></div>`;
+  }).join('');
+  box.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{const id=b.dataset.acc;S.sel.has(id)?S.sel.delete(id):S.sel.add(id);b.setAttribute('aria-pressed',S.sel.has(id));renderCompose(false)});
+  const n=S.sel.size;$('#selCount').textContent=n?`เลือก ${n} ช่อง · ${selPlatforms().length} แพลตฟอร์ม`:'ยังไม่ได้เลือก';
+  $('#selAll').textContent=n&&n===ACCS.filter(a=>a.status==='active').length?'ไม่เลือกเลย':'เลือกทั้งหมด';
+}
+$('#selAll').onclick=()=>{const act=ACCS.filter(a=>a.status==='active');if(S.sel.size===act.length)S.sel.clear();else act.forEach(a=>S.sel.add(a.id));renderCompose()};
+
+/* media */
+async function addFiles(files){
+  for(const f of files){
+    const isV=f.type.startsWith('video/')||/\.(mp4|mov|m4v|webm)$/i.test(f.name);
+    if(isV&&S.media.length){toast('ใส่คลิปได้ครั้งละ 1 คลิป และไม่ปนกับรูป ระบบแทนที่ของเดิมให้แล้ว');S.media=[]}
+    if(!isV&&video()){toast('ลบคลิปออกก่อนถ้าจะโพสต์รูป','bad');continue}
+    if(!isV&&images().length>=10){toast('รูปได้ไม่เกิน 10 รูปต่อโพสต์','bad');break}
+    try{const m=await probe(f);S.media.push(m);if(isV)break}catch(e){toast(e.message,'bad')}
+  }
+  renderCompose(false);
+}
+const drop=$('#drop');
+$('#fileIn').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>addFiles([...e.dataTransfer.files]));
+function aspectLabel(m){if(!m.width)return '';const r=m.width/m.height;if(Math.abs(r-9/16)<.02)return '9:16';if(Math.abs(r-1)<.02)return '1:1';if(Math.abs(r-4/5)<.02)return '4:5';if(Math.abs(r-16/9)<.02)return '16:9';return r.toFixed(2)}
+function renderMedia(){
+  $('#mgrid').innerHTML=S.media.map(m=>`<div class="mitem ${m.height&&m.width/m.height>.7?'wide':''}" data-m="${m.id}">
+    ${m.kind==='video'?`<video src="${m.url}" muted playsinline loop preload="metadata"></video>`:`<img src="${m.url}" alt="">`}
+    <span class="tag">${m.kind==='video'?fmtDur(m.duration):'IMG'} · ${aspectLabel(m)}</span><span class="tag r" style="top:6px;bottom:auto;right:36px">${fmtSize(m.size)}</span>
+    <button type="button" class="x" aria-label="ลบ">×</button><span class="bar"><i></i></span></div>`).join('');
+  $$('#mgrid [data-m]').forEach(el=>{el.querySelector('.x').onclick=()=>{S.media=S.media.filter(m=>m.id!==el.dataset.m);renderCompose(false)};const v=el.querySelector('video');if(v){el.onmouseenter=()=>v.play().catch(()=>{});el.onmouseleave=()=>v.pause()}});
+}
+
+/* caption */
+const capEl=$('#cap');
+capEl.addEventListener('input',()=>{if(S.split&&S.capTab!=='all')S.caps[S.capTab]=capEl.value;else S.caption=capEl.value;renderCapMeta();renderPreview();renderChecks()});
+$('#ytTitle').addEventListener('input',e=>{S.ytTitle=e.target.value;renderPreview();renderChecks()});
+$('#splitCap').onchange=e=>{S.split=e.target.checked;if(!S.split)S.capTab='all';renderCaption();renderChecks()};
+function renderCaption(){
+  const ps=selPlatforms();
+  if(S.capTab!=='all'&&!ps.includes(S.capTab))S.capTab='all';
+  const tabs=$('#capTabs');tabs.hidden=!S.split||!ps.length;
+  tabs.innerHTML=`<button type="button" class="tab" role="tab" data-t="all" aria-selected="${S.capTab==='all'}">ทุกแพลตฟอร์ม</button>`+ps.map(p=>`<button type="button" class="tab" role="tab" data-t="${p}" aria-selected="${S.capTab===p}">${picon(p,'sm')}${P[p].name}${S.caps[p]!=null?'<span class="dot"></span>':''}</button>`).join('');
+  tabs.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{S.capTab=b.dataset.t;if(S.capTab!=='all'&&S.caps[S.capTab]==null)S.caps[S.capTab]=S.caption;renderCaption()});
+  capEl.value=S.capTab==='all'?S.caption:(S.caps[S.capTab]??S.caption);
+  capEl.placeholder=S.capTab==='all'?'เขียนแคปชั่น ใส่ #แฮชแท็ก ได้เลย…':`ข้อความเฉพาะ ${P[S.capTab].name} (ว่างไว้ = ใช้ข้อความหลัก)`;
+  $('#ytTitleWrap').hidden=!ps.includes('youtube');$('#ytTitle').value=S.ytTitle;
+  renderCapMeta();
+}
+function renderCapMeta(){
+  const t=capEl.value,tags=(t.match(/#[^\s#]+/g)||[]).length,ps=S.capTab==='all'?selPlatforms():[S.capTab];
+  const lim=ps.length?Math.min(...ps.map(p=>P[p].capMax)):2200,limP=ps.find(p=>P[p].capMax===lim);
+  const len=[...t].length;
+  $('#capCount').innerHTML=`<span class="${len>lim?'over':''}">${len.toLocaleString()} / ${lim.toLocaleString()}</span>`;
+  $('#capInfo').textContent=`${tags} แฮชแท็ก`+(ps.length?` · จำกัดตาม ${P[limP].name}`:'')+(tags>30&&ps.includes('instagram')?' · IG ใส่ได้ไม่เกิน 30':'');
+}
+
+/* options */
+function renderOptions(){
+  const ps=selPlatforms();$('#optCard').hidden=!ps.length;$('#whenN').textContent=ps.length?'05':'04';
+  const o=S.opt,v=video();
+  const seg=(name,val,opts)=>`<div class="seg" data-seg="${name}">${opts.map(([k,l])=>`<button type="button" data-v="${k}" aria-pressed="${val===k}">${l}</button>`).join('')}</div>`;
+  const tg=(name,val,label)=>`<label class="tgl"><input type="checkbox" data-tg="${name}" ${val?'checked':''}><span>${label}</span></label>`;
+  const open=$('#optBox').querySelectorAll('details[open]');const wasOpen=new Set([...open].map(d=>d.dataset.p));
+  const blocks={
+    facebook:()=>`${v?`<div><div class="lbl" style="margin-bottom:8px">ลงเป็น</div>${seg('facebook.format',o.facebook.format,[['reel','Reels'],['video','โพสต์วิดีโอ']])}</div>`:'<p class="hint">ลงเป็นโพสต์รูป/ข้อความบนเพจ</p>'}`,
+    instagram:()=>`<div><div class="lbl" style="margin-bottom:8px">ลงเป็น</div>${seg('instagram.format',o.instagram.format,v?[['reel','Reels'],['story','สตอรี่']]:[['feed',images().length>1?'อัลบั้ม':'โพสต์'],['story','สตอรี่']])}</div>
+      ${v&&o.instagram.format==='reel'?tg('instagram.share_to_feed',o.instagram.share_to_feed,'แสดง Reels ในหน้าฟีดโปรไฟล์ด้วย'):''}
+      <p class="hint">Instagram ต้องเป็นบัญชี Business หรือ Creator ที่ผูกกับเพจ Facebook</p>`,
+    tiktok:()=>{const privOpts=Object.entries(TT_PRIV);const modeSeg=v?`<div><div class="lbl" style="margin-bottom:8px">วิธีลง</div>${seg('tiktok.mode',o.tiktok.mode,[['direct','โพสต์ตรง'],['inbox','ส่งเป็นร่างเข้าแอป (ปักตะกร้าได้)']])}</div>`:'';
+      if(v&&o.tiktok.mode==='inbox')return modeSeg+`<div class="note"><b>TikTok ไม่เปิดให้ API ปักตะกร้า</b> ระบบจะส่งคลิปเข้ากล่องข้อความในแอป TikTok ให้คุณกดเปิด ใส่แคปชั่น เพิ่มลิงก์สินค้า (ตะกร้า) แล้วโพสต์เองในแอป · ส่งค้างได้ไม่เกิน 5 คลิปต่อ 24 ชม.</div>
+        <p class="hint">แคปชั่นที่เขียนไว้ที่นี่ TikTok ไม่รับในโหมดนี้ ให้กดคัดลอกแล้วไปวางในแอป <button type="button" class="btn btn-gh btn-xs" id="ttCopyCap">คัดลอกแคปชั่น</button></p>`;
+      return modeSeg+`
+      <div class="row2"><div class="field" style="margin:0"><label for="ttPriv">ใครดูโพสต์นี้ได้ <span style="color:var(--bad)">*</span></label>
+        <select class="inp" id="ttPriv" data-sel="tiktok.privacy_level"><option value="" ${!o.tiktok.privacy_level?'selected':''} disabled>เลือก…</option>${privOpts.map(([k,l])=>`<option value="${k}" ${o.tiktok.privacy_level===k?'selected':''} ${o.tiktok.brand_content&&k==='SELF_ONLY'?'disabled':''}>${l}</option>`).join('')}</select></div>
+        <div style="display:grid;gap:10px;align-content:end">${tg('tiktok.allow_comment',!o.tiktok.disable_comment,'อนุญาตให้คอมเมนต์')}</div></div>
+      ${v?`<div class="checks">${tg('tiktok.allow_duet',!o.tiktok.disable_duet,'อนุญาต Duet')}${tg('tiktok.allow_stitch',!o.tiktok.disable_stitch,'อนุญาต Stitch')}${tg('tiktok.is_aigc',o.tiktok.is_aigc,'เนื้อหาสร้างด้วย AI')}</div>`:''}
+      <div>${tg('tiktok.disclose',o.tiktok.disclose,'เปิดเผยว่าเป็นเนื้อหาเชิงพาณิชย์')}
+        ${o.tiktok.disclose?`<div class="checks" style="margin-top:10px;padding-left:46px">${tg('tiktok.brand_organic',o.tiktok.brand_organic,'แบรนด์ของฉันเอง')}${tg('tiktok.brand_content',o.tiktok.brand_content,'มีผู้สนับสนุน (Branded content)')}</div>
+        <p class="hint" style="padding-left:46px;margin-top:6px">${o.tiktok.brand_content?'โพสต์จะติดป้าย “Paid partnership” · เนื้อหามีผู้สนับสนุนตั้งเป็น “เฉพาะฉัน” ไม่ได้':o.tiktok.brand_organic?'โพสต์จะติดป้าย “Promotional content”':'เลือกอย่างน้อย 1 ข้อ'}</p>`:''}</div>
+      ${!CONFIG.tiktokAudited?'<div class="note"><b>แอป TikTok ยังไม่ผ่าน audit:</b> TikTok บังคับให้โพสต์เป็น “เฉพาะฉัน” และบัญชีต้องตั้งเป็นส่วนตัวตอนโพสต์ หลังผ่าน audit จะเลือกได้ตามจริง</div>':''}
+      <p class="hint">เมื่อกดโพสต์ ถือว่าคุณยอมรับ <a class="link" href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Music Usage Confirmation</a>${o.tiktok.brand_content?' และ <a class="link" href="https://www.tiktok.com/legal/page/global/bc-policy/en" target="_blank" rel="noopener">Branded Content Policy</a>':''} ของ TikTok · หลังโพสต์อาจใช้เวลาสักครู่กว่าจะขึ้นในโปรไฟล์</p>`},
+    youtube:()=>`<div class="row2"><div><div class="lbl" style="margin-bottom:8px">รูปแบบ</div>${seg('youtube.format',o.youtube.format,[['short','Shorts'],['video','วิดีโอปกติ']])}</div>
+        <div><div class="lbl" style="margin-bottom:8px">การมองเห็น</div>${seg('youtube.privacy',o.youtube.privacy,[['public','สาธารณะ'],['unlisted','ไม่เป็นสาธารณะ'],['private','ส่วนตัว']])}</div></div>
+      <div><div class="lbl" style="margin-bottom:8px">สร้างมาเพื่อเด็กไหม <span style="color:var(--bad)">*</span> <span class="mu">(กฎ COPPA)</span></div>${seg('youtube.made_for_kids',o.youtube.made_for_kids===null?'':String(o.youtube.made_for_kids),[['false','ไม่ใช่'],['true','ใช่ สร้างเพื่อเด็ก']])}</div>
+      <div class="field" style="margin:0"><label for="ytTags">แท็ก <span class="mu">(คั่นด้วยจุลภาค)</span></label><input class="inp" id="ytTags" data-in="youtube.tags" value="${esc(o.youtube.tags)}" placeholder="aotr, roblox, tawan shop"></div>
+      ${!CONFIG.youtubeAudited?'<div class="note"><b>โปรเจกต์ Google ยังไม่ผ่าน audit:</b> YouTube จะล็อกคลิปที่อัปผ่าน API เป็น “ส่วนตัว” จนกว่าจะผ่าน (ขอได้ฟรีผ่านแบบฟอร์ม Audit ของ YouTube)</div>':''}`
+  };
+  const sub={facebook:p=>v?(o.facebook.format==='reel'?'Reels':'วิดีโอ'):images().length?'รูป':'ข้อความ',instagram:()=>({reel:'Reels',feed:images().length>1?'อัลบั้ม':'โพสต์',story:'สตอรี่'})[o.instagram.format],
+    tiktok:()=>v&&o.tiktok.mode==='inbox'?'ส่งเป็นร่างเข้าแอป':o.tiktok.privacy_level?TT_PRIV[o.tiktok.privacy_level]:'<span style="color:var(--warn)">ยังไม่เลือกว่าใครดูได้</span>',youtube:()=>(o.youtube.format==='short'?'Shorts':'วิดีโอ')+' · '+({public:'สาธารณะ',unlisted:'ไม่เป็นสาธารณะ',private:'ส่วนตัว'})[o.youtube.privacy]};
+  $('#optBox').innerHTML=ps.map(p=>`<details class="acc" data-p="${p}" ${wasOpen.has(p)||(p==='tiktok'&&!o.tiktok.privacy_level&&o.tiktok.mode!=='inbox')||(p==='youtube'&&o.youtube.made_for_kids===null)?'open':''}><summary>${picon(p,'md')}<b style="font-weight:500">${P[p].name}</b><span class="st mu">${sub[p]()}</span><svg class="chev"><use href="#i-chev"/></svg></summary><div class="bd">${blocks[p]()}</div></details>`).join('');
+  const setPath=(path,val)=>{const[a,b]=path.split('.');S.opt[a][b]=val};
+  $$('#optBox [data-seg]').forEach(s=>s.querySelectorAll('button').forEach(b=>b.onclick=()=>{let val=b.dataset.v;if(s.dataset.seg==='youtube.made_for_kids')val=val==='true';setPath(s.dataset.seg,val);renderOptions();renderPreview();renderChecks()}));
+  $$('#optBox [data-tg]').forEach(i=>i.onchange=()=>{const k=i.dataset.tg;const map={'tiktok.allow_comment':'tiktok.disable_comment','tiktok.allow_duet':'tiktok.disable_duet','tiktok.allow_stitch':'tiktok.disable_stitch'};
+    if(map[k])setPath(map[k],!i.checked);else setPath(k,i.checked);
+    if(k==='tiktok.disclose'&&!i.checked){S.opt.tiktok.brand_organic=S.opt.tiktok.brand_content=false}
+    if(k==='tiktok.brand_content'&&i.checked&&S.opt.tiktok.privacy_level==='SELF_ONLY')S.opt.tiktok.privacy_level='';
+    renderOptions();renderChecks()});
+  $$('#optBox [data-sel]').forEach(i=>i.onchange=()=>{setPath(i.dataset.sel,i.value);renderOptions();renderPreview();renderChecks()});
+  $$('#optBox [data-in]').forEach(i=>i.oninput=()=>{setPath(i.dataset.in,i.value)});
+  const cc=$('#ttCopyCap');if(cc)cc.onclick=()=>copyText(capFor('tiktok'),'คัดลอกแคปชั่นแล้ว');
+}
+
+/* validation */
+function validate(){
+  const res={};const v=video(),ims=images();
+  for(const p of selPlatforms()){
+    const e=[],w=[];const cap=capFor(p),len=[...cap].length;
+    if(len>P[p].capMax)e.push(`ข้อความยาวเกิน ${P[p].capMax.toLocaleString()} ตัวอักษร`);
+    if(p==='facebook'){if(!cap.trim()&&!S.media.length)e.push('ต้องมีข้อความหรือคลิป/รูป');if(v&&S.opt.facebook.format==='reel'&&v.duration&&(v.duration<3||v.duration>90))w.push('Facebook Reels รองรับ 3–90 วินาที (นอกช่วงนี้แนะนำเลือก “โพสต์วิดีโอ”)')}
+    if(p==='instagram'){
+      if(!S.media.length)e.push('Instagram ต้องมีคลิปหรือรูป');
+      if((cap.match(/#[^\s#]+/g)||[]).length>30)e.push('แฮชแท็กเกิน 30');
+      if((cap.match(/@[\w.]+/g)||[]).length>20)e.push('แท็กบัญชี (@) เกิน 20');
+      if(v&&v.duration&&S.opt.instagram.format==='reel'&&(v.duration<3||v.duration>900))e.push('Reels ต้องยาว 3 วินาที – 15 นาที');
+      if(v&&v.duration&&S.opt.instagram.format==='story'&&v.duration>60)e.push('สตอรี่คลิปยาวได้ไม่เกิน 60 วินาที');
+      if(S.opt.instagram.format==='story'&&ims.length>1)w.push('สตอรี่ลงรูปแรกรูปเดียว');
+      if(S.opt.instagram.format!=='story')for(const m of ims){const r=m.width/m.height;if(r<.79||r>1.92){e.push('รูปต้องมีสัดส่วน 4:5 ถึง 1.91:1 (รูปแนวตั้ง 9:16 ลงโพสต์ IG ไม่ได้ ให้ใช้สตอรี่)');break}}
+    }
+    if(p==='tiktok'){
+      if(!v&&!ims.length)e.push('TikTok ต้องมีคลิป');
+      else if(!v&&!CONFIG.tiktokPhotos)e.push('TikTok ลงรูปได้หลังยืนยันโดเมน ตอนนี้ลงได้เฉพาะคลิป');
+      const inbox=v&&S.opt.tiktok.mode==='inbox';
+      if(inbox)w.push('จะส่งเข้า inbox แอป TikTok ให้ปักตะกร้าแล้วโพสต์เอง');
+      if(!inbox&&!S.opt.tiktok.privacy_level)e.push('เลือก “ใครดูโพสต์นี้ได้”');
+      if(v&&v.duration&&v.duration<3)e.push('คลิปสั้นกว่า 3 วินาที');
+      if(v&&v.duration>600)e.push('คลิปยาวเกิน 10 นาที');
+      if(S.opt.tiktok.disclose&&!S.opt.tiktok.brand_organic&&!S.opt.tiktok.brand_content)e.push('เลือกประเภทเนื้อหาเชิงพาณิชย์อย่างน้อย 1 ข้อ');
+      if(S.opt.tiktok.brand_content&&S.opt.tiktok.privacy_level==='SELF_ONLY')e.push('เนื้อหามีผู้สนับสนุนตั้งเป็น “เฉพาะฉัน” ไม่ได้');
+      if(!inbox&&!CONFIG.tiktokAudited)w.push('จะลงเป็น “เฉพาะฉัน” จนกว่าแอปจะผ่าน audit');
+    }
+    if(p==='youtube'){
+      if(!v)e.push('YouTube ต้องมีคลิป 1 คลิป');
+      const title=(S.ytTitle||'').trim();if(!title)e.push('ใส่ชื่อคลิป YouTube');if(/[<>]/.test(title+cap))e.push('YouTube ห้ามใช้เครื่องหมาย < หรือ >');
+      if(S.opt.youtube.made_for_kids===null)e.push('ตอบว่าสร้างมาเพื่อเด็กหรือไม่');
+      if(v&&S.opt.youtube.format==='short'){if(v.duration>180)w.push('Shorts ยาวได้ไม่เกิน 3 นาที คลิปนี้จะเป็นวิดีโอปกติ');if(v.width>v.height)w.push('Shorts ควรเป็นคลิปแนวตั้งหรือสี่เหลี่ยมจัตุรัส')}
+      if(!CONFIG.youtubeAudited&&S.opt.youtube.privacy!=='private')w.push('จะเป็น “ส่วนตัว” จนกว่าโปรเจกต์ Google ผ่าน audit');
+    }
+    if(v&&v.width&&v.width>v.height&&['tiktok','instagram'].includes(p)&&S.opt.instagram.format!=='feed')w.push('คลิปแนวนอน จะมีขอบดำในหน้าจอแนวตั้ง');
+    res[p]={e,w};
+  }
+  if(S.when==='later'){const t=new Date(S.at);if(!S.at||isNaN(t))res._when='เลือกวันเวลาที่จะโพสต์';else if(t<Date.now()+60e3)res._when='เวลาต้องเป็นอนาคตอย่างน้อย 1 นาที'}
+  return res;
+}
+function renderChecks(){
+  const r=validate(),ps=selPlatforms();
+  $('#pvChecks').innerHTML=ps.map(p=>{const{e,w}=r[p];const k=e.length?'bad':w.length?'warn':'ok';const n=selAccs().filter(a=>a.platform===p).length;
+    return `<div class="ck ${k}"><span class="s">${k==='ok'?'✓':k==='bad'?'!':'i'}</span><div><b>${P[p].name}</b> <span class="mu">· ${n} ${P[p].unit}</span>${e.length||w.length?`<ul>${[...e,...w].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<ul><li>พร้อมโพสต์</li></ul>'}</div></div>`}).join('');
+  const errs=ps.reduce((n,p)=>n+r[p].e.length,0)+(r._when?1:0);
+  const n=S.sel.size;const go=$('#goBtn');
+  go.disabled=!n||errs>0;
+  go.textContent=n?(S.when==='later'?`ตั้งเวลา ${n} ช่อง`:`โพสต์ลง ${n} ช่อง`):'เลือกช่องก่อน';
+  $('#sum').innerHTML=!n?'<span>เลือกช่อง ใส่คลิป แล้วกดโพสต์</span>':
+    ps.map(p=>`<span style="display:inline-flex;gap:6px;align-items:center">${picon(p,'sm')}${selAccs().filter(a=>a.platform===p).length}</span>`).join('')+
+    (errs?`<span class="pill bad"><i></i>ต้องแก้ ${errs} จุด</span>`:`<span class="pill ok"><i></i>พร้อม</span>`)+(r._when?`<span style="color:var(--bad)">${esc(r._when)}</span>`:'');
+}
+
+/* preview */
+function renderPreview(){
+  const ps=selPlatforms();if(!ps.includes(S.pvTab))S.pvTab=ps[0]||null;
+  $('#pvTabs').innerHTML=ps.map(p=>`<button type="button" role="tab" data-pv="${p}" aria-selected="${S.pvTab===p}">${picon(p,'sm')}${P[p].name}</button>`).join('');
+  $$('#pvTabs [data-pv]').forEach(b=>b.onclick=()=>{S.pvTab=b.dataset.pv;renderPreview()});
+  const p=S.pvTab,m=S.media[0],acc=p?selAccs().find(a=>a.platform===p):null;const cap=p?capFor(p):S.caption;
+  const isVert=m&&m.height>=m.width;
+  const mediaHtml=m?(m.kind==='video'?`<video src="${m.url}" muted playsinline autoplay loop></video>`:`<img src="${m.url}" alt="">`):`<div class="empty">ใส่คลิปแนวตั้ง 9:16<br>เพื่อดูตัวอย่างบนมือถือ</div>`;
+  const rail=`<div class="rail"><span><svg><use href="#i-heart"/></svg>12K</span><span><svg><use href="#i-chat"/></svg>284</span><span><svg><use href="#i-share"/></svg>แชร์</span></div>`;
+  const who=acc?`<div class="who">${avatar(acc)}${esc(acc.handle&&acc.handle.startsWith('@')?acc.handle:acc.name)}${p==='instagram'||p==='facebook'?'<span class="fl">ติดตาม</span>':''}</div>`:'';
+  let top='',extra='';
+  if(p==='tiktok'){top='<div class="top"><span style="opacity:.6">กำลังติดตาม</span><span>สำหรับคุณ</span><span></span></div>';if(S.opt.tiktok.mode==='inbox'&&video())extra='<div class="tagpriv">ร่างใน inbox · ปักตะกร้าในแอป</div>';else if(!CONFIG.tiktokAudited||S.opt.tiktok.privacy_level==='SELF_ONLY')extra='<div class="tagpriv">เฉพาะฉัน</div>'}
+  else if(p==='instagram')top=`<div class="top"><span>${S.opt.instagram.format==='story'?'สตอรี่':'Reels'}</span><span></span></div>`;
+  else if(p==='youtube')top='<div class="top"><span>Shorts</span><span></span></div>';
+  else if(p==='facebook')top='<div class="top"><span>Reels</span><span></span></div>';
+  const capHtml=p==='youtube'?`${who}<div class="ytt">${esc(S.ytTitle||'ชื่อคลิป')}</div>`:`${who}<p>${esc(cap||'แคปชั่นจะแสดงตรงนี้')}</p>`;
+  $('#screen').innerHTML=`<div class="notch"></div><div class="media ${isVert||!m?'':'contain'}">${mediaHtml}</div><div class="grad"></div>${top}${extra}${p&&(p!=='instagram'||S.opt.instagram.format!=='story')?rail:''}<div class="cap">${p?capHtml:''}</div>`;
+}
+
+/* when */
+const setWhen=w=>{S.when=w;$('#wNow').setAttribute('aria-pressed',w==='now');$('#wLater').setAttribute('aria-pressed',w==='later');$('#laterBox').hidden=w!=='later';
+  if(w==='later'&&!S.at){const d=new Date(Date.now()+3600e3);d.setMinutes(0,0,0);S.at=toLocal(d);$('#when').value=S.at}renderChecks()};
+const toLocal=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+$('#wNow').onclick=()=>setWhen('now');$('#wLater').onclick=()=>setWhen('later');
+$('#when').oninput=e=>{S.at=e.target.value;renderChecks()};
+$$('[data-q]').forEach(b=>b.onclick=()=>{const d=new Date();const q=b.dataset.q;if(q==='20')d.setHours(20,0,0,0);else{d.setDate(d.getDate()+1);d.setHours(q==='t12'?12:19,0,0,0)}if(d<Date.now())d.setDate(d.getDate()+1);S.at=toLocal(d);$('#when').value=S.at;renderChecks()});
+$('#when').min=toLocal(new Date());
+
+function renderCompose(full=true){renderChannels();renderMedia();renderCaption();renderOptions();renderPreview();renderChecks()}
+
+$('#resetBtn').onclick=()=>{S.aiClip=false;S.media=[];S.caption='';S.caps={};S.ytTitle='';S.split=false;$('#splitCap').checked=false;S.capTab='all';setWhen('now');renderCompose()};
+
+/* submit */
+$('#goBtn').onclick=async()=>{
+  const go=$('#goBtn');go.disabled=true;const old=go.textContent;go.textContent='กำลังอัปโหลด…';
+  try{
+    const media=[];
+    for(const m of S.media){const bar=document.querySelector(`[data-m="${m.id}"] .bar i`);media.push(await api.upload(m,f=>{if(bar)bar.style.width=Math.round(f*100)+'%'}))}
+    const o=S.opt,options={};
+    for(const p of selPlatforms()){
+      const base=S.split&&S.caps[p]!=null?{caption:S.caps[p]}:{};
+      if(p==='facebook')options.facebook={...base,format:o.facebook.format};
+      if(p==='instagram')options.instagram={...base,format:video()?o.instagram.format:(o.instagram.format==='story'?'story':'feed'),share_to_feed:o.instagram.share_to_feed};
+      if(p==='tiktok')options.tiktok={...base,mode:video()?o.tiktok.mode:'direct',privacy_level:o.tiktok.privacy_level,disable_comment:o.tiktok.disable_comment,disable_duet:o.tiktok.disable_duet,disable_stitch:o.tiktok.disable_stitch,brand_organic:o.tiktok.disclose&&o.tiktok.brand_organic,brand_content:o.tiktok.disclose&&o.tiktok.brand_content,is_aigc:o.tiktok.is_aigc};
+      if(p==='youtube')options.youtube={...base,title:S.ytTitle.trim(),format:o.youtube.format,privacy:o.youtube.privacy,made_for_kids:o.youtube.made_for_kids,tags:o.youtube.tags.split(',').map(s=>s.trim()).filter(Boolean),synthetic:S.aiClip};
+    }
+    const scheduled_at=S.when==='later'?new Date(S.at).toISOString():null;
+    const id=await api.createPost({caption:S.caption,media,options,account_ids:[...S.sel],scheduled_at});
+    if(!scheduled_at)await api.publishNow(id);
+    toast(scheduled_at?`ตั้งเวลาแล้ว ${fmtT(scheduled_at)} · ${S.sel.size} ช่อง`:`ส่งโพสต์ไป ${S.sel.size} ช่องแล้ว ดูสถานะได้ในหน้าประวัติ`,'ok');
+    // เก็บช่องที่เลือกไว้ใช้ต่อ แต่ล้างเนื้อหา
+    S.media=[];S.caption='';S.caps={};S.ytTitle='';setWhen('now');
+    await refreshPosts();location.hash=scheduled_at?'#queue':'#history';
+  }catch(e){toast(e.message,'bad');go.textContent=old;go.disabled=false;return}
+  renderCompose();
+};
+
+/* =====================================================================
+   QUEUE / HISTORY
+   ===================================================================== */
+const accById=id=>ACCS.find(a=>a.id===id)||{name:'ช่องที่เลิกเชื่อมแล้ว',platform:'facebook'};
+async function thumbHtml(p){const m=p.media?.[0];const u=m?await api.thumbUrl(m):null;
+  return `<div class="thumb">${u?`<img src="${esc(u)}" alt="">`:''}<span class="k">${m?(m.kind==='video'?fmtDur(m.duration)||'VID':'IMG'):'TXT'}</span></div>`}
+function targetRows(p,withActions){
+  return p.targets.map(t=>{const a=accById(t.account_id);const st=T_STATUS[t.stage||t.status]||T_STATUS[t.status];
+    return `<div class="t">${picon(t.platform,'md')}<span class="who">${esc(a.name)}<small>${esc(a.handle||'')}</small></span>
+      <span class="pill ${st[1]}"><i></i>${st[0]}</span>
+      <span>${t.status==='published'&&t.remote_url?`<a class="btn btn-gh btn-xs" href="${esc(t.remote_url)}" target="_blank" rel="noopener">ดูโพสต์ ↗</a>`:t.status==='failed'&&withActions?`<button class="btn btn-gh btn-xs" data-retry="${t.id}">ลองใหม่</button>`:''}</span>
+      ${t.status==='processing'?`<span class="prog"><i style="width:${Math.round((t.progress??.4)*100)}%"></i></span>`:''}
+      ${t.error?`<span class="e">${esc(t.error)}</span>`:''}${t.note?`<span class="e" style="color:var(--warn)">${esc(t.note)}</span>`:''}</div>`}).join('');
+}
+async function postCard(p,mode){
+  const st=POST_STATUS[p.status]||POST_STATUS.scheduled;
+  const when=p.scheduled_at&&p.status==='scheduled'?`ลง ${fmtT(p.scheduled_at)} · ${rel(p.scheduled_at)}`:`สร้าง ${fmtT(p.created_at)}`;
+  const acts=mode==='queue'?`<button class="btn btn-gh btn-sm" data-now="${p.id}">ลงตอนนี้</button><button class="btn btn-gh btn-sm btn-dg" data-cancel="${p.id}">ยกเลิก</button>`:'';
+  return `<article class="post">${await thumbHtml(p)}<div style="min-width:0"><div class="cap">${esc(p.caption||'(ไม่มีข้อความ)')}</div>
+    <div class="meta"><span class="pill ${st[1]}"><i></i>${st[0]}</span><span>${when}</span><span>${p.targets.length} ช่อง</span></div>
+    <div class="tg">${targetRows(p,mode!=='queue')}</div></div><div class="acts" style="display:flex;gap:6px;flex-wrap:wrap">${acts}</div></article>`;
+}
+function bindPostActions(root){
+  root.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=async()=>{if(!await confirmBox('ยกเลิกโพสต์นี้?','ช่องที่ยังไม่ได้ลงจะถูกยกเลิกทั้งหมด','ยกเลิกโพสต์',true))return;try{await api.cancelPost(b.dataset.cancel);toast('ยกเลิกแล้ว');await refreshPosts();renderQueue()}catch(e){toast(e.message,'bad')}});
+  root.querySelectorAll('[data-now]').forEach(b=>b.onclick=async()=>{try{if(api.demo)await api.publishNow(b.dataset.now);else{toast('ระบบจริงลงตามเวลาที่ตั้ง ถ้าต้องการลงเดี๋ยวนี้ให้ยกเลิกแล้วสร้างใหม่');return}toast('กำลังลง…','ok');await refreshPosts();location.hash='#history'}catch(e){toast(e.message,'bad')}});
+  root.querySelectorAll('[data-retry]').forEach(b=>b.onclick=async()=>{try{await api.retryTarget(b.dataset.retry);toast('ส่งลองใหม่แล้ว','ok');if(!api.demo){const p=POSTS.find(x=>x.targets.some(t=>t.id===b.dataset.retry));p&&api.publishNow(p.id)}await refreshPosts();renderHistory()}catch(e){toast(e.message,'bad')}});
+}
+async function renderQueue(){
+  const list=POSTS.filter(p=>p.status==='scheduled').sort((a,b)=>new Date(a.scheduled_at)-new Date(b.scheduled_at));
+  const days=[];const t0=new Date();t0.setHours(0,0,0,0);
+  for(let i=0;i<14;i++){const d=new Date(t0);d.setDate(d.getDate()+i);const n=list.filter(p=>{const x=new Date(p.scheduled_at);return x>=d&&x<new Date(d.getTime()+864e5)}).length;
+    days.push(`<div class="day ${i===0?'today':''}"><span class="d">${TH_DAY[d.getDay()]}</span><span class="n">${d.getDate()}</span><span class="dots">${'<i></i>'.repeat(Math.min(n,6))}</span></div>`)}
+  $('#days').innerHTML=days.join('');
+  const box=$('#queueList');
+  box.innerHTML=list.length?(await Promise.all(list.map(p=>postCard(p,'queue')))).join(''):`<div class="empty-st"><h3>ยังไม่มีคิว</h3><p>ตั้งเวลาโพสต์ได้จากหน้า “สร้างโพสต์” ระบบจะลงให้เองตามเวลา</p></div>`;
+  bindPostActions(box);
+}
+let hFilter='all';
+$$('#hFilter button').forEach(b=>b.onclick=()=>{hFilter=b.dataset.f;$$('#hFilter button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderHistory()});
+async function renderHistory(){
+  const f={all:()=>true,run:p=>p.status==='publishing',ok:p=>p.status==='done',bad:p=>['failed','partial'].includes(p.status)}[hFilter];
+  const list=POSTS.filter(p=>p.status!=='scheduled').filter(f);
+  const box=$('#histList');
+  box.innerHTML=list.length?(await Promise.all(list.map(p=>postCard(p,'history')))).join(''):`<div class="empty-st"><h3>ยังไม่มีรายการ</h3><p>โพสต์ที่ส่งแล้วจะแสดงสถานะแยกทุกช่องที่นี่</p></div>`;
+  bindPostActions(box);
+}
+
+/* =====================================================================
+   ACCOUNTS
+   ===================================================================== */
+const LIMITS={
+  facebook:'<b>ทำได้:</b> Reels, วิดีโอ, โพสต์รูปเดี่ยว/หลายรูป, ข้อความ · <b>ต้องมี:</b> เป็นแอดมินเพจ',
+  instagram:`<b>ทำได้:</b> Reels, โพสต์, อัลบั้ม (ไม่เกิน 10), สตอรี่ · <b>จำกัด:</b> 50 โพสต์/24 ชม. ต่อบัญชี · ต้องเป็นบัญชี Business/Creator ผูกกับเพจ`,
+  tiktok:`<b>ทำได้:</b> คลิปลงโปรไฟล์ตรง · <b>จำกัด:</b> ${CONFIG.tiktokAudited?'ตามโควตาของ TikTok ต่อวัน':'ก่อนผ่าน audit โพสต์ได้แค่ “เฉพาะฉัน” และใช้ได้ไม่เกิน 5 บัญชี/วัน'} · 1 การล็อกอิน = 1 บัญชี`,
+  youtube:`<b>ทำได้:</b> Shorts, วิดีโอปกติ · <b>จำกัด:</b> โควตา API ฟรีประมาณ 100 คลิป/วัน/โปรเจกต์${CONFIG.youtubeAudited?'':' · ก่อนผ่าน audit คลิปเป็น “ส่วนตัว”'} · เลือกช่องได้ทีละช่องตอนยินยอม`
+};
+function renderAccounts(){
+  $('#pgrid').innerHTML=ORDER.map(p=>{const list=ACCS.filter(a=>a.platform===p);const btn=p==='instagram'?'เชื่อมผ่าน Meta':`เชื่อม ${P[p].name}`;
+    return `<section class="pcard"><div class="hd">${picon(p,'lg')}<div><h3>${P[p].name}</h3><p>${list.length?list.length+' '+P[p].unit:'ยังไม่ได้เชื่อม'}</p></div><button class="btn btn-gh btn-sm" data-connect="${P[p].provider}">+ ${btn}</button></div>
+      <p class="hint">${P[p].desc}${p==='facebook'||p==='instagram'?' · ล็อกอิน Meta ครั้งเดียวได้ทั้งเพจและ IG ที่ผูกไว้':''}</p>
+      <div class="alist">${list.map(a=>`<div class="arow">${avatar(a)}<div class="who"><b>${esc(a.name)}</b><small>${esc(a.handle||'')}${a.meta?.page_name&&p==='instagram'?' · ผ่านเพจ '+esc(a.meta.page_name):''}</small></div>
+        ${a.status==='active'?'<span class="pill ok"><i></i>ใช้งานได้</span>':`<button class="btn btn-gh btn-xs" data-connect="${P[p].provider}">เชื่อมใหม่</button>`}
+        <button class="btn btn-gh btn-xs btn-dg" data-disc="${a.id}" aria-label="เลิกเชื่อม ${esc(a.name)}">เลิกเชื่อม</button></div>`).join('')||'<p class="hint" style="padding:6px 2px">กดปุ่มด้านบนเพื่อไปหน้ายินยอมของแพลตฟอร์ม</p>'}</div>
+      <div class="lim">${LIMITS[p]}</div></section>`}).join('');
+  $$('#pgrid [data-connect]').forEach(b=>b.onclick=()=>connect(b.dataset.connect));
+  $$('#pgrid [data-disc]').forEach(b=>b.onclick=async()=>{const a=ACCS.find(x=>x.id===b.dataset.disc);if(!await confirmBox(`เลิกเชื่อม ${a.name}?`,'โทเคนของช่องนี้จะถูกลบ โพสต์ที่ตั้งเวลาไว้กับช่องนี้จะถูกยกเลิก','เลิกเชื่อม',true))return;
+    try{await api.disconnect(a.id);S.sel.delete(a.id);await refreshAccounts();renderAccounts();toast('เลิกเชื่อมแล้ว')}catch(e){toast(e.message,'bad')}});
+}
+async function connect(provider){
+  try{
+    const r=await api.connect(provider);if(r.redirect)return;
+    // โหมดทดลอง: จำลองหน้ายินยอมของแพลตฟอร์ม
+    const have=c=>ACCS.some(a=>a.platform===c.platform&&a.name===c.name&&a.handle===c.handle);
+    const pn={meta:'Meta',tiktok:'TikTok',google:'Google'}[provider];
+    const ic={meta:picon('facebook','md')+picon('instagram','md'),tiktok:picon('tiktok','md'),google:picon('youtube','md')}[provider];
+    const firstNew=r.choices.findIndex(c=>!have(c));
+    const title={meta:'เลือกเพจที่จะให้ Castline โพสต์',tiktok:'เลือกบัญชี TikTok',google:'เลือกช่อง YouTube'}[provider];
+    modal(`<div class="consent-brand">${ic}<span>จำลองหน้ายินยอมของ ${pn} · โหมดทดลอง</span></div><h3>${title}</h3>
+      <p class="mu" style="margin-top:6px;font-size:13px">${provider==='meta'?'IG ที่ผูกกับเพจที่เลือกจะเชื่อมมาด้วย':provider==='tiktok'?'ระบบจริง: ล็อกอินบัญชีที่ต้องการทีละบัญชี':'ระบบจริง: Google ให้เลือกช่อง (รวม Brand Account) ทีละช่อง'}</p>
+      <div class="opts">${r.choices.map((c,i)=>`<label class="opt">${picon(c.platform,'md')}<span style="flex:1"><b style="font-weight:500">${esc(c.name)}</b> <span class="mu" style="font-size:12px">${esc(c.handle)}</span></span>${have(c)?'<span class="pill mut">เชื่อมแล้ว</span>':`<input type="checkbox" data-i="${i}" ${i===firstNew?'checked':''}>`}</label>`).join('')}</div>
+      <div class="foot"><button class="btn btn-gh btn-sm" data-x>ยกเลิก</button><button class="btn btn-pri btn-sm" data-ok>อนุญาต</button></div>`,(s,close)=>{
+      s.querySelector('[data-x]').onclick=close;
+      s.querySelector('[data-ok]').onclick=async()=>{const pick=[...s.querySelectorAll('[data-i]:checked')].map(i=>r.choices[+i.dataset.i]);close();
+        const n=await api.addAccounts(pick);await refreshAccounts();renderAccounts();toast(n?`เชื่อมสำเร็จ ${n} ช่อง`:'ไม่มีช่องใหม่',n?'ok':'')};
+    });
+  }catch(e){toast(e.message,'bad')}
+}
+
+/* =====================================================================
+   SETUP
+   ===================================================================== */
+function renderSetup(){
+  const kv=[['โหมด',api.demo?'<span class="pill warn"><i></i>ทดลอง (ยังไม่ได้ใส่ค่า Supabase)</span>':'<span class="pill ok"><i></i>ระบบจริง</span>'],
+    ['Supabase',api.demo?'ยังไม่ได้ตั้ง':esc(CONFIG.supabaseUrl)],
+    ['TikTok',CONFIG.tiktokAudited?'ผ่าน audit แล้ว':'ยังไม่ผ่าน audit · โพสต์เป็นเฉพาะฉัน'],
+    ['YouTube',CONFIG.youtubeAudited?'ผ่าน audit แล้ว':'ยังไม่ผ่าน audit · คลิปเป็นส่วนตัว'],
+    ['ช่องที่เชื่อม',ORDER.map(p=>`${P[p].name} ${ACCS.filter(a=>a.platform===p).length}`).join(' · ')]];
+  $('#sysKv').innerHTML=kv.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
+}
+$('#demoReset').onclick=async()=>{if(!await confirmBox('รีเซ็ตข้อมูลทดลอง?','ข้อมูลทดลองทั้งหมดในเบราว์เซอร์นี้จะหายและเริ่มใหม่','รีเซ็ต',true))return;api.reset();location.hash='#compose';location.reload()};
+
+/* =====================================================================
+   GENERATE (Veo)
+   ===================================================================== */
+const G={aspect:'9:16',dur:8,res:'720p',models:null,list:[]};
+const PRESETS=[
+  ['โชว์สินค้า','Slow cinematic dolly-in on a single product floating above a dark marble pedestal, golden rim light, soft drifting particles, shallow depth of field, elegant low bass swell'],
+  ['เปิดคลิปไวรัล','Fast whip-pan into a close-up, bold dynamic camera move, vivid neon reflections on wet street at night, energetic beat drop'],
+  ['บรรยากาศร้าน','Warm morning light through the window of a cozy cafe, steam rising from a latte, handheld gentle movement, soft ambient chatter and espresso sounds'],
+  ['ฉากเกม','Epic low-angle shot of a giant silhouette behind city walls at sunset, dust and embers in the air, dramatic orchestral hit']];
+const usdRate=(model,res)=>{const t=/lite/.test(model)?'lite':/fast/.test(model)?'fast':'std';return ({lite:res==='1080p'?.08:.05,fast:res==='1080p'?.12:.10,std:.40})[t]};
+const estUsd=()=>+(usdRate($('#gModel').value||'',G.res)*G.dur).toFixed(2);
+function segBind(id,key,cast){$$('#'+id+' button').forEach(b=>b.onclick=()=>{G[key]=cast?cast(b.dataset.v):b.dataset.v;$$('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));genMeta()})}
+segBind('gAspect','aspect');segBind('gDur','dur',Number);segBind('gRes','res');
+$('#gPresets').innerHTML=PRESETS.map((p,i)=>`<button type="button" class="btn btn-gh btn-xs" data-pre="${i}">${p[0]}</button>`).join('');
+$$('#gPresets [data-pre]').forEach(b=>b.onclick=()=>{$('#gPrompt').value=PRESETS[+b.dataset.pre][1];genMeta()});
+$('#gPrompt').oninput=genMeta;$('#gModel').onchange=genMeta;
+function genMeta(){const n=$('#gPrompt').value.length;$('#gLen').textContent=`${n} / 4000`;const usd=estUsd();const fl=ENGINE==='flow'&&has('flow');
+  $('#gCost').textContent=`≈ ฿${Math.round(usd*CONFIG.usdToThb)}`;$('#gCostSub').textContent=`ราว $${usd.toFixed(2)} · ${G.dur} วิ × $${usdRate($('#gModel').value||'',G.res).toFixed(2)}/วิ · ราคาประมาณ จ่ายกับ Google`;
+  const running=G.list.filter(g=>g.status==='running').length;$('#gGo').disabled=n<3||running>=3;$('#gGo').textContent=running>=3?'รอคลิปที่เจนอยู่':'เจนคลิป';
+  if(fl){$('#gCost').textContent='เครดิต Flow';$('#gCostSub').textContent='เจนผ่านตัวช่วยบน Mac ใช้เครดิต Google Flow ของคุณ · ตั้งรุ่น/ความละเอียดใน Flow';}
+  $('#gNote').innerHTML=fl?'ตัวช่วย Flow ทำทีละคลิป เปิดหน้านี้และ Mac ค้างไว้จนเสร็จ ถ้า Flow ขึ้นยืนยันตัวตนหรือเครดิตหมด ระบบจะหยุดและแจ้ง':api.demo?'โหมดทดลอง: สร้างคลิปตัวอย่างจาก prompt ในเบราว์เซอร์ ไม่ได้เรียก Veo จริงและไม่เสียเงิน':'ใช้เวลาประมาณ 1–3 นาทีต่อคลิป ปิดหน้านี้ได้ กลับมาดูทีหลัง · คลิปจาก Veo มีลายน้ำ SynthID แบบมองไม่เห็นตามนโยบายของ Google'}
+async function renderGen(){
+  if(!G.models)G.models=await api.genModels();
+  if(!$('#gModel').options.length){$('#gModel').innerHTML=G.models.map(m=>`<option value="${esc(m.id)}">${esc(m.name)}</option>`).join('')}
+  try{G.list=await api.generations()}catch(e){G.list=[]}
+  genMeta();
+  $('#gCount').textContent=G.list.length?`${G.list.length} คลิป`:'';
+  const box=$('#gList');
+  if(!G.list.length){box.innerHTML='<div class="empty-st" style="grid-column:1/-1"><h3>ยังไม่มีคลิป</h3><p>พิมพ์ prompt หรือกดตัวอย่างด้านซ้าย แล้วกด “เจนคลิป”</p></div>';return}
+  const urls=await Promise.all(G.list.map(g=>g.status==='done'&&g.media?api.mediaUrl(g.media.path):null));
+  box.innerHTML=G.list.map((g,i)=>{const el=Math.round((Date.now()-new Date(g.created_at))/1000);const u=urls[i];
+    const vis=g.status==='running'?`<div class="run"><span class="ring"></span><span>${g.via==='flow'?'Flow บน Mac กำลังเจน…':'Veo กำลังเจน…'}</span><span class="tm">${fmtDur(el)}</span></div>`
+      :g.status==='failed'?`<div class="run" style="animation:none"><span style="color:var(--bad);font-size:22px">!</span><span>เจนไม่สำเร็จ</span></div>`
+      :u?`<video src="${esc(u)}" muted playsinline loop preload="metadata" ${g.thumbData?`poster="${esc(g.thumbData)}"`:''}></video>`
+      :g.thumbData?`<img src="${esc(g.thumbData)}" alt="">`:'<div class="run" style="animation:none">คลิปทดลองหายหลังรีโหลด</div>';
+    const mname=g.model==='google-flow'?'Google Flow (Mac)':(G.models||[]).find(m=>m.id===g.model)?.name||g.model;
+    return `<article class="gcard"><div class="vb ${g.aspect==='16:9'?'w':''}" data-hover>${vis}</div><div class="bd">
+      <div class="pr">${esc(g.prompt)}</div><div class="mt"><span>${esc(mname)}</span><span>${g.aspect} · ${g.duration} วิ · ${esc(g.resolution)}</span>${g.model==='google-flow'?'<span>ใช้เครดิต Flow</span>':g.est_usd!=null?`<span>≈ ฿${Math.round(g.est_usd*CONFIG.usdToThb)}</span>`:''}</div>
+      ${g.error?`<div class="er">${esc(g.error)}</div>`:''}
+      <div class="ac">${g.status==='done'&&u?`<button class="btn btn-pri btn-xs" data-use="${g.id}">ใช้คลิปนี้โพสต์ →</button>`:''}<button class="btn btn-gh btn-xs" data-again="${g.id}">ใช้ prompt นี้</button></div></div></article>`}).join('');
+  box.querySelectorAll('[data-hover]').forEach(el=>{const v=el.querySelector('video');if(v){el.onmouseenter=()=>v.play().catch(()=>{});el.onmouseleave=()=>v.pause()}});
+  box.querySelectorAll('[data-again]').forEach(b=>b.onclick=()=>{const g=G.list.find(x=>x.id===b.dataset.again);$('#gPrompt').value=g.prompt;$('#gNeg').value=g.negative||'';genMeta();window.scrollTo({top:0,behavior:'smooth'})});
+  box.querySelectorAll('[data-use]').forEach(b=>b.onclick=()=>useGen(G.list.find(x=>x.id===b.dataset.use),b));
+}
+async function useGen(g,btn){
+  btn.disabled=true;btn.textContent='กำลังเตรียม…';
+  try{const f=await api.genFile(g);const m=await probe(f);m.duration=m.duration||g.duration;
+    if(!api.demo)m.stored=g.media;
+    S.media=[m];S.aiClip=true;S.opt.tiktok.is_aigc=true;
+    const mt=g.meta||{};if(mt.caption){S.caption=mt.caption+(mt.hashtags?.length?'\n\n'+mt.hashtags.map(h=>'#'+String(h).replace(/^#/,'')).join(' '):'');S.caps={}}
+    if(mt.title&&!S.ytTitle)S.ytTitle=String(mt.title).slice(0,100);
+    if(mt.source==='cart')S.opt.tiktok.mode='inbox';
+    toast(mt.source==='cart'?'ใส่คลิปและแคปชั่นแล้ว TikTok ตั้งเป็นส่งร่างเข้าแอปเพื่อปักตะกร้า':'ใส่คลิปในหน้าโพสต์แล้ว เลือกช่องแล้วกดโพสต์ได้เลย','ok');location.hash='#compose';renderCompose()}
+  catch(e){toast(e.message,'bad');btn.disabled=false;btn.textContent='ใช้คลิปนี้โพสต์ →'}
+}
+$('#gGo').onclick=async()=>{const b=$('#gGo');b.disabled=true;
+  try{await genAny({prompt:$('#gPrompt').value.trim(),negative:$('#gNeg').value.trim()||null,model:$('#gModel').value,aspect:G.aspect,duration:G.dur,resolution:G.res,est_usd:ENGINE==='flow'?0:estUsd()});
+    toast('เริ่มเจนแล้ว รอสักครู่','ok');await renderGen();updGenCount()}catch(e){toast(e.message,'bad');genMeta()}};
+function updGenCount(){const n=G.list.filter(g=>g.status==='running').length;$('#cGen').hidden=!n;$('#cGen').textContent=n}
+async function pollGens(){const run=G.list.filter(g=>g.status==='running');if(!run.length)return;
+  let changed=false;for(const g of run){try{const r=await api.genCheck(g.id);if(r&&r.status!=='running'){changed=true;toast(r.status==='done'?'คลิปเจนเสร็จแล้ว':'เจนคลิปไม่สำเร็จ',r.status==='done'?'ok':'bad')}}catch(_){}}
+  const v=(location.hash.slice(1)||'compose').split('?')[0];
+  if(changed||v==='generate'){if(v==='generate')await renderGen();else{G.list=await api.generations()}}
+  updGenCount();if(AUTO.jobs.some(j=>j.status==='gen'))await autoTick()}
+
+/* =====================================================================
+   CART (คลิปปักตะกร้า)
+   ===================================================================== */
+const STYLES=[
+  {id:'mascot',label:'สินค้าพูดได้',desc:'ตัวสินค้ากลายเป็นการ์ตูนมีหน้าตา แขนขา พูดชวนซื้อ',brief:'The product itself becomes a cute 3D animated character with an expressive face and tiny arms, talking to camera and showing off its main benefit.',
+   demo:(n,l)=>`Cute 3D animated character: the ${l} comes to life with big expressive eyes and tiny arms, standing on a glossy pastel stage. It waves at the camera, spins to show its label, then proudly points to itself as sparkles burst around it. Soft studio lighting, shallow depth of field, smooth slow push-in, vertical 9:16.`},
+  {id:'body',label:'การ์ตูนอวัยวะ (ฟัน ผิว ผม)',desc:'ส่วนของร่างกายที่สินค้าช่วย เช่น ยาสีฟัน → ฟันพูดได้ จากเศร้าเป็นยิ้ม',brief:'Anthropomorphic cartoon of the body part or everyday problem the product helps (e.g. a tooth for toothpaste, a hair strand for shampoo, a skin cell for cream), going from worried to happy when the product appears.',
+   demo:(n,l)=>`Bright 3D cartoon: a worried little tooth character with a dull yellow shade sighs in a clean white bathroom. The ${l} slides into frame, a gentle foam swirl washes over the tooth, and it turns sparkling white, smiling and flexing. Playful bouncy animation, soft rim light, camera orbits slowly, vertical 9:16.`},
+  {id:'ingredient',label:'การ์ตูนผลไม้ / ส่วนผสม',desc:'ผลไม้หรือส่วนผสมหลักเป็นตัวการ์ตูน กระโดดเข้าไปในสินค้า',brief:'Cartoon characters of the product\'s key ingredients or flavours (fruits, herbs, beans) dancing and jumping into the product.',
+   demo:(n,l)=>`Joyful 3D cartoon: smiling fruit and herb characters line up on a sunny kitchen counter, dance in a little conga line and jump one by one into the ${l}, which glows warmly after each splash. Juicy colours, droplets in slow motion, low playful camera, vertical 9:16.`},
+  {id:'review',label:'คนรีวิว (AI)',desc:'พรีเซนเตอร์ AI ถือสินค้าแบบคลิปรีวิวมือถือ ติดป้าย AI อัตโนมัติ',brief:'Handheld selfie-style UGC clip: a friendly fictional Thai presenter in a bright bedroom holds the product close to camera, demonstrates it and reacts naturally.',
+   demo:(n,l)=>`Handheld selfie-style vertical video: a friendly young Thai woman in a bright, tidy bedroom holds the ${l} close to the lens, turns it to show the label, uses it once and smiles genuinely at the camera. Natural window light, slight handheld shake, casual authentic feel, vertical 9:16.`},
+  {id:'luxury',label:'โฆษณาหรู',desc:'ช็อตสินค้าแบบโฆษณาแบรนด์ แสงสวย สโลว์โมชั่น',brief:'Premium cinematic product commercial: hero shot on a dark reflective surface, dramatic rim light, slow motion details.',
+   demo:(n,l)=>`Luxury cinematic commercial: the ${l} rests on black polished marble, a thin golden rim light traces its edges, slow motion mist drifts past, the camera glides in a slow arc to a hero close-up. High contrast, elegant, 35mm lens, vertical 9:16.`},
+  {id:'unbox',label:'แกะกล่อง ASMR',desc:'มือแกะกล่องช้าๆ เสียงชัด เห็นสินค้าทุกมุม',brief:'Top-down ASMR unboxing: hands slowly open the package and reveal the product, crisp tactile sounds.',
+   demo:(n,l)=>`Top-down ASMR unboxing on a soft linen table: neat hands peel the tape, open the box, lift tissue paper and reveal the ${l}, turning it slowly to the light. Crisp tactile sounds, calm pacing, soft daylight, vertical 9:16.`},
+  {id:'demo',label:'สาธิตการใช้งาน',desc:'ใช้จริงในชีวิตประจำวัน เห็นผลชัดในไม่กี่วินาที',brief:'Real-life demonstration of the product being used in its natural setting, clear and satisfying result.',
+   demo:(n,l)=>`Satisfying real-life demo: close-up of hands using the ${l} in a clean modern home, quick cuts show each step, ending on a clear satisfying result and the product placed neatly in frame. Bright natural light, crisp focus, vertical 9:16.`},
+  {id:'problem',label:'ปัญหา → ทางออก',desc:'เปิดด้วยปัญหาที่ทุกคนเจอ แล้วสินค้าเข้ามาช่วย (ไม่อ้างเกินจริง)',brief:'Short story: open on a relatable everyday frustration, the product appears and makes the moment easier. No exaggerated claims.',
+   demo:(n,l)=>`Short relatable story: a tired person sighs at a small everyday frustration in a cozy apartment at night. They notice the ${l} on the shelf, use it, and their face relaxes into a smile. Warm lamp light, gentle dolly-in, cinematic, vertical 9:16.`},
+  {id:'pov',label:'POV ชีวิตประจำวัน',desc:'มุมมองบุคคลที่หนึ่ง หยิบใช้สินค้าในกิจวัตร',brief:'First-person POV: hands reach for and use the product as part of a daily routine.',
+   demo:(n,l)=>`First-person POV morning routine: hands pull open curtains to soft sunrise light, reach for the ${l} on a wooden counter and use it, then set it down beside a coffee cup. Smooth gimbal movement, warm tones, vertical 9:16.`},
+  {id:'anime',label:'อนิเมะ',desc:'ภาพวาดแนวอนิเมะญี่ปุ่น สีสด ฉากสวย',brief:'Hand-drawn Japanese anime style scene featuring the product, vivid colours, dramatic sky.',
+   demo:(n,l)=>`Hand-drawn anime style: a cheerful student on a sunny rooftop with a dramatic blue sky pulls out the ${l}, it glints with a sparkle effect, cherry petals swirl past as the camera tilts up. Vivid colours, cel shading, vertical 9:16.`},
+  {id:'clay',label:'ดินน้ำมัน / สต็อปโมชัน',desc:'ฉากดินน้ำมันน่ารัก ขยับทีละเฟรม',brief:'Charming claymation stop-motion scene where clay figures interact with the product.',
+   demo:(n,l)=>`Charming claymation stop-motion: little clay figures carry the ${l} across a handmade clay town, place it on a pedestal and cheer. Visible fingerprints in the clay, slightly choppy frame rate, soft warm lighting, vertical 9:16.`},
+  {id:'live',label:'พิธีกรขายของแนวไลฟ์',desc:'พิธีกร AI พูดเร็ว ชูสินค้า บรรยากาศไลฟ์ขายของ',brief:'Energetic fictional live-selling host in a colourful studio holds up the product and presents its best points to camera.',
+   demo:(n,l)=>`Energetic live-selling style: a cheerful fictional Thai host in a colourful studio with ring light holds up the ${l}, points to its best feature and gives an excited thumbs up to camera. Fast punchy camera push, vibrant colours, vertical 9:16.`}
+];
+const C={styles:new Set(['mascot','body']),voice:'th',dur:8,imgs:[],result:null,busy:false};
+function demoIdeas(b,imgUrl){
+  let name='';try{const u=new URL(b.url);const seg=decodeURIComponent(u.pathname.split('/').filter(Boolean).pop()||'');name=seg.replace(/-i\.\d+\.\d+$/,'').replace(/[-_]+/g,' ').trim();if(/^\d+$/.test(name)||name.length<4)name=''}catch(_){}
+  const notes=(b.notes||'').trim();if(!name)name=notes.split(/[\n,.]/)[0].slice(0,60)||'สินค้าตัวอย่าง';
+  const shop=b.url?(/shopee/.test(b.url)?'Shopee':/lazada/.test(b.url)?'Lazada':/tiktok/.test(b.url)?'TikTok Shop':'ร้านค้าออนไลน์'):'';
+  const look='product';const price=(notes.match(/(\d[\d,]*)\s*(บาท|฿)/)||[])[1];
+  const line=['ใช้แล้วติดใจ ลองเลย กดตะกร้าเลยนะ','ของมันต้องมี กดตะกร้าด้านล่างได้เลย','ตัวนี้แหละที่ตามหา จิ้มตะกร้าเลย','ราคาดี ของดี กดตะกร้าเลยค่ะ'];
+  return {product:{name,brand:'',price:price?price+' บาท':'',category:'',key_points:notes?notes.split(/[\n,]/).map(x=>x.trim()).filter(Boolean).slice(0,4):['(โหมดทดลอง) ระบบจริงจะอ่านจุดเด่นจากหน้าสินค้าให้'],audience:'',look},
+    image_path:b.image_paths?.[0]||null,source:{url:b.url||'',shop},
+    ideas:b.styles.map((st,i)=>{const S0=STYLES.find(x=>x.id===st.id);let pr=S0.demo(name,`product "${name.slice(0,40)}"`);
+      pr+=b.voice==='th'?` Dialogue (Thai): "${line[i%line.length]}". Audio: upbeat light music, soft whoosh sound effects.`:' Audio: upbeat instrumental music and playful sound effects, no speech.';
+      return {style:st.id,title_th:S0.label+' · '+name.slice(0,24),explain_th:`(ตัวอย่างจากโหมดทดลอง) คลิป ${b.duration||8} วินาทีแนว${S0.label}: ${S0.desc} ระบบจริงจะให้ AI เขียนจากข้อมูลสินค้าจริง`,
+        prompt_en:pr,dialogue_th:b.voice==='th'?line[i%line.length]:'',caption_th:`${name.slice(0,60)} ${price?'ราคา '+price+' บาท ':''}ของดีที่อยากบอกต่อ กดตะกร้าด้านล่างได้เลย`,hashtags:['tiktokshop','ของดีบอกต่อ','รีวิว','ปักตะกร้า']}})};
+}
+function copyText(t,msg){const done=()=>toast(msg||'คัดลอกแล้ว','ok');
+  try{navigator.clipboard.writeText(t).then(done,()=>fallback())}catch(_){fallback()}
+  function fallback(){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(_){toast('คัดลอกไม่ได้ ให้เลือกข้อความแล้วคัดลอกเอง','bad')}ta.remove()}}
+let AI=null;
+async function aiLabel(){if(!AI){try{AI=await api.aiGet()}catch(_){AI={provider:'gemini'}}}
+  const n={gemini:'Gemini',anthropic:'Claude (Anthropic)',custom:'API อื่น'+(AI.base_url?' · '+AI.base_url.replace(/^https:\/\//,'').split('/')[0]:'')}[AI.provider]||'Gemini';
+  $('#cAi').innerHTML=`AI ที่ใช้คิด prompt: <b style="color:var(--tx);font-weight:500">${esc(n)}</b> · <a class="link" href="#setup">เปลี่ยน</a>`}
+function renderCart(){
+  $('#cStyles').innerHTML=STYLES.map(s=>`<button type="button" class="sty" data-st="${s.id}" aria-pressed="${C.styles.has(s.id)}"><b>${esc(s.label)}</b><span>${esc(s.desc)}</span></button>`).join('');
+  $$('#cStyles [data-st]').forEach(b=>b.onclick=()=>{const id=b.dataset.st;if(C.styles.has(id))C.styles.delete(id);else{if(C.styles.size>=4)return toast('เลือกได้ถึง 4 แนวต่อครั้ง');C.styles.add(id)}renderCart()});
+  $('#cStyCount').textContent=`เลือก ${C.styles.size}/4 แนว`;
+  $('#cImgs').innerHTML=C.imgs.map((m,i)=>`<div class="pi2"><img src="${m.url}" alt=""><button type="button" data-rm="${i}" aria-label="ลบรูป">×</button></div>`).join('')+(C.imgs.length<3?'<label for="cImgIn" title="เพิ่มรูปสินค้า">+</label>':'');
+  $$('#cImgs [data-rm]').forEach(b=>b.onclick=()=>{C.imgs.splice(+b.dataset.rm,1);renderCart()});
+  $('#cGo').disabled=C.busy||!C.styles.size;if(typeof renderAuto==='function')try{renderAuto()}catch(_){}$('#cGo').textContent=C.busy?'กำลังอ่านสินค้า…':`เขียน prompt ${C.styles.size} แนว`;
+  aiLabel();renderIdeas();
+}
+$('#cImgIn').onchange=e=>{for(const f of [...e.target.files].slice(0,3-C.imgs.length))C.imgs.push({file:f,url:URL.createObjectURL(f),path:null});e.target.value='';renderCart()};
+$$('#cVoice button').forEach(b=>b.onclick=()=>{C.voice=b.dataset.v;$$('#cVoice button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$$('#cDur button').forEach(b=>b.onclick=()=>{C.dur=+b.dataset.v;$$('#cDur button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderAuto()});
+$('#cGo').onclick=async()=>{
+  const url=$('#cUrl').value.trim(),notes=$('#cNotes').value.trim();
+  if(!url&&!notes&&!C.imgs.length)return toast('แปะลิงก์สินค้า หรือพิมพ์รายละเอียด หรืออัปรูปสินค้าอย่างน้อย 1 อย่าง','bad');
+  if(url&&!/^https?:\/\//i.test(url))return toast('ลิงก์ต้องขึ้นต้นด้วย https://','bad');
+  C.busy=true;renderCart();
+  try{for(const m of C.imgs)if(!m.path)m.path=await api.uploadProductImage(m.file);
+    C.result=await api.cartAnalyze({url:url||null,notes,image_paths:C.imgs.map(m=>m.path),voice:C.voice,duration:C.dur,
+      styles:[...C.styles].map(id=>{const s=STYLES.find(x=>x.id===id);return {id,label:s.label,brief:s.brief}})});
+    toast(`เขียน prompt ได้ ${C.result.ideas.length} แนว`,'ok')}
+  catch(e){toast(e.message,'bad')}
+  C.busy=false;renderCart();
+};
+async function renderIdeas(){
+  const r=C.result;const pc=$('#cProd');pc.hidden=!r;
+  if(!r){return}
+  const p=r.product||{};const img=r.image_path?await api.mediaUrl(r.image_path):null;
+  pc.innerHTML=`<div class="prod"><div class="im">${img?`<img src="${esc(img)}" alt="">`:'ไม่มีรูป'}</div><div><div class="mt" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px">${r.source?.shop?`<span class="pill mut">${esc(r.source.shop)}</span>`:''}${p.price?`<span class="pill ok"><i></i>${esc(p.price)}</span>`:''}</div>
+    <h3>${esc(p.name||'สินค้า')}</h3>${(p.key_points||[]).length?`<ul>${p.key_points.map(k=>`<li>${esc(k)}</li>`).join('')}</ul>`:''}
+    ${img?'':'<p class="hint" style="margin-top:8px">ไม่มีรูปสินค้า คลิปจะวาดสินค้าจากคำบรรยาย อัปรูปเพื่อให้หน้าตาตรงของจริง</p>'}</div></div>`;
+  $('#cIdeas').innerHTML=`<div class="toolbar" style="margin-top:16px"><h3 style="font-weight:500;font-size:15px">prompt ที่ได้</h3><span class="hint">แก้ prompt ได้ก่อนกดเจน</span><span style="margin-left:auto;display:flex;gap:6px"><button class="btn btn-gh btn-sm" id="cAllVeo">เจนด้วย ${engineName()} ทุกแนว</button></span></div>`+
+    r.ideas.map((d,i)=>{const st=STYLES.find(x=>x.id===d.style);const cap=(d.caption_th||'')+(d.hashtags?.length?'\n'+d.hashtags.map(h=>'#'+String(h).replace(/^#/,'')).join(' '):'');
+      return `<article class="idea" data-i="${i}"><div class="hd"><span class="pill info">${esc(st?.label||d.style)}</span><h4>${esc(d.title_th||'')}</h4></div>
+        <p class="hint" style="color:var(--tx2)">${esc(d.explain_th||'')}</p>
+        <textarea class="inp" rows="6" data-pr="${i}" aria-label="prompt ภาษาอังกฤษ">${esc(d.prompt_en)}</textarea>
+        ${d.dialogue_th?`<div class="say">บทพูด: “${esc(d.dialogue_th)}”</div>`:''}
+        <div class="capx">${esc(cap)}</div>
+        <div class="ac"><a class="btn btn-pri btn-sm" href="${esc(CONFIG.flowUrl)}" target="_blank" rel="noopener" data-flow="${i}">คัดลอก + เปิด Flow ↗</a>
+          <button class="btn btn-gh btn-sm" data-veo="${i}">เจนด้วย ${engineName()} ที่นี่</button>
+          <button class="btn btn-gh btn-sm" data-cp="${i}">คัดลอก prompt</button>
+          <button class="btn btn-gh btn-sm" data-cc="${i}">คัดลอกแคปชั่น</button></div></article>`}).join('')+
+    `<p class="hint" style="margin-top:12px">คลิปที่ใช้คนจริงสร้างด้วย AI ระบบติดป้าย “สร้างด้วย AI” ให้เองตอนโพสต์ TikTok/YouTube ตามกติกาแพลตฟอร์ม แคปชั่นไม่ควรบอกว่าเป็นรีวิวจากลูกค้าจริง</p>`;
+  const cur=i=>({...r.ideas[i],prompt_en:$(`[data-pr="${i}"]`).value});
+  $$('#cIdeas [data-pr]').forEach(t=>t.oninput=()=>{r.ideas[+t.dataset.pr].prompt_en=t.value});
+  $$('#cIdeas [data-cp]').forEach(b=>b.onclick=()=>copyText(cur(+b.dataset.cp).prompt_en,'คัดลอก prompt แล้ว'));
+  $$('#cIdeas [data-flow]').forEach(a=>a.onclick=()=>copyText(cur(+a.dataset.flow).prompt_en,'คัดลอก prompt แล้ว วางใน Flow ได้เลย'));
+  $$('#cIdeas [data-cc]').forEach(b=>b.onclick=()=>{const d=r.ideas[+b.dataset.cc];copyText((d.caption_th||'')+'\n'+(d.hashtags||[]).map(h=>'#'+String(h).replace(/^#/,'')).join(' '),'คัดลอกแคปชั่นแล้ว')});
+  const veo=async i=>{const d=cur(i);const models=G.models||await api.genModels();G.models=models;const model=(models[0]||{}).id||'veo-3.1-fast-generate-preview';
+    return genAny({prompt:d.prompt_en,model,aspect:'9:16',duration:C.dur,resolution:'720p',image_path:r.image_path||null,est_usd:+(usdRate(model,'720p')*C.dur).toFixed(2),
+      meta:{source:'cart',caption:d.caption_th,hashtags:d.hashtags,title:p.name,style:d.style,product_url:r.source?.url||''}})};
+  $$('#cIdeas [data-veo]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await veo(+b.dataset.veo);G.list=await api.generations();updGenCount();toast(has('generate')?'เริ่มเจนแล้ว ดูได้ในหน้า “เจนคลิป”':'เริ่มเจนแล้ว','ok');b.textContent='กำลังเจน…'}catch(e){toast(e.message,'bad');b.disabled=false}});
+  const all=$('#cAllVeo');if(all)all.onclick=async()=>{all.disabled=true;let n=0;for(let i=0;i<r.ideas.length;i++){try{await veo(i);n++}catch(e){toast(e.message,'bad');break}}G.list=await api.generations();updGenCount();if(n){toast(`เริ่มเจน ${n} คลิป`,'ok');location.hash='#generate'}all.disabled=false};
+}
+
+/* ---------- ⚡ เจนแล้วส่งเข้าช่องเลย ---------- */
+const AUTO={sel:new Set(store.get('castline_auto_sel',[])),busy:false,jobs:store.get('castline_auto_jobs',[])};
+const saveJobs=()=>{AUTO.jobs=AUTO.jobs.slice(0,20);store.set('castline_auto_jobs',AUTO.jobs)};
+const autoCount=()=>Math.min(C.styles.size,3);
+function renderAuto(){
+  const act=ACCS.filter(a=>a.status==='active');for(const id of [...AUTO.sel])if(!act.some(a=>a.id===id))AUTO.sel.delete(id);
+  $('#aChans').innerHTML=act.length?ORDER.map(p=>{const l=act.filter(a=>a.platform===p);if(!l.length)return'';
+    return `<div class="prow"><div class="plab">${picon(p,'md')}${P[p].name}</div><div class="chips">${l.map(a=>`<button type="button" class="chip" data-aacc="${a.id}" aria-pressed="${AUTO.sel.has(a.id)}">${avatar(a)}<span>${esc(a.name)} <small>${esc(a.handle||'')}</small></span></button>`).join('')}</div></div>`}).join('')
+    :'<p class="hint">ยังไม่มีช่องที่เชื่อม <a class="link" href="#accounts">เชื่อมช่อง</a></p>';
+  $$('#aChans [data-aacc]').forEach(b=>b.onclick=()=>{const id=b.dataset.aacc;AUTO.sel.has(id)?AUTO.sel.delete(id):AUTO.sel.add(id);store.set('castline_auto_sel',[...AUTO.sel]);renderAuto()});
+  const n=autoCount(),rate=usdRate((CONFIG.veoModels[0]||{}).id||'veo-3.1-fast-generate-preview','720p'),usd=n*rate*C.dur;
+  const fl=ENGINE==='flow'&&has('flow');
+  $('#aCost').innerHTML=!n?'เลือกแนวคลิปในข้อ 02 ก่อน':!AUTO.sel.size?'เลือกช่องที่จะส่งก่อน':`${n} คลิป × ${C.dur} วิ · ${fl?'เจนด้วย Flow บน Mac (ใช้เครดิต Flow)':`Veo ประมาณ $${usd.toFixed(2)} (≈ ฿${Math.round(usd*CONFIG.usdToThb)})`} · ส่งเข้า ${AUTO.sel.size} ช่อง${C.styles.size>3?' · ใช้ 3 แนวแรก':''}`;
+  $('#aGo').disabled=AUTO.busy||!n||!AUTO.sel.size;$('#aGo').textContent=AUTO.busy?'กำลังอ่านสินค้า…':'⚡ เจนแล้วส่งเลย';
+  const ST={gen:['กำลังเจนคลิป','info run'],posting:['กำลังส่ง','info run'],sent:['ส่งแล้ว','ok'],failed:['ไม่สำเร็จ','bad']};
+  $('#aJobs').innerHTML=AUTO.jobs.slice(0,6).map(j=>{const [t,c]=ST[j.status]||ST.gen;
+    return `<div class="job"><span class="pill ${c}"><i></i>${t}</span><div style="min-width:0"><b>${esc(j.title||'คลิป')}</b><div class="hint">${esc(j.error||(j.status==='sent'?(j.hasTT?'TikTok: เปิดแอปเพื่อปักตะกร้าแล้วโพสต์':'ดูสถานะในหน้าประวัติ'):j.status==='gen'?(String(j.gen_id).startsWith('flow-')?'Flow บน Mac ประมาณ 5 นาทีต่อคลิป ทำทีละคลิป เปิดหน้านี้ค้างไว้':'รอ 1-3 นาที เปิดหน้านี้ค้างไว้'):''))}</div></div>${j.status==='sent'?'<a class="link r" href="#history">ประวัติ →</a>':''}</div>`}).join('');
+}
+function autoCaption(d,url,platform){const tags=(d.hashtags||[]).map(h=>'#'+String(h).replace(/^#/,'')).join(' ');
+  let c=(d.caption_th||'').trim();if(platform!=='tiktok'&&url)c+=`\n\nสั่งซื้อ: ${url}`;return (c+(tags?'\n\n'+tags:'')).trim()}
+async function autoPost(g,j){
+  j.status='posting';saveJobs();renderAuto();
+  try{const f=await api.genFile(g);const m=await probe(f);m.duration=m.duration||g.duration;if(!api.demo)m.stored=g.media;
+    const media=[await api.upload(m)];const mt=g.meta||{};const d={caption_th:mt.caption,hashtags:mt.hashtags};const url=mt.product_url||'';
+    const accs=ACCS.filter(a=>j.account_ids.includes(a.id)&&a.status==='active');if(!accs.length)throw new Error('ช่องที่เลือกหลุดการเชื่อมต่อ');
+    const ps=[...new Set(accs.map(a=>a.platform))],options={};
+    for(const p of ps){const caption=autoCaption(d,url,p);
+      if(p==='facebook')options.facebook={caption,format:'reel'};
+      if(p==='instagram')options.instagram={caption,format:'reel',share_to_feed:true};
+      if(p==='tiktok')options.tiktok={caption,mode:'inbox',privacy_level:'',is_aigc:true,brand_organic:false,brand_content:false};
+      if(p==='youtube')options.youtube={caption,title:String(mt.title||d.caption_th||'คลิปสินค้า').slice(0,95),format:'short',privacy:'public',made_for_kids:false,tags:(mt.hashtags||[]).slice(0,10),synthetic:true}}
+    const id=await api.createPost({caption:autoCaption(d,url,'facebook'),media,options,account_ids:accs.map(a=>a.id),scheduled_at:null});
+    await api.publishNow(id);j.status='sent';j.post_id=id;j.hasTT=ps.includes('tiktok');toast(`ส่ง “${j.title}” เข้า ${accs.length} ช่องแล้ว`+(j.hasTT?' · TikTok รอปักตะกร้าในแอป':''),'ok');refreshPosts()}
+  catch(e){j.status='failed';j.error=e.message;toast(e.message,'bad')}
+  saveJobs();if((location.hash.slice(1)||'').startsWith('cart'))renderAuto();
+}
+async function autoTick(){
+  for(const j of AUTO.jobs.filter(j=>j.status==='gen')){
+    const fj=FLOW.jobs.find(x=>x.id===j.gen_id);if(fj?.real_id)j.gen_id=fj.real_id;
+    const g=G.list.find(x=>x.id===j.gen_id);if(!g)continue;
+    if(g.status==='done')await autoPost(g,j);
+    else if(g.status==='failed'){j.status='failed';j.error=g.error||'เจนคลิปไม่สำเร็จ';saveJobs();renderAuto()}
+  }
+}
+$('#aGo').onclick=async()=>{
+  const url=$('#cUrl').value.trim(),notes=$('#cNotes').value.trim();
+  if(!url&&!notes&&!C.imgs.length)return toast('แปะลิงก์สินค้า หรือพิมพ์รายละเอียด หรืออัปรูปสินค้าอย่างน้อย 1 อย่าง','bad');
+  if(url&&!/^https?:\/\//i.test(url))return toast('ลิงก์ต้องขึ้นต้นด้วย https://','bad');
+  const running=G.list.filter(g=>g.status==='running').length,n=Math.min(autoCount(),3-running);
+  if(n<1)return toast('มีคลิปกำลังเจนอยู่ 3 คลิปแล้ว รอให้เสร็จก่อน','bad');
+  AUTO.busy=true;renderAuto();
+  try{for(const m of C.imgs)if(!m.path)m.path=await api.uploadProductImage(m.file);
+    const styles=[...C.styles].slice(0,n).map(id=>{const s=STYLES.find(x=>x.id===id);return {id,label:s.label,brief:s.brief}});
+    const r=await api.cartAnalyze({url:url||null,notes,image_paths:C.imgs.map(m=>m.path),voice:C.voice,duration:C.dur,styles});
+    C.result=r;renderIdeas();
+    const models=G.models||await api.genModels();G.models=models;const model=(models[0]||{}).id||'veo-3.1-fast-generate-preview';
+    let k=0;for(const d of r.ideas.slice(0,n)){
+      const g=await genAny({prompt:d.prompt_en,model,aspect:'9:16',duration:C.dur,resolution:'720p',image_path:r.image_path||null,est_usd:+(usdRate(model,'720p')*C.dur).toFixed(2),
+        meta:{source:'cart',auto:true,caption:d.caption_th,hashtags:d.hashtags,title:r.product?.name,style:d.style,product_url:r.source?.url||url||''}});
+      AUTO.jobs.unshift({gen_id:g.id,status:'gen',title:`${(STYLES.find(x=>x.id===d.style)||{}).label||d.style} · ${(r.product?.name||'สินค้า').slice(0,30)}`,account_ids:[...AUTO.sel],at:Date.now()});k++}
+    saveJobs();G.list=await api.generations();updGenCount();
+    toast(`เริ่มเจน ${k} คลิป เสร็จแล้วระบบส่งเข้าช่องให้เอง`,'ok')}
+  catch(e){toast(e.message,'bad')}
+  AUTO.busy=false;renderAuto();
+};
+
+/* ---------- สมาชิก (เจ้าของเท่านั้น) ---------- */
+async function renderMembers(){const box=$('#mList');let list=[];try{list=await api.members()}catch(e){box.innerHTML=`<div class="empty-st">${esc(e.message)}</div>`;return}
+  box.innerHTML=list.map(m=>`<div class="mrow"><div class="av">${esc(initials(m.username))}</div><div class="nm">${esc(m.username)}${m.username===ME.username?' <span class="mu">(คุณ)</span>':''}</div>
+    ${m.is_admin?'<span class="pill ok" style="margin-left:auto"><i></i>เจ้าของ · ใช้ได้ทุกอย่าง</span>':`<div class="fs">${ALL_FEAT.map(f=>`<label title="${esc(FEAT_INFO[f][1])}"><input type="checkbox" data-mf="${esc(m.id)}" value="${f}" ${(m.features||[]).includes(f)?'checked':''}><span>${esc(FEAT_INFO[f][0])}</span></label>`).join('')}</div>`}</div>`).join('')||'<div class="empty-st">ยังไม่มีสมาชิก</div>';
+  $$('#mList [data-mf]').forEach(c=>c.onchange=async()=>{const id=c.dataset.mf;const f=$$(`#mList [data-mf="${CSS.escape(id)}"]`).filter(x=>x.checked).map(x=>x.value);
+    try{await api.setFeatures(id,f);toast('บันทึกสิทธิ์แล้ว','ok')}catch(e){toast(e.message,'bad');c.checked=!c.checked}})}
+
+/* ---------- ตั้งค่า AI ---------- */
+const AIF={provider:'gemini',format:'openai',base_url:'',model:'',api_key:''};
+async function renderAi(){
+  try{AI=await api.aiGet()}catch(_){AI={provider:'gemini'}}
+  Object.assign(AIF,{provider:AI.provider||'gemini',format:AI.format||'openai',base_url:AI.base_url||'',model:AI.model||'',api_key:''});
+  drawAi();
+}
+function drawAi(){
+  $$('#aiProv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===AIF.provider));
+  const keyF=(ph)=>`<div class="field" style="margin:0"><label for="aiKey">API key ${AI?.key_hint?`<span class="mu">(บันทึกไว้แล้ว ${esc(AI.key_hint)} · เว้นว่าง = ใช้ตัวเดิม)</span>`:''}</label><input class="inp" id="aiKey" type="password" autocomplete="off" placeholder="${ph}"></div>`;
+  const modelF=(ph)=>`<div class="field" style="margin:0"><label for="aiModel">ชื่อรุ่น</label><input class="inp" id="aiModel" value="${esc(AIF.model)}" placeholder="${ph}"></div>`;
+  $('#aiBox').innerHTML=AIF.provider==='gemini'?`<div class="note blue">ใช้คีย์ Gemini ตัวเดียวกับที่ใช้เจนคลิป Veo (ตั้งเป็น secret <code>GEMINI_API_KEY</code> ใน Supabase) ไม่ต้องใส่อะไรเพิ่ม · Gemini อ่านลิงก์สินค้าได้เองเมื่อหน้าร้านโหลดด้วย JavaScript</div>`
+   :AIF.provider==='anthropic'?`${keyF('sk-ant-…')}${modelF('claude-sonnet-5-5')}<p class="hint">ขอคีย์ได้ที่ console.anthropic.com (จ่ายตามการใช้งาน) · ไม่ใส่ชื่อรุ่น = claude-sonnet-5-5</p>`
+   :`<div class="field" style="margin:0"><label for="aiBase">Base URL</label><input class="inp" id="aiBase" value="${esc(AIF.base_url)}" placeholder="https://… (ตามที่ผู้ให้บริการบอก)"></div>
+     <div class="row2"><div class="field" style="margin:0"><label for="aiFmt">รูปแบบ API</label><select class="inp" id="aiFmt"><option value="anthropic" ${AIF.format==='anthropic'?'selected':''}>แบบ Anthropic (/v1/messages)</option><option value="openai" ${AIF.format==='openai'?'selected':''}>แบบ OpenAI (/v1/chat/completions)</option></select></div>${modelF('ชื่อรุ่นตามที่ผู้ให้บริการบอก')}</div>
+     ${keyF('คีย์จากผู้ให้บริการ')}
+     <div class="note"><b>ใช้กับผู้ให้บริการภายนอก เช่น fableaiapi.com:</b> คีย์และข้อมูลสินค้าจะถูกส่งไปที่ผู้ให้บริการรายนั้น ซึ่งไม่ใช่ Anthropic หรือ Google ความปลอดภัยและความเสถียรขึ้นกับเขา และตัวแทนขายคีย์ Claude ที่ไม่ได้รับอนุญาตอาจถูกตัดได้ทุกเมื่อ ถ้าต้องการความชัวร์ใช้ “Claude (Anthropic)” แบบทางการแทน</div>`;
+  const bind=(id,k)=>{const el=$('#'+id);if(el)el.oninput=el.onchange=()=>{AIF[k]=el.value}};
+  bind('aiKey','api_key');bind('aiModel','model');bind('aiBase','base_url');bind('aiFmt','format');
+  $('#aiHint').textContent=AI?.provider?({gemini:'ตอนนี้: Gemini',anthropic:'ตอนนี้: Claude (Anthropic)',custom:'ตอนนี้: API อื่น'})[AI.provider]:'';
+}
+$$('#aiProv button').forEach(b=>b.onclick=()=>{AIF.provider=b.dataset.v;if(AIF.provider==='custom'&&!AIF.format)AIF.format='anthropic';drawAi()});
+$('#aiSave').onclick=async()=>{
+  if(AIF.provider==='custom'){if(!/^https:\/\//.test(AIF.base_url))return toast('Base URL ต้องขึ้นต้นด้วย https://','bad');if(!AIF.model)return toast('ใส่ชื่อรุ่น','bad');if(!AIF.api_key&&!AI?.key_hint)return toast('ใส่ API key','bad')}
+  if(AIF.provider==='anthropic'&&!AIF.api_key&&!AI?.key_hint)return toast('ใส่ Anthropic API key','bad');
+  try{AI=await api.aiSet({...AIF,base_url:AIF.provider==='custom'?AIF.base_url:null});AIF.api_key='';drawAi();$('#aiSaved').textContent='บันทึกแล้ว';setTimeout(()=>$('#aiSaved').textContent='',2500);toast('บันทึกการตั้งค่า AI แล้ว','ok')}catch(e){toast(e.message,'bad')}
+};
+
+/* ---------- อัปเดตสถานะอัตโนมัติ ---------- */
+let tick=0;
+setInterval(async()=>{
+  if($('#app').hidden)return;tick++;
+  if(G.list.some(g=>g.status==='running')&&(api.demo||tick%10===0||G.list.some(g=>g.via==='flow'&&g.status==='running')&&tick%3===0))pollGens();
+  if(has('flow')&&tick%15===0&&['cart','generate'].includes((location.hash.slice(1)||'').split('?')[0]))flowPing();
+  const running=POSTS.some(p=>p.status==='publishing')||POSTS.some(p=>p.status==='scheduled'&&new Date(p.scheduled_at)<=Date.now()+5000);
+  if(!running&&tick%(api.demo?15:30))return;
+  if(!api.demo&&running&&tick%4)return;
+  await refreshPosts();
+  const v=(location.hash.slice(1)||'compose').split('?')[0];
+  if(v==='history')renderHistory();if(v==='queue')renderQueue();
+},1000);
+
+/* ---------- start ---------- */
+(async()=>{
+  try{const ok=await api.init(s=>{if(!s)showAuth()});if(ok)await enter();else showAuth()}
+  catch(e){showAuth();$('#authErr').textContent=e.message}
+})();
+})();
+</script>
+</body>
+</html>
