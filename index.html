@@ -684,7 +684,7 @@ a.btn{text-decoration:none}
         <div class="card"><h3>คลิปปักตะกร้าแบบเลือกเอง</h3><ol>
           <li>แปะลิงก์ เลือกแนว แล้วกด <b>เขียน prompt</b> AI เขียนตามสูตรคลิปปักตะกร้ามืออาชีพ: ฮุก 0-2 วิที่เห็นสินค้าทันที, ไทม์ไลน์ 0-8 วิ, กล้องท่าเดียว, ล็อกหน้าตาสินค้าให้ตรงรูป, ห้ามตัวหนังสือ/โลโก้ในคลิป, negative prompt, คีย์เวิร์ด, ข้อความบนจอ, ปกคลิป และเตือนคำต้องห้ามของ TikTok Shop</li>
           <li><b>เสียงพูด</b>: ค่าเริ่มต้นคือ “พากย์ในคลิปเลย” Flow/Veo พากย์ไทยให้จบในคลิป ถ้าอยากอัดเสียงเอง เลือก “สคริปต์ไปพากย์เอง” คลิปจะไม่มีเสียงพูดและได้สคริปต์ไปอัดทับ (หมายเหตุ: TikTok Shop บางตลาดไม่ให้ใช้เสียง AI ในคลิปขายของ ถ้าคลิปโดนจำกัดการมองเห็น ลองสลับเป็นเสียงคนจริง)</li>
-          <li><b>แนวคลิป</b> จัดเป็นหมวด: ฮุกยอดนิยม, โชว์สินค้า, คนและสัตว์, การ์ตูน, แนวไวรัล, เทมเพลตของคุณ และ <b>🔥 มาแรงสัปดาห์นี้</b> ที่ระบบดูแฮชแท็กและเพลงมาแรงในไทยจาก TikTok Creative Center แล้วให้ AI ของคุณ (fableai) คิดแนวใหม่ให้ทุกวันจันทร์ 08:00 เจ้าของระบบกด “อัปเดตเทรนด์ตอนนี้” ได้</li>
+          <li><b>แนวคลิป</b> จัดเป็นหมวด: ฮุกยอดนิยม, โชว์สินค้า, คนและสัตว์, การ์ตูน, แนวไวรัล, เทมเพลตของคุณ และ <b>🔥 มาแรงสัปดาห์นี้</b> ที่ระบบดึงแฮชแท็กมาแรงและคลิปยอดวิวสูงในไทยผ่าน Apify (ประมาณ 4 บาทต่อสัปดาห์) แล้วให้ AI ของคุณ (fableai) คิดแนวใหม่ให้ทุกวันจันทร์ 08:00 เจ้าของระบบกด “อัปเดตเทรนด์ตอนนี้” ได้</li>
           <li>ใช้คลิป AI เป็นช็อตฮุกและโชว์สินค้า แล้วถ่ายมือหรือหน้าคนจริงตอนสาธิตและชวนกดตะกร้า ข้อความบนจอใส่ทีหลัง เว้นขอบล่าง 25% และขอบขวา</li>
           <li><b>คัดลอก + เปิด Flow</b>: คัดลอก prompt แล้วเปิด Google Flow ให้ วางแล้วเจนใน Flow (ใช้เครดิต Flow ของคุณ) ดาวน์โหลดคลิปมาอัปในหน้า สร้างโพสต์</li>
           <li><b>เจนด้วย Veo ที่นี่</b>: เจนในเว็บนี้เลย เสร็จแล้วไปที่หน้า <a class="link" href="#generate">เจนคลิป</a> กด “ใช้คลิปนี้โพสต์” ระบบใส่แคปชั่นและตั้ง TikTok เป็นร่างให้</li>
@@ -753,7 +753,7 @@ a.btn{text-decoration:none}
    ใส่ 2 ค่าจาก Supabase > Project Settings > API เพื่อเปิดระบบจริง
    ถ้าเว้นว่าง หน้าเว็บจะทำงานใน "โหมดทดลอง" (ข้อมูลอยู่ในเบราว์เซอร์นี้ ไม่โพสต์จริง) */
 /* เปลี่ยนเลขนี้ทุกครั้งที่อัปเดตเว็บ: ปี.เดือน.วัน-ครั้งที่ */
-const APP_VERSION = "2026.12.08-8";
+const APP_VERSION = "2026.12.08-9";
 const CONFIG = {
   supabaseUrl: "https://znyrukwmmpebzbhgmahj.supabase.co",
   supabaseAnonKey: "sb_publishable_Eg6SeDXQlUO5NV8U2TZdYg_bIQgt6i1",
@@ -1035,7 +1035,7 @@ function DemoAPI(){
       if(action==='add_profile'){if(!k)throw new Error('ใส่ Ayrshare API Key ก่อน');const d=db();const u=cur(d);const n=(u.accounts||[]).filter(a=>a.meta?.via==='ayrshare').length+1;
         const a={id:uid(),platform:'tiktok',external_id:'ayrshare:'+uid(),name:o.title||('TikTok ผ่าน Ayrshare '+n),handle:'@shop_'+n,avatar_url:null,color:'#ff2e63',meta:{via:'ayrshare'},status:'active',connected_at:new Date().toISOString()};
         u.accounts.push(a);save(d);return {account:a}}},
-    async trends(){return {week:'2026-W50',source:'creative_center',summary_th:'(ตัวอย่างโหมดทดลอง) สัปดาห์นี้คลิปสั้นแนวเล่าเรื่องจังหวะเร็ว เพลงสนุก และมุกตลกในออฟฟิศมาแรง ระบบจริงจะดึงแฮชแท็กและเพลงมาแรงในไทยจาก TikTok Creative Center แล้วให้ AI คิดแนวใหม่ทุกวันจันทร์',
+    async trends(){return {week:'2026-W50',source:'apify',summary_th:'(ตัวอย่างโหมดทดลอง) สัปดาห์นี้คลิปสั้นแนวเล่าเรื่องจังหวะเร็ว เพลงสนุก และมุกตลกในออฟฟิศมาแรง ระบบจริงจะดึงแฮชแท็กและคลิปยอดวิวสูงในไทยผ่าน Apify แล้วให้ AI คิดแนวใหม่ทุกวันจันทร์',
       styles:[{id:'t_office',label:'มุกออฟฟิศ',desc:'เพื่อนร่วมงานแอบใช้สินค้า แล้วทุกคนหันมามอง',brief:'Office comedy: a fictional coworker secretly uses the product at their desk, the whole office turns to look, quick comedic beats.',why_th:'แฮชแท็กมุกออฟฟิศมาแรง',trend_refs:['#ออฟฟิศ']},
         {id:'t_dance',label:'เต้นสั้นตามบีต',desc:'มือถือสินค้าขยับตามบีต 3 จังหวะ',brief:'Beat-synced hand choreography: hands present the product in three crisp moves on the beat, clean colourful backdrop.',why_th:'คลิปเต้นสั้นตามเพลงฮิต',trend_refs:['#เต้น']},
         {id:'t_rate',label:'ให้คะแนนแบบจริงจัง',desc:'ทำหน้าจริงจังให้คะแนนสินค้าเป็นข้อๆ',brief:'Serious rating format: a fictional reviewer with a deadpan face checks the product point by point, ends with a satisfied nod.',why_th:'แนวรีวิวให้คะแนนกำลังฮิต',trend_refs:['#รีวิว']}]}},

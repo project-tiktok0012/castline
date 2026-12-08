@@ -106,6 +106,7 @@ Supabase Dashboard > **Edge Functions > Secrets** ใส่:
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | จากข้อ 3 |
 | `CRON_SECRET` | ตั้งเองเป็นข้อความสุ่มยาวๆ |
 | `GEMINI_API_KEY` | จากข้อ 3.5 (สำหรับเจนคลิป) |
+| `APIFY_TOKEN` | apify.com > Settings > API & Integrations > Personal API token (ใช้ดึงเทรนด์ TikTok ไทยทุกสัปดาห์ ไม่ใส่ = ให้ AI คิดเอง) |
 | `TIKTOK_AUDITED` | `true` หลังผ่าน audit (ไม่ใส่ = false) |
 
 (`SUPABASE_URL` และ `SUPABASE_SERVICE_ROLE_KEY` Supabase ใส่ให้เอง)

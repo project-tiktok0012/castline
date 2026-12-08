@@ -367,12 +367,14 @@ alter table public.integration_secrets enable row level security;
 create table if not exists public.trend_styles (
   id         uuid primary key default gen_random_uuid(),
   week       text not null,
-  source     text not null check (source in ('creative_center','ai_only')),
+  source     text not null check (source in ('creative_center','apify','ai_only')),
   summary_th text,
   styles     jsonb not null default '[]'::jsonb,
   raw        jsonb,
   created_at timestamptz not null default now()
 );
 alter table public.trend_styles enable row level security;
+alter table public.trend_styles drop constraint if exists trend_styles_source_check;
+alter table public.trend_styles add constraint trend_styles_source_check check (source in ('creative_center','apify','ai_only'));
 drop policy if exists "read trends" on public.trend_styles;
 create policy "read trends" on public.trend_styles for select to authenticated using (true);
