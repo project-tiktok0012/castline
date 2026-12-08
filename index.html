@@ -287,7 +287,8 @@ code{font-family:var(--f-mono);font-size:12px;background:var(--s3);border:1px so
 .consent-brand{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:12.5px;color:var(--mu)}
 @keyframes fade{from{opacity:0}}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}}
-#toasts{position:fixed;right:20px;bottom:20px;z-index:60;display:grid;gap:8px;max-width:min(380px,calc(100vw - 40px))}
+#appVer{position:fixed;right:12px;bottom:8px;z-index:40;font:500 11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--tx3);background:rgba(0,0,0,.45);border:1px solid var(--line);border-radius:999px;padding:3px 9px;pointer-events:none;letter-spacing:.02em}
+#toasts{position:fixed;right:20px;bottom:36px;z-index:60;display:grid;gap:8px;max-width:min(380px,calc(100vw - 40px))}
 .toast{padding:12px 14px;border-radius:13px;background:var(--s2);border:1px solid var(--line2);box-shadow:0 20px 40px -16px #000;font-size:13.5px;display:flex;gap:10px;align-items:flex-start;animation:rise .3s var(--ease)}
 .toast .s{width:8px;height:8px;border-radius:50%;background:var(--acc);margin-top:7px;flex:none}
 .toast.ok .s{background:var(--ok)} .toast.bad .s{background:var(--bad)}
@@ -742,6 +743,8 @@ a.btn{text-decoration:none}
 /* ===================== ตั้งค่า =====================
    ใส่ 2 ค่าจาก Supabase > Project Settings > API เพื่อเปิดระบบจริง
    ถ้าเว้นว่าง หน้าเว็บจะทำงานใน "โหมดทดลอง" (ข้อมูลอยู่ในเบราว์เซอร์นี้ ไม่โพสต์จริง) */
+/* เปลี่ยนเลขนี้ทุกครั้งที่อัปเดตเว็บ: ปี.เดือน.วัน-ครั้งที่ */
+const APP_VERSION = "2026.12.08-7";
 const CONFIG = {
   supabaseUrl: "https://znyrukwmmpebzbhgmahj.supabase.co",
   supabaseAnonKey: "sb_publishable_Eg6SeDXQlUO5NV8U2TZdYg_bIQgt6i1",
@@ -1818,5 +1821,7 @@ setInterval(async()=>{
 })();
 })();
 </script>
+<div id="appVer" title="เวอร์ชันของเว็บ ถ้าเลขนี้เปลี่ยน แปลว่าอัปเดตแล้ว"></div>
+<script>document.getElementById("appVer").textContent="v"+APP_VERSION;</script>
 </body>
 </html>
