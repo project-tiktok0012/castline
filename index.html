@@ -603,7 +603,7 @@ a.btn{text-decoration:none}
           <div class="card">
             <div class="card-h"><span class="n">03</span><h3>เสียงและความยาว</h3></div>
             <div class="when" style="gap:18px">
-              <div><span class="lbl" style="display:block;margin-bottom:8px">เสียงพูด</span><div class="seg" id="cVoice"><button type="button" data-v="real" aria-pressed="true" title="AI เขียนสคริปต์ให้คนจริงอัดเสียงทับ (TikTok Shop ไม่ให้ใช้เสียง AI ในคลิปขายของ)">สคริปต์ให้คนพากย์</button><button type="button" data-v="ai" aria-pressed="false" title="ให้คนในคลิป AI พูดเอง เสี่ยงผิดกฎ TikTok Shop">AI พูดในคลิป</button><button type="button" data-v="none" aria-pressed="false">ไม่มีเสียงพูด</button></div></div>
+              <div><span class="lbl" style="display:block;margin-bottom:8px">เสียงพูด</span><div class="seg" id="cVoice"><button type="button" data-v="ai" aria-pressed="true" title="พากย์ไทยจบในคลิปจาก Flow/Veo เลย">พากย์ในคลิปเลย</button><button type="button" data-v="real" aria-pressed="false" title="คลิปไม่มีเสียงพูด ได้สคริปต์ไปอัดเสียงเอง">สคริปต์ไปพากย์เอง</button><button type="button" data-v="none" aria-pressed="false">ไม่มีเสียงพูด</button></div></div>
               <div><span class="lbl" style="display:block;margin-bottom:8px">ความยาว</span><div class="seg" id="cDur"><button type="button" data-v="6" aria-pressed="false">6 วิ</button><button type="button" data-v="8" aria-pressed="true">8 วิ</button></div></div>
             </div>
             <div class="eng" data-engine id="cEng" hidden><span class="lbl">เจนด้วย</span><div class="seg"><button type="button" data-v="veo" aria-pressed="true">Veo (Gemini API)</button><button type="button" data-v="flow" aria-pressed="false"><span class="flow-dot off"></span>Flow บน Mac</button></div></div>
@@ -679,7 +679,7 @@ a.btn{text-decoration:none}
           <div class="tip">API ของ TikTok ปักตะกร้าให้อัตโนมัติไม่ได้ (เป็นแบบนี้ทุกเครื่องมือ) เลยส่งเป็นร่างให้กดปักเองในแอป ใช้เวลาประมาณ 30 วินาทีต่อคลิป และส่งร่างค้างได้ไม่เกิน 5 คลิปต่อวันต่อบัญชี</div></div>
         <div class="card"><h3>คลิปปักตะกร้าแบบเลือกเอง</h3><ol>
           <li>แปะลิงก์ เลือกแนว แล้วกด <b>เขียน prompt</b> AI เขียนตามสูตรคลิปปักตะกร้ามืออาชีพ: ฮุก 0-2 วิที่เห็นสินค้าทันที, ไทม์ไลน์ 0-8 วิ, กล้องท่าเดียว, ล็อกหน้าตาสินค้าให้ตรงรูป, ห้ามตัวหนังสือ/โลโก้ในคลิป, negative prompt, คีย์เวิร์ด, ข้อความบนจอ, ปกคลิป และเตือนคำต้องห้ามของ TikTok Shop</li>
-          <li><b>เสียงพูด</b>: ค่าเริ่มต้นคือ “สคริปต์ให้คนพากย์” คลิป AI จะไม่มีเสียงพูด แล้วได้สคริปต์ไทยให้คุณอัดเสียงทับใน CapCut (TikTok Shop ไม่ให้ใช้เสียง AI ในคลิปขายของ) ถ้าเลือก “AI พูดในคลิป” ระบบจะเตือนความเสี่ยงให้</li>
+          <li><b>เสียงพูด</b>: ค่าเริ่มต้นคือ “พากย์ในคลิปเลย” Flow/Veo พากย์ไทยให้จบในคลิป ถ้าอยากอัดเสียงเอง เลือก “สคริปต์ไปพากย์เอง” คลิปจะไม่มีเสียงพูดและได้สคริปต์ไปอัดทับ (หมายเหตุ: TikTok Shop บางตลาดไม่ให้ใช้เสียง AI ในคลิปขายของ ถ้าคลิปโดนจำกัดการมองเห็น ลองสลับเป็นเสียงคนจริง)</li>
           <li>ใช้คลิป AI เป็นช็อตฮุกและโชว์สินค้า แล้วถ่ายมือหรือหน้าคนจริงตอนสาธิตและชวนกดตะกร้า ข้อความบนจอใส่ทีหลัง เว้นขอบล่าง 25% และขอบขวา</li>
           <li><b>คัดลอก + เปิด Flow</b>: คัดลอก prompt แล้วเปิด Google Flow ให้ วางแล้วเจนใน Flow (ใช้เครดิต Flow ของคุณ) ดาวน์โหลดคลิปมาอัปในหน้า สร้างโพสต์</li>
           <li><b>เจนด้วย Veo ที่นี่</b>: เจนในเว็บนี้เลย เสร็จแล้วไปที่หน้า <a class="link" href="#generate">เจนคลิป</a> กด “ใช้คลิปนี้โพสต์” ระบบใส่แคปชั่นและตั้ง TikTok เป็นร่างให้</li>
@@ -1587,7 +1587,7 @@ const STYLES=[
 const styleReq=id=>{const s=STYLES.find(x=>x.id===id);return {id,label:s.label,brief:s.brief,...(s.tpl?{template_image:s.tpl.image,template_video:s.tpl.video}:{})}};
 const twoStep=d=>!!(d&&d.image_prompt_en);
 const flowText=d=>twoStep(d)?`Make this in 2 steps.\n\nStep 1: create a vertical 9:16 photo with Nano Banana. The attached product photo is <<<image_1>>>.\n${d.image_prompt_en}\n\nStep 2: animate that photo into an ${C.dur}-second vertical 9:16 video with sound:\n${d.prompt_en}`+(d.negative_prompt?`\n\nAvoid: ${d.negative_prompt}`:''):d.prompt_en+(d.negative_prompt?`\n\nAvoid: ${d.negative_prompt}`:'');
-const C={styles:new Set(['reveal','mascot']),voice:'real',dur:8,imgs:[],result:null,busy:false};
+const C={styles:new Set(['reveal','mascot']),voice:'ai',dur:8,imgs:[],result:null,busy:false};
 function demoIdeas(b,imgUrl){
   let name='';try{const u=new URL(b.url);const seg=decodeURIComponent(u.pathname.split('/').filter(Boolean).pop()||'');name=seg.replace(/-i\.\d+\.\d+$/,'').replace(/[-_]+/g,' ').trim();if(/^\d+$/.test(name)||name.length<4)name=''}catch(_){}
   const notes=(b.notes||'').trim();if(!name)name=notes.split(/[\n,.]/)[0].slice(0,60)||'สินค้าตัวอย่าง';
@@ -1618,7 +1618,7 @@ function demoIdeas(b,imgUrl){
         hook_type:hook,keyword_th:kw,on_screen_th:[`${kw} ต้องมี`,price?`แค่ ${price} บาท`:'ดูให้จบ'],voiceover_th:vo,dialogue_th:say,
         negative_prompt:'text, subtitles, captions, logos, brand badges, watermark, extra products, duplicated product, distorted product, warped hands, extra fingers, blurry product, flicker, still image, slideshow',
         flow_mode:b.image_paths?.length?'ingredients':'text',cover_text_th:`${kw} ต้องมี`,
-        compliance_flags:b.voice==='ai'?[{where:'เสียง',text:'AI พูดในคลิป',fix:'TikTok Shop อาจไม่อนุญาตเสียง AI ในคลิปขายของ ใช้คนจริงพากย์จะปลอดภัยกว่า'}]:[],
+        compliance_flags:[],
         prompt_en:pr,caption_th:`${kw} ${price?'ราคา '+price+' บาท ':''}ใช้ง่าย เหมาะกับทุกบ้าน กดตะกร้าด้านล่างได้เลย`,hashtags:['tiktokshop','ของดีบอกต่อ',kw.replace(/\s+/g,''),'ปักตะกร้า']}})};
 }
 function copyText(t,msg){const done=()=>toast(msg||'คัดลอกแล้ว','ok');

@@ -203,7 +203,7 @@ prompt_en (English, 110-170 words) MUST follow this exact formula, one labelled 
 [CAMERA] {exactly one move: slow dolly-in | orbit | macro push | handheld POV | top-down}, {lens / depth of field}.
 [LIGHT] {key light, rim light, colour mood}.
 [AUDIO] ${voice === "ai"
-  ? 'Thai speech allowed: Dialogue (Thai): "..." (one line, max 14 Thai words, says the keyword) plus ambient product sounds. No other voices, no music with lyrics.'
+  ? `Thai voiceover spoken in the clip: Dialogue (Thai): "..." (natural, friendly, about ${Math.round(dur * 2.4)}-${Math.round(dur * 3)} Thai words so it finishes within ${dur} seconds, says the product name or keyword in the first 3 seconds, ends with a call to tap the basket) plus ambient product sounds. Only this one voice, no music with lyrics.`
   : "Ambient sound only: {product sounds, room tone}. No dialogue, no voiceover, no narration, no music with lyrics."}
 [LOCK] Keep the product's shape, color, size, parts and count exactly as in the reference images.
 [CLEAN] No text, no subtitles, no captions, no logos, no brand badges, no watermark. Keep the lower 25% and right edge of the frame free of important detail.
@@ -217,7 +217,7 @@ Hard rules:
 - ${voice === "real"
   ? `voiceover_th: natural Thai script for a REAL person to record (TikTok Shop does not allow AI voiceover in selling videos), about ${Math.round(dur * 2.6)}-${Math.round(dur * 3)} Thai words for ${dur} seconds, says the product name or keyword in the first 3 seconds, ends with "กดตะกร้าเหลืองด้านล่างได้เลย" or similar. dialogue_th = empty string.`
   : voice === "ai"
-  ? "dialogue_th = the Thai line inside the prompt. voiceover_th = empty string. Add a compliance flag: AI voice may not be allowed in TikTok Shop selling videos; a real voice is safer."
+  ? "dialogue_th = the same Thai line used inside the prompt. voiceover_th = empty string."
   : "voiceover_th and dialogue_th = empty strings."}
 - caption_th: first line = keyword_th + benefit + who it is for, max 150 characters total, ends with a call to tap the basket (ตะกร้า). hashtags: 3-5, no # sign (1 broad category, 2 product-specific, 1 occasion), only relevant tags.
 - Banned words anywhere (script, on-screen, caption): อันดับ 1, ดีที่สุด, ถูกที่สุด, 100%, ของแท้ (without proof), รักษา, หาย, หายขาด, ลดน้ำหนัก X กก., ขาวใน X วัน, รับประกันผล, fake full price, coupons or countdowns that are not in the source, buying outside TikTok (LINE, other sites, bank transfer). compliance_flags lists every risky item you still had to mention or anything the seller must check (where, text, fix in Thai); empty array if clean.
@@ -303,7 +303,7 @@ Deno.serve(async (req) => {
 
     // 3) ให้ Gemini สรุปสินค้า + เขียน prompt ตามแนว
     const prompt = [
-        RULES(["real", "ai", "none"].includes(b.voice) ? b.voice : b.voice === "th" ? "real" : "real", dur),
+        RULES(["real", "ai", "none"].includes(b.voice) ? b.voice : "ai", dur),
         `Source shop: ${source.shop ?? "-"}`,
         `Page data: ${JSON.stringify({ title: page.title, description: page.description, price: page.price, currency: page.currency, brand: page.brand, name_in_link: page.url_name, page_text: page.text?.slice(0, 4000) })}`,
         summary ? `Page summary: ${summary.slice(0, 3000)}` : "",
