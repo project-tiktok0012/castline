@@ -93,7 +93,7 @@ const nameFromUrl = (u: URL) => {
 // ---------- Gemini ----------
 async function gemini(body: unknown) {
   const res = await fetch(`${API}/models/${TEXT_MODEL()}:generateContent`, {
-    method: "POST", headers: { "x-goog-api-key": env("GEMINI_API_KEY"), "Content-Type": "application/json" }, body: JSON.stringify(body),
+    method: "POST", headers: { "x-goog-api-key": envOpt("GEMINI_API_KEY") ?? (() => { throw new Error("ยังไม่ได้ตั้ง AI ที่ใช้คิด prompt: ไปหน้า ตั้งค่า > AI แล้วใส่คีย์ fableai (หรือใส่ GEMINI_API_KEY ใน Supabase)"); })(), "Content-Type": "application/json" }, body: JSON.stringify(body),
   });
   const j = await readJson(res);
   if (!res.ok || j.error) throw new Error(`Gemini: ${j.error?.message ?? res.status}`);
