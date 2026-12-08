@@ -1034,23 +1034,23 @@ const api=(CONFIG.supabaseUrl&&CONFIG.supabaseAnonKey)?SupaAPI():DemoAPI();
 const FLOW={url:CONFIG.flowHelper||'http://127.0.0.1:7788',online:false,info:null,jobs:store.get('castline_flow_jobs',[])};
 let ENGINE=store.get('castline_engine','veo');
 const saveFlow=()=>{FLOW.jobs=FLOW.jobs.slice(0,30);store.set('castline_flow_jobs',FLOW.jobs)};
-async function flowPing(){try{const r=await fetch(FLOW.url+'/status',{signal:AbortSignal.timeout(6000)});const j=await r.json();FLOW.online=!!j.ok;FLOW.info=j}catch(_){FLOW.online=false;FLOW.info=null}drawEngine()}
+async function flowPing(){try{const r=await fetch(FLOW.url+'/status',{targetAddressSpace:'loopback',signal:AbortSignal.timeout(6000)});const j=await r.json();FLOW.online=!!j.ok;FLOW.info=j}catch(_){FLOW.online=false;FLOW.info=null}drawEngine()}
 async function flowStart(o){
   if(!has('flow'))throw new Error('บัญชีนี้ยังไม่ได้ปลดล็อก Flow');
   if(!FLOW.online){await flowPing();if(!FLOW.online)throw new Error('ติดต่อตัวช่วย Flow บน Mac ไม่ได้: เปิด Castline Flow บนหน้าจอ แล้วใน Chrome กดไอคอนซ้ายของช่องที่อยู่เว็บ > อนุญาต “เครือข่ายในพื้นที่ (Local network access)” แล้วรีเฟรช')}
   if(FLOW.info&&FLOW.info.logged_in===false)throw new Error('ตัวช่วย Flow ยังไม่ได้ล็อกอิน Google ให้ล็อกอินใน Chrome ของตัวช่วยก่อน');
   let img=null;if(o.image_path){try{img=await api.imageB64(o.image_path)}catch(_){}}
-  const r=await fetch(FLOW.url+'/jobs',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({prompt:o.prompt,aspect:o.aspect||'9:16',duration:o.duration||8,image_base64:img?.data||null,image_mime:img?.mime||null,meta:o.meta||{}})});
+  const r=await fetch(FLOW.url+'/jobs',{targetAddressSpace:'loopback',method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({prompt:o.prompt,aspect:o.aspect||'9:16',duration:o.duration||8,image_base64:img?.data||null,image_mime:img?.mime||null,meta:o.meta||{}})});
   const j=await r.json().catch(()=>({}));if(!r.ok||!j.id)throw new Error('ตัวช่วย Flow: '+(j.error||r.status));
   const g={id:'flow-'+j.id,jid:j.id,via:'flow',prompt:o.prompt,model:'google-flow',aspect:o.aspect||'9:16',resolution:'720p',duration:o.duration||8,image_path:o.image_path||null,meta:o.meta||{},status:'running',created_at:new Date().toISOString(),est_usd:0};
   FLOW.jobs.unshift(g);saveFlow();return g}
 const FLOW_ERR={not_logged_in:'ตัวช่วย Flow หลุดล็อกอิน Google ให้รัน npm run login ในโฟลเดอร์ castline-flow',out_of_credits:'เครดิต Google Flow หมด',captcha:'Flow ขอยืนยันตัวตน ให้เปิดหน้าต่าง Chrome ของตัวช่วยแล้วยืนยันเอง',page_changed:'หน้า Flow เปลี่ยน ตัวช่วยต้องอัปเดต',timeout:'Flow เจนนานเกิน 15 นาที ลองใหม่',policy:'Flow ไม่ยอมสร้างคลิปนี้ (ขัดนโยบายเนื้อหา) ลองแก้ prompt'};
 const flowErr=e=>{const k=String(e||'').split(/[:\s]/)[0];return FLOW_ERR[k]||('ตัวช่วย Flow: '+(e||'ไม่สำเร็จ'))};
 async function flowCheck(id){const g=FLOW.jobs.find(x=>x.id===id);if(!g||g.status!=='running')return g;
-  try{const r=await fetch(`${FLOW.url}/jobs/${g.jid}`,{signal:AbortSignal.timeout(4000)});const j=await r.json();
+  try{const r=await fetch(`${FLOW.url}/jobs/${g.jid}`,{targetAddressSpace:'loopback',signal:AbortSignal.timeout(4000)});const j=await r.json();
     if(j.status==='failed'||r.status===404){g.status='failed';g.error=r.status===404?'ตัวช่วย Flow หาไม่เจองานนี้ (อาจถูกปิดไประหว่างทำ)':flowErr(j.error_code||j.error);saveFlow();return g}
     g.progress=j.progress||null;
-    if(j.status==='done'){const v=await fetch(`${FLOW.url}/jobs/${g.jid}/video`);if(!v.ok)throw new Error('ดาวน์โหลดคลิปจากตัวช่วยไม่ได้');
+    if(j.status==='done'){const v=await fetch(`${FLOW.url}/jobs/${g.jid}/video`,{targetAddressSpace:'loopback'});if(!v.ok)throw new Error('ดาวน์โหลดคลิปจากตัวช่วยไม่ได้');
       const real=await api.saveFlowGen(await v.blob(),g);g.status='saved';g.real_id=real.id;saveFlow();return real}}
   catch(e){g.netErr=e.message}
   return g}
