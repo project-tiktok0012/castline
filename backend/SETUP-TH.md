@@ -15,7 +15,7 @@
 4. **Project Settings > API**: ส่ง **Project URL** กับ **anon public key** มาในเธรด (ใส่ในหน้าเว็บได้ ปลอดภัย)
    ⚠️ ห้ามส่ง `service_role` key ให้ใคร
 5. หน้าเว็บต้องมี URL ถาวร เช่น GitHub Pages: สร้าง repo `castline` (public) แล้วบอกผม ผม push ให้ แล้วเปิด Pages (main, root)
-   URL จะเป็น `https://tawantingle007-eng.github.io/castline/` (ใช้เป็น `APP_URL` ข้างล่าง)
+   URL จะเป็น `https://project-tiktok0012.github.io/castline/` (ใช้เป็น `APP_URL` ข้างล่าง)
 
 Redirect URI ที่ต้องกรอกในแอปของแต่ละแพลตฟอร์ม (แทน `<REF>` ด้วยรหัสโปรเจกต์ Supabase):
 - Meta: `https://<REF>.supabase.co/functions/v1/connect/callback/meta`
@@ -100,7 +100,7 @@ Supabase Dashboard > **Edge Functions > Secrets** ใส่:
 
 | ชื่อ | ค่า |
 |---|---|
-| `APP_URL` | URL หน้าเว็บ เช่น `https://tawantingle007-eng.github.io/castline/` |
+| `APP_URL` | URL หน้าเว็บ เช่น `https://project-tiktok0012.github.io/castline/` |
 | `META_APP_ID` / `META_APP_SECRET` | จากข้อ 1 |
 | `TIKTOK_CLIENT_KEY` / `TIKTOK_CLIENT_SECRET` | จากข้อ 2 |
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | จากข้อ 3 |
