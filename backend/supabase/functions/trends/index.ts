@@ -2,7 +2,7 @@
 //   - pg_cron เรียกทุกวันจันทร์ 08:00 (เวลาไทย) พร้อม header x-cron-secret และ body { action: "refresh" }
 //   - เจ้าของระบบ (admin) กด "อัปเดตเทรนด์ตอนนี้" ในหน้าเว็บได้ body { action: "refresh" }
 // ขั้นตอน: ดึงแฮชแท็กมาแรง + คลิปยอดวิวสูงในไทย 7 วันล่าสุดผ่าน Apify (actor data_xplorer/tiktok-trends, ต้องตั้ง secret APIFY_TOKEN)
-//   > ให้ AI ของเจ้าของระบบ (ai_settings) คิดแนวคลิปปักตะกร้าใหม่ 8 แนว
+//   > ให้ AI ของเจ้าของระบบ (ai_settings) คิดแนวคลิปปักตะกร้าใหม่ 8 แนว + แนวคลิปเรียกยอดเอนเกจ 8 แนว
 // ถ้าดึงจาก Apify ไม่ได้ (ไม่มี token / เครดิตหมด) จะให้ AI คิดจากความรู้ของตัวเอง และบันทึก source = "ai_only"
 // ค่าใช้จ่าย Apify ประมาณ 0.11 USD ต่อครั้ง (2 run x (0.025 + 20 x 0.0015))
 // ผลเก็บในตาราง trend_styles (ทุกคนที่ล็อกอินอ่านได้)
@@ -41,27 +41,27 @@ async function readTrends() {
   return { hashtags, videos };
 }
 
+const ITEM = {
+  type: "OBJECT",
+  properties: {
+    id: { type: "STRING", description: "short lowercase a-z id, unique, prefix t_" },
+    label: { type: "STRING", description: "Thai name, max 24 characters" },
+    desc: { type: "STRING", description: "Thai one-line description for the picker, max 80 characters" },
+    brief: { type: "STRING", description: "English brief for the prompt writer: look, hook, action beats, camera; 1-2 sentences" },
+    why_th: { type: "STRING", description: "Thai: which trend this follows and why it works" },
+    trend_refs: { type: "ARRAY", items: { type: "STRING" } },
+  },
+  required: ["id", "label", "desc", "brief", "why_th"],
+};
+
 const SCHEMA = {
   type: "OBJECT",
   properties: {
     summary_th: { type: "STRING", description: "2-3 Thai sentences: what is trending on TikTok Thailand this week and how sellers can use it" },
-    styles: {
-      type: "ARRAY",
-      items: {
-        type: "OBJECT",
-        properties: {
-          id: { type: "STRING", description: "short lowercase a-z id, unique, prefix t_" },
-          label: { type: "STRING", description: "Thai name, max 24 characters" },
-          desc: { type: "STRING", description: "Thai one-line description for the picker, max 80 characters" },
-          brief: { type: "STRING", description: "English brief for the prompt writer: look, hook, action beats, camera; 1-2 sentences" },
-          why_th: { type: "STRING", description: "Thai: which trend this follows and why it sells" },
-          trend_refs: { type: "ARRAY", items: { type: "STRING" } },
-        },
-        required: ["id", "label", "desc", "brief", "why_th"],
-      },
-    },
+    styles: { type: "ARRAY", items: ITEM, description: "8 pinned-basket product clip styles" },
+    engage_styles: { type: "ARRAY", items: ITEM, description: "8 no-product clip styles made only for views, comments and shares" },
   },
-  required: ["summary_th", "styles"],
+  required: ["summary_th", "styles", "engage_styles"],
 };
 
 const isoWeek = (d = new Date()) => {
@@ -97,25 +97,28 @@ Deno.serve(async (req) => {
     const t = await readTrends();
     const source = t.hashtags.length || t.videos.length ? "apify" : "ai_only";
     const prompt = [
-      "You are a TikTok Shop Thailand creative strategist. Create 8 NEW pinned-basket product clip styles for this week that sellers can apply to almost any product.",
+      "You are a TikTok Shop Thailand creative strategist. Create two lists for this week: styles = 8 NEW pinned-basket product clip styles that sellers can apply to almost any product; engage_styles = 8 NEW no-product clip styles made only to win views, rewatches, comments and shares (funny, cute, surprising, relatable, question-driven), each with an id prefix t_e_ and a brief that works for any channel niche.",
       "Each style must be filmable as an 8-second vertical 9:16 Google Flow / Veo 3.1 clip, product visible in the first 2 seconds, no on-screen text, no real celebrities, no other brands, no copyrighted characters or songs reproduced, no dangerous or misleading content.",
       source === "apify"
         ? `Base the styles on these real TikTok Thailand trends from the last 7 days (adapt the format or vibe, never copy other creators, brands or ads):\nTrending hashtags: ${JSON.stringify(t.hashtags.slice(0, 20))}\nTop-viewed videos (captions; many are brand ads, learn the hook and format only): ${JSON.stringify(t.videos.slice(0, 15))}`
         : "Live trend data was not available this week. Use well-known, current TikTok Thailand formats and say so in summary_th.",
-      "Avoid these existing styles: reveal, before/after, curiosity, price shock, ASMR, problem-solution, luxury ad, demo, unboxing, scale proof, satisfying cleaning, cooking, exploded view, mascot, body-part cartoon, ingredient cartoon, anime, claymation, AI reviewer, live seller, POV, grandma review, street interview, pet reaction, K-drama, giant product FOOH, miniature people, transition, horror twist.",
+      "Avoid these existing product styles: reveal, before/after, curiosity, price shock, ASMR, problem-solution, luxury ad, demo, unboxing, scale proof, satisfying cleaning, cooking, exploded view, mascot, body-part cartoon, ingredient cartoon, anime, claymation, AI reviewer, live seller, POV, grandma review, street interview, pet reaction, K-drama, giant product FOOH, miniature people, transition, horror twist.",
+      "Avoid these existing engagement styles: wait-for-the-end twist, guess-what macro, spot the difference, perfect loop, cute animal, satisfying ASMR, impossible physics, healing cozy scene, this-or-that choice, relatable Thai POV, debate question, part 1 cliffhanger, talking animal, funny grandma, miniature world, did-you-know fact.",
       "ids: prefix t_ and only a-z and _. trend_refs: the hashtags or video formats each style follows.",
     ].join("\n\n");
     const out = await writeJson(await aiSettings(db, ownerId), prompt, [], SCHEMA);
     let data: any;
     try { data = JSON.parse(out); } catch { throw new Error("AI ตอบกลับไม่เป็นรูปแบบที่อ่านได้"); }
-    const styles = (data.styles ?? []).filter((x: any) => x?.label && x?.brief).slice(0, 10).map((x: any, i: number) => ({
-      id: ("t_" + String(x.id ?? i).replace(/^t_/, "").toLowerCase().replace(/[^a-z_]/g, "")).slice(0, 30) || `t_${i}`,
+    const clean = (arr: any[], pre: string) => (arr ?? []).filter((x: any) => x?.label && x?.brief).slice(0, 10).map((x: any, i: number) => ({
+      id: (pre + String(x.id ?? i).replace(/^t_(e_)?/, "").toLowerCase().replace(/[^a-z_]/g, "")).slice(0, 30) || `${pre}${i}`,
       label: String(x.label).slice(0, 40), desc: String(x.desc ?? "").slice(0, 140), brief: String(x.brief).slice(0, 500),
       why_th: String(x.why_th ?? "").slice(0, 300), trend_refs: (x.trend_refs ?? []).slice(0, 6).map(String),
     }));
+    const styles = clean(data.styles, "t_");
+    const engage_styles = clean(data.engage_styles, "t_e_");
     if (!styles.length) throw new Error("AI ยังคิดแนวใหม่ไม่ได้");
-    const row = { week: isoWeek(), source, summary_th: String(data.summary_th ?? "").slice(0, 600), styles, raw: t };
-    const { data: saved, error } = await db.from("trend_styles").insert(row).select("id,week,source,summary_th,styles,created_at").single();
+    const row = { week: isoWeek(), source, summary_th: String(data.summary_th ?? "").slice(0, 600), styles, engage_styles, raw: t };
+    const { data: saved, error } = await db.from("trend_styles").insert(row).select("id,week,source,summary_th,styles,engage_styles,created_at").single();
     if (error) throw new Error(error.message);
     return json(saved);
   } catch (e) {

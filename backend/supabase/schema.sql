@@ -374,7 +374,19 @@ create table if not exists public.trend_styles (
   created_at timestamptz not null default now()
 );
 alter table public.trend_styles enable row level security;
+alter table public.trend_styles add column if not exists engage_styles jsonb not null default '[]'::jsonb;
 alter table public.trend_styles drop constraint if exists trend_styles_source_check;
 alter table public.trend_styles add constraint trend_styles_source_check check (source in ('creative_center','apify','ai_only'));
 drop policy if exists "read trends" on public.trend_styles;
 create policy "read trends" on public.trend_styles for select to authenticated using (true);
+
+-- ===================== ลายเซ็นช่อง (ตัวละครประจำ โทนภาพ น้ำเสียง คำติดปาก แนวของฉัน) ผู้ใช้แก้ของตัวเองได้ =====================
+create table if not exists public.channel_signature (
+  user_id    uuid primary key references auth.users(id) on delete cascade default auth.uid(),
+  data       jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+alter table public.channel_signature enable row level security;
+drop policy if exists "own signature" on public.channel_signature;
+create policy "own signature" on public.channel_signature for all to authenticated
+  using (user_id = auth.uid()) with check (user_id = auth.uid());

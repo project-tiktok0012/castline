@@ -6,7 +6,7 @@
 // Deploy: supabase functions deploy cartclip --no-verify-jwt
 import { admin, cors, env, envOpt, hasFeature, json, readJson, userFromRequest } from "../_shared/common.ts";
 import type { SupabaseClient } from "jsr:@supabase/supabase-js@2";
-import { aiSettings, gemini, type Img, safeUrl, writeJson } from "../_shared/ai.ts";
+import { aiSettings, gemini, type Img, safeUrl, signatureBlock, writeJson } from "../_shared/ai.ts";
 
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36";
 
@@ -231,6 +231,7 @@ Deno.serve(async (req) => {
         `Page data: ${JSON.stringify({ title: page.title, description: page.description, price: page.price, currency: page.currency, brand: page.brand, name_in_link: page.url_name, page_text: page.text?.slice(0, 4000) })}`,
         summary ? `Page summary: ${summary.slice(0, 3000)}` : "",
         notes ? `Seller notes (Thai, trust these): ${notes}` : "",
+        (() => { const sb = signatureBlock(b.signature, b.direction); return sb ? sb + "\nThe signature applies to normal styles only: TEMPLATE STYLES keep their own character and voice. The product rules above still win (product visible, LOCK, no fake claims); a recurring character may present or use the product." : ""; })(),
         `Styles to write (one idea each, keep this order, put the id in "style"): ${JSON.stringify(styles)}`,
       ].filter(Boolean).join("\n\n");
     const images: Img[] = [];

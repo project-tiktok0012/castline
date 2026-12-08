@@ -10,3 +10,6 @@ verify_jwt = false
 
 [functions.cartclip]
 verify_jwt = false
+
+[functions.engage]
+verify_jwt = false

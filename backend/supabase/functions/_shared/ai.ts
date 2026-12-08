@@ -82,3 +82,36 @@ export async function writeJson(ai: AI, text: string, images: Img[], SCHEMA: unk
   });
 }
 
+
+const LOOKS: Record<string, string> = {
+  cinematic: "cinematic film look, shallow depth of field, rich colour grade",
+  "3d": "polished 3D animated film look, soft global illumination, rounded friendly shapes",
+  anime: "Japanese anime look, clean line art, vivid flat colours",
+  clay: "claymation stop-motion look, handmade clay texture, slight frame jitter",
+  phone: "realistic handheld smartphone footage, natural light, authentic UGC feel",
+};
+/** ลายเซ็นช่อง: ทำให้ทุกไอเดียเป็นแนวของผู้ใช้เอง (เทรนด์เป็นแค่แรงบันดาลใจ) */
+export function signatureBlock(sig: any, direction?: string): string {
+  const t = (v: unknown, n: number) => String(v ?? "").trim().slice(0, n);
+  const lines: string[] = [];
+  if (sig && typeof sig === "object" && sig.enabled !== false) {
+    const look = [LOOKS[t(sig.look, 20)] ?? "", t(sig.look_note, 300)].filter(Boolean).join(", ");
+    const pairs: [string, string][] = [
+      ["Channel name", t(sig.name, 80)],
+      ["Recurring character (appears in every clip with exactly the same look; describe it identically in [SUBJECT] every time)", t(sig.character, 600)],
+      ["Visual look for every clip ([FORMAT] and [LIGHT] must follow it)", look],
+      ["Voice persona: every Thai line is written in this voice", [t(sig.persona, 80), t(sig.speech, 300)].filter(Boolean).join(". ")],
+      ["Catchphrase (work it into the spoken line or end with it when it fits the time; keep it word for word)", t(sig.catchphrase, 120)],
+      ["Signature element visible in every clip", t(sig.prop, 300)],
+      ["Never include", t(sig.avoid, 300)],
+    ];
+    for (const [k, v] of pairs) if (v) lines.push(`- ${k}: ${v}`);
+  }
+  const dir = t(direction, 500);
+  if (!lines.length && !dir) return "";
+  return [
+    "CHANNEL SIGNATURE (highest priority after safety rules): every idea must feel unmistakably like this creator's own channel. Styles and trends are only inspiration for the format: remix them into this signature, never copy another creator's clip, prompt, character, joke or line.",
+    ...lines,
+    dir ? `Creator's direction for this batch (follow it): ${dir}` : "",
+  ].filter(Boolean).join("\n");
+}

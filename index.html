@@ -295,7 +295,14 @@ code{font-family:var(--f-mono);font-size:12px;background:var(--s3);border:1px so
 
 /* generate */
 .gen{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:22px;align-items:start}
-.gen .card{position:sticky;top:24px}
+.gen>.card{position:sticky;top:24px}
+.sigbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.8px;color:var(--tx2);border:1px dashed var(--line2);border-radius:12px;padding:9px 11px;margin:0 0 12px}
+.sigbar b{font-weight:500;color:var(--tx)}.sigbar .sp{flex:1}
+.sigbar label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.sigf{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.sigf .full{grid-column:1/-1}
+@media (max-width:560px){.sigf{grid-template-columns:1fr}}
+.eng-sum{font-size:12.5px;color:var(--mu);margin:-4px 0 12px;line-height:1.55}
+#eIdeas:not(:empty){margin-top:14px}
 .gset{display:grid;gap:14px;margin-top:16px}
 .gset .lbl{display:block;margin-bottom:8px}
 .cost{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding:14px 14px 14px 16px;border-radius:16px;border:1px solid var(--line2);background:var(--s2)}
@@ -567,6 +574,18 @@ a.btn{text-decoration:none}
     <section data-page="generate" hidden>
       <div class="ph"><div><div class="kicker">Generate · Veo</div><h1>เจนคลิป<em>จาก prompt</em></h1><p>ใช้ Veo โมเดลเดียวกับใน Google Flow ผ่าน Gemini API ทางการ เจนเสร็จแล้วกดส่งไปหน้าโพสต์ได้ทันที</p></div></div>
       <div class="gen">
+        <div>
+        <div class="card" id="eCard">
+          <div class="card-h"><span class="n">✦</span><h3>ไอเดียคลิปเรียกยอด</h3><div class="r"><span class="hint" id="eCount">เลือกได้ถึง 4 แนว</span></div></div>
+          <p class="eng-sum">ไม่ต้องมีสินค้า AI คิด prompt คลิปที่คนอยากดูจนจบ คอมเมนต์ และแชร์ เลือกแนว แล้วกดให้ AI คิด จากนั้นกด “ใส่ในช่อง Prompt” หรือ “เจนเลย”</p>
+          <div class="sigbar" data-sigbar></div>
+          <div class="field" style="margin-top:0"><label for="eTopic">เพจของคุณเกี่ยวกับอะไร <span class="mu">(ไม่ใส่ก็ได้)</span></label><input class="inp" id="eTopic" maxlength="300" placeholder="เช่น เพจแมว, มุกออฟฟิศ, ความรู้รอบตัว, อาหารไทย"></div>
+          <div class="field"><label for="eDir">อยากให้รอบนี้ออกมาแนวไหน <span class="mu">(ปรับเอง ไม่ใส่ก็ได้)</span></label><textarea class="inp" id="eDir" rows="2" maxlength="500" placeholder="เช่น ให้แมวส้มของเราเป็นตัวเอก มุกต้องกวนแต่ไม่หยาบ จบด้วยคำถามให้คนเม้น"></textarea></div>
+          <div class="sgrid" id="eStyles"></div>
+          <div style="margin-top:14px"><span class="lbl" style="display:block;margin-bottom:8px">เสียงพูด</span><div class="seg" id="eVoice"><button type="button" data-v="ai" aria-pressed="true">พากย์ไทยในคลิปเลย</button><button type="button" data-v="none" aria-pressed="false">ไม่มีเสียงพูด</button></div></div>
+          <div class="cost"><div><small id="eHint">ความยาวคลิปใช้ตามที่ตั้งในช่อง Prompt ด้านล่าง</small></div><button class="btn btn-pri" id="eGo" type="button" style="height:46px;padding:0 20px">ให้ AI คิด prompt</button></div>
+          <div id="eIdeas"></div>
+        </div>
         <div class="card">
           <div class="card-h"><h3>Prompt</h3><div class="r"><span class="hint mono" id="gLen">0 / 4000</span></div></div>
           <textarea class="inp" id="gPrompt" rows="7" maxlength="4000" placeholder="อธิบายฉาก กล้อง แสง และเสียง เช่น Slow dolly-in on a glowing gold scroll floating above a dark marble table, cinematic rim light, soft particles, deep bass whoosh"></textarea>
@@ -583,6 +602,7 @@ a.btn{text-decoration:none}
           <div class="eng" data-engine id="gEng" hidden><span class="lbl">เจนด้วย</span><div class="seg"><button type="button" data-v="veo" aria-pressed="true">Veo (Gemini API)</button><button type="button" data-v="flow" aria-pressed="false"><span class="flow-dot off"></span>Flow บน Mac</button></div></div>
           <div class="cost"><div><b id="gCost">≈ ฿0</b><small id="gCostSub">ราคาประมาณ จ่ายกับ Google ตามวินาทีที่เจน</small></div><button class="btn btn-pri" id="gGo" type="button" style="height:46px;padding:0 22px" disabled>เจนคลิป</button></div>
           <p class="hint" id="gNote" style="margin-top:12px"></p>
+        </div>
         </div>
         <div><div class="toolbar"><h3 style="font-weight:500;font-size:15px">คลิปที่เจนแล้ว</h3><span class="hint" id="gCount"></span></div><div class="ggrid" id="gList"></div></div>
       </div>
@@ -610,6 +630,8 @@ a.btn{text-decoration:none}
               <div><span class="lbl" style="display:block;margin-bottom:8px">เสียงพูด</span><div class="seg" id="cVoice"><button type="button" data-v="ai" aria-pressed="true" title="พากย์ไทยจบในคลิปจาก Flow/Veo เลย">พากย์ในคลิปเลย</button><button type="button" data-v="real" aria-pressed="false" title="คลิปไม่มีเสียงพูด ได้สคริปต์ไปอัดเสียงเอง">สคริปต์ไปพากย์เอง</button><button type="button" data-v="none" aria-pressed="false">ไม่มีเสียงพูด</button></div></div>
               <div><span class="lbl" style="display:block;margin-bottom:8px">ความยาว</span><div class="seg" id="cDur"><button type="button" data-v="6" aria-pressed="false">6 วิ</button><button type="button" data-v="8" aria-pressed="true">8 วิ</button></div></div>
             </div>
+            <div class="sigbar" data-sigbar style="margin:14px 0 0"></div>
+            <div class="field"><label for="cDir">อยากให้รอบนี้ออกมาแนวไหน <span class="mu">(ปรับเอง ไม่ใส่ก็ได้)</span></label><input class="inp" id="cDir" maxlength="500" placeholder="เช่น ให้ตัวละครประจำช่องถือสินค้า มุกกวนๆ"></div>
             <div class="eng" data-engine id="cEng" hidden><span class="lbl">เจนด้วย</span><div class="seg"><button type="button" data-v="veo" aria-pressed="true">Veo (Gemini API)</button><button type="button" data-v="flow" aria-pressed="false"><span class="flow-dot off"></span>Flow บน Mac</button></div></div>
             <div class="cost"><div><span class="ai-src" id="cAi"></span><small id="cHint">ให้ AI อ่านสินค้าแล้วเขียน prompt ภาษาอังกฤษ พร้อมคำอธิบายไทยและแคปชั่น</small></div><button class="btn btn-pri" id="cGo" type="button" style="height:46px;padding:0 20px">เขียน prompt</button></div>
           </div>
@@ -685,6 +707,8 @@ a.btn{text-decoration:none}
           <li>แปะลิงก์ เลือกแนว แล้วกด <b>เขียน prompt</b> AI เขียนตามสูตรคลิปปักตะกร้ามืออาชีพ: ฮุก 0-2 วิที่เห็นสินค้าทันที, ไทม์ไลน์ 0-8 วิ, กล้องท่าเดียว, ล็อกหน้าตาสินค้าให้ตรงรูป, ห้ามตัวหนังสือ/โลโก้ในคลิป, negative prompt, คีย์เวิร์ด, ข้อความบนจอ, ปกคลิป และเตือนคำต้องห้ามของ TikTok Shop</li>
           <li><b>เสียงพูด</b>: ค่าเริ่มต้นคือ “พากย์ในคลิปเลย” Flow/Veo พากย์ไทยให้จบในคลิป ถ้าอยากอัดเสียงเอง เลือก “สคริปต์ไปพากย์เอง” คลิปจะไม่มีเสียงพูดและได้สคริปต์ไปอัดทับ (หมายเหตุ: TikTok Shop บางตลาดไม่ให้ใช้เสียง AI ในคลิปขายของ ถ้าคลิปโดนจำกัดการมองเห็น ลองสลับเป็นเสียงคนจริง)</li>
           <li><b>แนวคลิป</b> จัดเป็นหมวด: ฮุกยอดนิยม, โชว์สินค้า, คนและสัตว์, การ์ตูน, แนวไวรัล, เทมเพลตของคุณ และ <b>🔥 มาแรงสัปดาห์นี้</b> ที่ระบบดึงแฮชแท็กมาแรงและคลิปยอดวิวสูงในไทยผ่าน Apify (ประมาณ 4 บาทต่อสัปดาห์) แล้วให้ AI ของคุณ (fableai) คิดแนวใหม่ให้ทุกวันจันทร์ 08:00 เจ้าของระบบกด “อัปเดตเทรนด์ตอนนี้” ได้</li>
+          <li><b>ลายเซ็นช่อง</b> (ปุ่ม “ตั้งเลย / แก้” ในหน้าเจนคลิปและคลิปปักตะกร้า): ตั้งตัวละครประจำ โทนภาพ น้ำเสียง คำติดปาก ของประจำฉาก ไว้ครั้งเดียว AI จะปรับทุกไอเดียให้เป็นแนวของคุณ เทรนด์เป็นแค่แรงบันดาลใจ ไม่ก็อปของใคร ช่อง “อยากให้รอบนี้ออกมาแนวไหน” ใช้สั่งเพิ่มเป็นรอบๆ</li>
+          <li><b>ไอเดียคลิปเรียกยอด</b> (หน้าเจนคลิป): ไม่ต้องมีสินค้า เลือกแนว 16 แบบ + มาแรงสัปดาห์นี้ + “แนวของฉัน” ที่สร้างเองได้ AI เขียน prompt บทพูด คำถามปักคอมเมนต์แรก และแคปชั่น แล้วกด “ใส่ในช่อง Prompt” หรือ “เจนเลย”</li>
           <li>ใช้คลิป AI เป็นช็อตฮุกและโชว์สินค้า แล้วถ่ายมือหรือหน้าคนจริงตอนสาธิตและชวนกดตะกร้า ข้อความบนจอใส่ทีหลัง เว้นขอบล่าง 25% และขอบขวา</li>
           <li><b>คัดลอก + เปิด Flow</b>: คัดลอก prompt แล้วเปิด Google Flow ให้ วางแล้วเจนใน Flow (ใช้เครดิต Flow ของคุณ) ดาวน์โหลดคลิปมาอัปในหน้า สร้างโพสต์</li>
           <li><b>เจนด้วย Veo ที่นี่</b>: เจนในเว็บนี้เลย เสร็จแล้วไปที่หน้า <a class="link" href="#generate">เจนคลิป</a> กด “ใช้คลิปนี้โพสต์” ระบบใส่แคปชั่นและตั้ง TikTok เป็นร่างให้</li>
@@ -753,7 +777,7 @@ a.btn{text-decoration:none}
    ใส่ 2 ค่าจาก Supabase > Project Settings > API เพื่อเปิดระบบจริง
    ถ้าเว้นว่าง หน้าเว็บจะทำงานใน "โหมดทดลอง" (ข้อมูลอยู่ในเบราว์เซอร์นี้ ไม่โพสต์จริง) */
 /* เปลี่ยนเลขนี้ทุกครั้งที่อัปเดตเว็บ: ปี.เดือน.วัน-ครั้งที่ */
-const APP_VERSION = "2026.12.08-9";
+const APP_VERSION = "2026.12.08-10";
 const CONFIG = {
   supabaseUrl: "https://znyrukwmmpebzbhgmahj.supabase.co",
   supabaseAnonKey: "sb_publishable_Eg6SeDXQlUO5NV8U2TZdYg_bIQgt6i1",
@@ -900,7 +924,10 @@ function SupaAPI(){
     async genStart(o){await ready;const{data,error}=await sb.functions.invoke('generate',{body:{action:'start',...o}});if(data?.error)fail(data);if(error)fail(await error.context?.json?.().catch(()=>null)||error);return data},
     async genCheck(id){await ready;const{data}=await sb.functions.invoke('generate',{body:{action:'check',id}});return data},
     async ayr(action,o={}){await ready;const{data,error}=await sb.functions.invoke('ayrshare',{body:{action,...o}});if(data?.error)fail(data);if(error)fail(await error.context?.json?.().catch(()=>null)||error);return data},
-    async trends(){await ready;const{data,error}=await sb.from('trend_styles').select('week,source,summary_th,styles,created_at').order('created_at',{ascending:false}).limit(1);if(error)return null;return data?.[0]||null},
+    async sigGet(){await ready;const{data}=await sb.from('channel_signature').select('data').maybeSingle();return data?.data||{}},
+    async sigSave(d){await ready;const{data:u}=await sb.auth.getUser();const{error}=await sb.from('channel_signature').upsert({user_id:u.user.id,data:d,updated_at:new Date().toISOString()});if(error)throw new Error(error.message);return d},
+    async engageIdeas(b){await ready;const{data,error}=await sb.functions.invoke('engage',{body:{action:'ideas',...b}});if(data?.error)fail(data);if(error)fail(await error.context?.json?.().catch(()=>null)||error);return data},
+    async trends(){await ready;const{data,error}=await sb.from('trend_styles').select('week,source,summary_th,styles,engage_styles,created_at').order('created_at',{ascending:false}).limit(1);if(error)return null;return data?.[0]||null},
     async trendsRefresh(){await ready;const{data,error}=await sb.functions.invoke('trends',{body:{action:'refresh'}});if(data?.error)fail(data);if(error)fail(await error.context?.json?.().catch(()=>null)||error);return data},
     async genImage(o){await ready;const{data,error}=await sb.functions.invoke('generate',{body:{action:'image',...o}});if(data?.error)fail(data);if(error)fail(await error.context?.json?.().catch(()=>null)||error);return data},
     async generations(){await ready;const{data,error}=await sb.from('generations').select('*').order('created_at',{ascending:false}).limit(40);if(error)fail(error);return data},
@@ -1038,8 +1065,13 @@ function DemoAPI(){
     async trends(){return {week:'2026-W50',source:'apify',summary_th:'(ตัวอย่างโหมดทดลอง) สัปดาห์นี้คลิปสั้นแนวเล่าเรื่องจังหวะเร็ว เพลงสนุก และมุกตลกในออฟฟิศมาแรง ระบบจริงจะดึงแฮชแท็กและคลิปยอดวิวสูงในไทยผ่าน Apify แล้วให้ AI คิดแนวใหม่ทุกวันจันทร์',
       styles:[{id:'t_office',label:'มุกออฟฟิศ',desc:'เพื่อนร่วมงานแอบใช้สินค้า แล้วทุกคนหันมามอง',brief:'Office comedy: a fictional coworker secretly uses the product at their desk, the whole office turns to look, quick comedic beats.',why_th:'แฮชแท็กมุกออฟฟิศมาแรง',trend_refs:['#ออฟฟิศ']},
         {id:'t_dance',label:'เต้นสั้นตามบีต',desc:'มือถือสินค้าขยับตามบีต 3 จังหวะ',brief:'Beat-synced hand choreography: hands present the product in three crisp moves on the beat, clean colourful backdrop.',why_th:'คลิปเต้นสั้นตามเพลงฮิต',trend_refs:['#เต้น']},
-        {id:'t_rate',label:'ให้คะแนนแบบจริงจัง',desc:'ทำหน้าจริงจังให้คะแนนสินค้าเป็นข้อๆ',brief:'Serious rating format: a fictional reviewer with a deadpan face checks the product point by point, ends with a satisfied nod.',why_th:'แนวรีวิวให้คะแนนกำลังฮิต',trend_refs:['#รีวิว']}]}},
+        {id:'t_rate',label:'ให้คะแนนแบบจริงจัง',desc:'ทำหน้าจริงจังให้คะแนนสินค้าเป็นข้อๆ',brief:'Serious rating format: a fictional reviewer with a deadpan face checks the product point by point, ends with a satisfied nod.',why_th:'แนวรีวิวให้คะแนนกำลังฮิต',trend_refs:['#รีวิว']}],
+      engage_styles:[{id:'t_e_father',label:'ซึ้งวันพ่อ',desc:'โมเมนต์เล็กๆ ระหว่างพ่อกับลูก หักมุมอบอุ่น',brief:'Heartwarming father moment: a fictional Thai dad and adult child, a small everyday gesture, warm twist at the end that makes viewers tag their dad.',why_th:'#วันพ่อ มาแรง',trend_refs:['#วันพ่อ']},
+        {id:'t_e_chudthai',label:'แต่งไทยข้ามยุค',desc:'ตัวละครในชุดไทยโผล่ในฉากสมัยใหม่',brief:'Thai traditional costume time-travel: a fictional character in Thai traditional dress reacts to a modern Thai scene, playful and respectful.',why_th:'#ชุดไทย ยังมาแรง',trend_refs:['#ชุดไทย']}]}},
     async trendsRefresh(){await new Promise(r=>setTimeout(r,1200));return this.trends()},
+    async engageIdeas(b){await new Promise(r=>setTimeout(r,1200));return demoEngage(b)},
+    async sigGet(){return store.get('castline_sig',{})},
+    async sigSave(d){store.set('castline_sig',d);return d},
     async genStart(o){const d=db();const u=cur(d);u.gens=u.gens||[];
       if(u.gens.filter(g=>g.status==='running').length>=3)throw new Error('มีคลิปกำลังเจนอยู่ 3 คลิปแล้ว รอให้เสร็จก่อน');
       const g={id:uid(),meta:o.meta||{},image_path:o.image_path||null,prompt:o.prompt,negative:o.negative||null,model:o.model,aspect:o.aspect,resolution:o.resolution,duration:o.duration,status:'running',created_at:new Date().toISOString(),est_usd:o.est_usd};
@@ -1532,6 +1564,7 @@ function genMeta(){const n=$('#gPrompt').value.length;$('#gLen').textContent=`${
   if(fl){$('#gCost').textContent='เครดิต Flow';$('#gCostSub').textContent='เจนผ่านตัวช่วยบน Mac ใช้เครดิต Google Flow ของคุณ · ตั้งรุ่น/ความละเอียดใน Flow';}
   $('#gNote').innerHTML=fl?'ตัวช่วย Flow ทำทีละคลิป เปิดหน้านี้และ Mac ค้างไว้จนเสร็จ ถ้า Flow ขึ้นยืนยันตัวตนหรือเครดิตหมด ระบบจะหยุดและแจ้ง':api.demo?'โหมดทดลอง: สร้างคลิปตัวอย่างจาก prompt ในเบราว์เซอร์ ไม่ได้เรียก Veo จริงและไม่เสียเงิน':'ใช้เวลาประมาณ 1–3 นาทีต่อคลิป ปิดหน้านี้ได้ กลับมาดูทีหลัง · คลิปจาก Veo มีลายน้ำ SynthID แบบมองไม่เห็นตามนโยบายของ Google'}
 async function renderGen(){
+  renderEngage();
   if(!G.models)G.models=await api.genModels();
   if(!$('#gModel').options.length){$('#gModel').innerHTML=G.models.map(m=>`<option value="${esc(m.id)}">${esc(m.name)}</option>`).join('')}
   try{G.list=await api.generations()}catch(e){G.list=[]}
@@ -1566,7 +1599,7 @@ async function useGen(g,btn){
   catch(e){toast(e.message,'bad');btn.disabled=false;btn.textContent='ใช้คลิปนี้โพสต์ →'}
 }
 $('#gGo').onclick=async()=>{const b=$('#gGo');b.disabled=true;
-  try{await genAny({prompt:$('#gPrompt').value.trim(),negative:$('#gNeg').value.trim()||null,model:$('#gModel').value,aspect:G.aspect,duration:G.dur,resolution:G.res,est_usd:ENGINE==='flow'?0:estUsd()});
+  try{const pr=$('#gPrompt').value.trim();await genAny({prompt:pr,negative:$('#gNeg').value.trim()||null,model:$('#gModel').value,aspect:G.aspect,duration:G.dur,resolution:G.res,est_usd:ENGINE==='flow'?0:estUsd(),...(G.meta&&G.metaFor===pr?{meta:G.meta}:{})});
     toast('เริ่มเจนแล้ว รอสักครู่','ok');await renderGen();updGenCount()}catch(e){toast(e.message,'bad');genMeta()}};
 function updGenCount(){const n=G.list.filter(g=>g.status==='running').length;$('#cGen').hidden=!n;$('#cGen').textContent=n}
 async function pollGens(){const run=G.list.filter(g=>g.status==='running');if(!run.length)return;
@@ -1574,6 +1607,120 @@ async function pollGens(){const run=G.list.filter(g=>g.status==='running');if(!r
   const v=(location.hash.slice(1)||'compose').split('?')[0];
   if(changed||v==='generate'){if(v==='generate')await renderGen();else{G.list=await api.generations()}}
   updGenCount();if(AUTO.jobs.some(j=>j.status==='gen'))await autoTick()}
+
+/* ---------- ลายเซ็นช่อง (signature) ---------- */
+const SIG={data:{},loaded:false,on:true};
+const LOOKS=[['','ไม่กำหนด'],['cinematic','ภาพยนตร์'],['3d','การ์ตูน 3D'],['anime','อนิเมะ'],['clay','ดินปั้น'],['phone','ถ่ายมือถือสมจริง']];
+const PERSONAS=['','กวนๆ ทะเล้น','อบอุ่น ใจดี','ตลกหน้าตาย','ตื่นเต้น พลังเยอะ','สุขุม เล่าเรื่องเก่ง'];
+const sigHas=()=>['name','character','look','look_note','persona','speech','catchphrase','prop','avoid'].some(k=>String(SIG.data[k]||'').trim());
+const sigReq=()=>SIG.on&&sigHas()?{...SIG.data,my_styles:undefined}:null;
+async function loadSig(){if(SIG.loaded)return;SIG.loaded=true;try{SIG.data=await api.sigGet()||{}}catch(_){SIG.data={}}renderEngage()}
+function renderSigbars(){loadSig();
+  $$('[data-sigbar]').forEach(el=>{el.innerHTML=sigHas()
+    ?`<span>✦ ลายเซ็นช่อง: <b>${esc(SIG.data.name||SIG.data.character?.slice(0,30)||'ตั้งแล้ว')}</b></span><span class="sp"></span><label><input type="checkbox" data-sigon ${SIG.on?'checked':''}> ใช้กับรอบนี้</label><button type="button" class="btn btn-gh btn-xs" data-sigedit>แก้</button>`
+    :`<span>ยังไม่ได้ตั้ง <b>ลายเซ็นช่อง</b> ตั้งไว้ครั้งเดียว ทุกคลิปจะมีตัวละคร โทนภาพ และน้ำเสียงแบบของคุณ</span><span class="sp"></span><button type="button" class="btn btn-gh btn-xs" data-sigedit>ตั้งเลย</button>`;
+    const on=el.querySelector('[data-sigon]');if(on)on.onchange=()=>{SIG.on=on.checked;renderSigbars()};
+    el.querySelector('[data-sigedit]').onclick=sigEdit})}
+function sigEdit(){const d=SIG.data;const v=k=>esc(d[k]||'');
+  modal(`<h3>ลายเซ็นช่อง</h3><p class="mu" style="font-size:13px;margin:6px 0 10px">AI จะใช้ทุกครั้งที่คิด prompt ทั้งหน้าเจนคลิปและคลิปปักตะกร้า เทรนด์และแนวต่างๆ เป็นแค่แรงบันดาลใจ ผลลัพธ์จะออกมาเป็นแนวของคุณ ใส่เฉพาะช่องที่อยากกำหนด</p>
+    <div class="sigf">
+    <div class="field"><label for="sgName">ชื่อช่อง</label><input class="inp" id="sgName" maxlength="80" value="${v('name')}" placeholder="เช่น ข้าวตังกวนเมือง"></div>
+    <div class="field"><label for="sgLook">โทนภาพ</label><select class="inp" id="sgLook">${LOOKS.map(([k,t])=>`<option value="${k}" ${d.look===k?'selected':''}>${t}</option>`).join('')}</select></div>
+    <div class="field full"><label for="sgChar">ตัวละครประจำช่อง <span class="mu">(บรรยายหน้าตาให้ละเอียด จะได้หน้าเดิมทุกคลิป)</span></label><textarea class="inp" id="sgChar" rows="2" maxlength="600" placeholder="เช่น แมวส้มอ้วน ตากลมโต ใส่ผ้าพันคอสีแดง ชื่อข้าวตัง">${v('character')}</textarea></div>
+    <div class="field full"><label for="sgLookN">รายละเอียดภาพเพิ่ม <span class="mu">(สี แสง มุมกล้องประจำ)</span></label><input class="inp" id="sgLookN" maxlength="300" value="${v('look_note')}" placeholder="เช่น โทนส้มอุ่น แสงเย็นๆ กล้องระดับสายตาแมว"></div>
+    <div class="field"><label for="sgPer">น้ำเสียงการพูด</label><select class="inp" id="sgPer">${PERSONAS.map(t=>`<option value="${t}" ${d.persona===t?'selected':''}>${t||'ไม่กำหนด'}</option>`).join('')}</select></div>
+    <div class="field"><label for="sgCatch">คำติดปาก / ประโยคปิดท้าย</label><input class="inp" id="sgCatch" maxlength="120" value="${v('catchphrase')}" placeholder="เช่น เจ้าทาสว่าไง เม้นมา"></div>
+    <div class="field full"><label for="sgSpeech">สไตล์ภาษา <span class="mu">(คำแทนตัว คำลงท้าย สำเนียง)</span></label><input class="inp" id="sgSpeech" maxlength="300" value="${v('speech')}" placeholder="เช่น แทนตัวว่าข้า เรียกคนดูว่าเจ้าทาส พูดสั้น ห้วน กวน"></div>
+    <div class="field full"><label for="sgProp">ของหรือจุดเด่นที่มีทุกคลิป</label><input class="inp" id="sgProp" maxlength="300" value="${v('prop')}" placeholder="เช่น ผ้าพันคอแดง ถ้วยชาลายครามวางในฉาก"></div>
+    <div class="field full"><label for="sgAvoid">ไม่เอาอะไร</label><input class="inp" id="sgAvoid" maxlength="300" value="${v('avoid')}" placeholder="เช่น คำหยาบ ฉากเลือด เสียงกรีดร้อง"></div>
+    </div>
+    <div class="foot"><button class="btn btn-gh btn-sm" data-x>ยกเลิก</button><button class="btn btn-pri btn-sm" data-ok>บันทึก</button></div>`,(sh,close)=>{
+    sh.querySelector('[data-x]').onclick=close;
+    sh.querySelector('[data-ok]').onclick=async e=>{const b=e.currentTarget;b.disabled=true;
+      const g=id=>sh.querySelector(id).value.trim();
+      const nd={...SIG.data,name:g('#sgName'),look:g('#sgLook'),character:g('#sgChar'),look_note:g('#sgLookN'),persona:g('#sgPer'),catchphrase:g('#sgCatch'),speech:g('#sgSpeech'),prop:g('#sgProp'),avoid:g('#sgAvoid')};
+      try{SIG.data=await api.sigSave(nd);SIG.on=true;close();renderEngage();toast('บันทึกลายเซ็นช่องแล้ว','ok')}catch(err){toast(err.message,'bad');b.disabled=false}}})}
+function mineAdd(){modal(`<h3>สร้างแนวของฉัน</h3><p class="mu" style="font-size:13px;margin:6px 0 10px">แนวที่คุณคิดเอง บันทึกไว้ใช้ซ้ำได้ อธิบายเป็นภาษาไทยได้เลย</p>
+    <div class="field"><label for="mnName">ชื่อแนว</label><input class="inp" id="mnName" maxlength="40" placeholder="เช่น ข้าวตังรีวิวโลก"></div>
+    <div class="field"><label for="mnDesc">คลิปเป็นแบบไหน</label><textarea class="inp" id="mnDesc" rows="3" maxlength="400" placeholder="เช่น ข้าวตังนั่งบนโซฟา บ่นเรื่องที่มนุษย์ทำแปลกๆ แล้วหันมาถามคนดู"></textarea></div>
+    <div class="foot"><button class="btn btn-gh btn-sm" data-x>ยกเลิก</button><button class="btn btn-pri btn-sm" data-ok>บันทึกแนวนี้</button></div>`,(sh,close)=>{
+    sh.querySelector('[data-x]').onclick=close;
+    sh.querySelector('[data-ok]').onclick=async e=>{const n=sh.querySelector('#mnName').value.trim(),dsc=sh.querySelector('#mnDesc').value.trim();
+      if(!n||!dsc)return toast('ใส่ชื่อแนวและคำอธิบายก่อน','bad');
+      const st={id:'m_'+Date.now().toString(36),label:n,desc:dsc.slice(0,80),brief:`Creator's own format (Thai description): ${dsc}`};
+      SIG.data.my_styles=[...(SIG.data.my_styles||[]),st].slice(-12);e.currentTarget.disabled=true;
+      try{await api.sigSave(SIG.data);if(E.styles.size<4)E.styles.add(st.id);close();renderEngage();toast('บันทึกแนวของคุณแล้ว','ok')}catch(err){toast(err.message,'bad');e.currentTarget.disabled=false}}})}
+
+/* ---------- ไอเดียคลิปเรียกยอด (engagement) ---------- */
+const ESTYLES=[
+  {id:'e_wait',label:'รอดูตอนจบ',desc:'เรื่องธรรมดาค่อยๆ ไป แล้วหักมุมฮาใน 2 วิสุดท้าย',brief:'Wait-for-it twist: an ordinary everyday moment builds slowly, then an unexpected funny twist in the last 2 seconds.'},
+  {id:'e_guess',label:'ทายสิว่าอะไร',desc:'ซูมใกล้มากจนเดาไม่ออก แล้วถอยกล้องเฉลย',brief:'Guess-what macro: extreme close-up of a mysterious moving texture, the camera pulls back to reveal a surprising everyday object.'},
+  {id:'e_spot',label:'หาจุดแปลก',desc:'ฉากนิ่งๆ มีจุดเดียวที่ผิด ให้คนดูหาในคอมเมนต์',brief:'Spot the odd one: a calm symmetrical scene where one small detail is wrong and subtly moves; viewers hunt for it.'},
+  {id:'e_loop',label:'คลิปวนไม่รู้จบ',desc:'เฟรมสุดท้ายต่อกับเฟรมแรก คนดูวนซ้ำ',brief:'Perfect loop: the last frame matches the first exactly so the clip loops seamlessly and people rewatch.'},
+  {id:'e_cute',label:'น่ารักใจละลาย',desc:'ลูกสัตว์ทำอะไรเปิ่นๆ น่ารัก',brief:'Cute animal moment: a baby animal does something clumsy and adorable, soft warm light, close and intimate camera.'},
+  {id:'e_satisfy',label:'ฟินตา ASMR',desc:'หั่น กด เท แบบเนียนกริบ เสียงชัด',brief:'Oddly satisfying: slicing, pressing or pouring with crisp ASMR sound and perfectly smooth motion.'},
+  {id:'e_wow',label:'เป็นไปไม่ได้',desc:'ของธรรมดาทำตัวแปลกแบบฟิสิกส์พัง',brief:'Impossible physics: an everyday object behaves in a surreal impossible way, photoreal, everyone around stays calm.'},
+  {id:'e_heal',label:'ฮีลใจ',desc:'ฝนตก โคมไฟอุ่นๆ แมว ชา ประโยคปลอบใจ',brief:'Healing cozy scene: rain on a window, warm lamp, a cat or a cup of tea, slow and calm, a gentle comforting Thai line.'},
+  {id:'e_vs',label:'เลือกข้าง A หรือ B',desc:'โชว์ 2 ตัวเลือก ถามคนดูว่าเลือกอะไร',brief:'This or that: two options shown one after another, a character asks which one viewers would pick.'},
+  {id:'e_pov',label:'POV ที่ทุกคนเคยเจอ',desc:'สถานการณ์ไทยๆ ที่ทุกคนอิน',brief:'Relatable Thai POV: an everyday Thai situation everyone has lived (convenience store queue, motorbike taxi, rainy season), slightly exaggerated.'},
+  {id:'e_ask',label:'คำถามชวนเถียง',desc:'ตัวละครถามเรื่องที่คนชอบเถียงกัน',brief:'Debate question: a fictional character asks a harmless question people love arguing about (food, habits, which is better).'},
+  {id:'e_part1',label:'ภาค 1 ค้างไว้',desc:'เรื่องสั้นหยุดตรงจุดลุ้น ให้กดติดตามภาค 2',brief:'Part 1 cliffhanger: a mini story starts and stops at the most curious moment, inviting viewers to follow for part 2.'},
+  {id:'e_animal',label:'สัตว์พูดได้',desc:'น้องหมาแมวบ่นเจ้าของเป็นภาษาไทย',brief:'Talking pet: a pet speaks Thai with a funny deadpan complaint about its owner, lip-synced, home setting.'},
+  {id:'e_grandma',label:'ยายสายฮา',desc:'ยายแซวชีวิตยุคใหม่แบบคมๆ',brief:'Funny fictional Thai grandma: a sharp witty line about modern life, cheeky expression, Thai home or market.'},
+  {id:'e_mini',label:'โลกจิ๋ว',desc:'คนจิ๋วทำงานบนของใช้ยักษ์',brief:'Miniature world: tiny workers busy on a giant everyday object (a noodle bowl, a phone), tilt-shift look.'},
+  {id:'e_fact',label:'รู้หรือไม่',desc:'การ์ตูนเฉลยเรื่องจริงที่คนไม่รู้',brief:'Did-you-know: a cartoon host reveals a surprising true everyday fact with a visual demonstration; no unverified claims.'}];
+const ECATS=[['hook','ฮุกหยุดนิ้ว',['e_wait','e_guess','e_spot','e_loop']],['feel','อารมณ์ ดูเพลิน',['e_cute','e_satisfy','e_wow','e_heal']],['talk','ชวนคอมเมนต์',['e_vs','e_pov','e_ask','e_part1']],['fun','ตลกและการ์ตูน',['e_animal','e_grandma','e_mini','e_fact']]];
+const E={styles:new Set(['e_wait','e_vs']),voice:'ai',busy:false,ideas:[]};
+const eStyle=id=>ESTYLES.find(x=>x.id===id)||(TREND.engage||[]).find(x=>x.id===id)||(SIG.data.my_styles||[]).find(x=>x.id===id);
+function demoEngage(b){const topic=(b.topic||'').trim();
+  const lines=['ถ้าเป็นคุณ จะทำยังไงต่อ บอกหน่อย','ทายถูกไหม คอมเมนต์มาเลย','คุณเลือกอันไหน พิมพ์มาเลย','ใครเคยเจอแบบนี้บ้าง ยกมือ'];
+  return {ideas:b.styles.map((st,i)=>{const say=b.voice==='ai'?lines[i%lines.length]+(b.signature?.catchphrase?' '+b.signature.catchphrase:''):'';const d=b.duration||8;
+    const pr=[`[FORMAT] Vertical 9:16 video, ${d} seconds, ${st.label} style.`,`[SUBJECT] ${b.signature?.character?'Recurring character: '+b.signature.character+'. ':''}${topic?'A scene about '+topic+'.':'A relatable everyday Thai scene.'}`,`[SETTING] A Thai home or street, no brands.`,
+      `[ACTION + TIMELINE] ${st.brief}`,`[CAMERA] Handheld close-up, shallow depth of field.`,`[LIGHT] Soft natural light, warm mood.`,
+      b.voice==='ai'?`[AUDIO] Dialogue (Thai): "${say}". Fitting sound effects, no music with lyrics.`:`[AUDIO] Sound effects and ambience only. No dialogue, no voiceover, no music with lyrics.`,
+      `[CLEAN] No text, no subtitles, no captions, no logos, no watermark. Keep the lower 25% and right edge of the frame free of important detail.`].join('\n');
+    return {style:st.id,title_th:st.label+(topic?' · '+topic.slice(0,24):''),hook_type:'curiosity',explain_th:'(ตัวอย่างจากโหมดทดลอง) ระบบจริงให้ AI คิดเรื่อง ฉาก และประโยคใหม่ทุกครั้งตามแนวและหัวข้อเพจ',
+      prompt_en:pr,negative_prompt:'text, subtitles, captions, logos, watermark, distorted faces, warped hands, extra fingers, blurry, flicker, still image, slideshow',dialogue_th:say,
+      engage_cta_th:lines[(i+1)%lines.length],caption_th:`${st.label} ${topic?'แบบ'+topic+' ':''}ดูจนจบแล้วบอกหน่อย ${lines[(i+1)%lines.length]}`,hashtags:['fyp','คลิปตลก',topic?topic.replace(/\s+/g,''):'ฮาๆ'],cover_text_th:st.label}})}}
+function renderEngage(){
+  const box=$('#eStyles');if(!box)return;
+  const btn=s=>`<button type="button" class="sty" data-es="${s.id}" aria-pressed="${E.styles.has(s.id)}"><b>${esc(s.label)}</b><span>${esc(s.desc)}</span></button>`;
+  const tr=TREND.engage||[];
+  const mine=SIG.data.my_styles||[];
+  const cats=[['mine','✦ แนวของฉัน',mine.map(x=>x.id)],...(tr.length?[['trend',`🔥 มาแรงสัปดาห์นี้${TREND.week?' · '+TREND.week:''}`,tr.map(x=>x.id)]]:[]),...ECATS];
+  box.innerHTML=cats.map(([k,t,ids])=>`<div class="sty-h">${esc(t)}${k==='mine'?' <button type="button" class="btn btn-gh btn-xs" id="eMineAdd" style="margin-left:8px">+ สร้างแนวเอง</button>':''}</div>`+(k==='trend'?'<p class="hint sty-sum">แนวมาแรงเป็นแค่แรงบันดาลใจ AI จะปรับให้เข้ากับลายเซ็นช่องของคุณ</p>':'')+ids.map(eStyle).filter(Boolean).map(s=>k==='mine'?btn(s).replace('</span></button>',`</span><span class="link" data-mdel="${s.id}" style="font-size:11px">ลบ</span></button>`):btn(s)).join('')).join('');
+  const ma=$('#eMineAdd');if(ma)ma.onclick=mineAdd;
+  $$('#eStyles [data-mdel]').forEach(x=>x.onclick=async ev=>{ev.stopPropagation();const id=x.dataset.mdel;SIG.data.my_styles=(SIG.data.my_styles||[]).filter(y=>y.id!==id);E.styles.delete(id);try{await api.sigSave(SIG.data)}catch(e){toast(e.message,'bad')}renderEngage()});
+  renderSigbars();
+  $$('#eStyles [data-es]').forEach(b=>b.onclick=()=>{const id=b.dataset.es;if(E.styles.has(id))E.styles.delete(id);else{if(E.styles.size>=4)return toast('เลือกได้ถึง 4 แนวต่อครั้ง');E.styles.add(id)}renderEngage()});
+  $('#eCount').textContent=`เลือก ${E.styles.size}/4 แนว`;
+  $('#eGo').disabled=E.busy||!E.styles.size;$('#eGo').textContent=E.busy?'AI กำลังคิด…':`ให้ AI คิด ${E.styles.size} แนว`;
+  loadTrends();renderEIdeas()}
+function eCaption(d){return (d.caption_th||'')+(d.hashtags?.length?'\n\n'+d.hashtags.map(h=>'#'+String(h).replace(/^#/,'')).join(' '):'')}
+function eMeta(d){return {source:'engage',style:d.style,title:d.title_th,caption:d.caption_th,hashtags:d.hashtags||[],engage_cta:d.engage_cta_th||''}}
+function renderEIdeas(){const box=$('#eIdeas');if(!box)return;
+  box.innerHTML=E.ideas.map((d,i)=>`<div class="idea"><div class="hd"><h4>${esc(d.title_th||'')}</h4>${d.hook_type?`<span class="pill mut">${esc(d.hook_type)}</span>`:''}</div>
+    ${d.explain_th?`<p class="hint">${esc(d.explain_th)}</p>`:''}
+    <textarea class="inp" rows="7" data-ep="${i}">${esc(d.prompt_en)}</textarea>
+    ${d.negative_prompt?`<details><summary>สิ่งที่ไม่เอาในคลิป</summary><div class="capx">${esc(d.negative_prompt)}</div></details>`:''}
+    ${d.dialogue_th?`<div class="say">🗣 พูดในคลิป: ${esc(d.dialogue_th)}</div>`:''}
+    ${d.engage_cta_th?`<div class="say">💬 ปักเป็นคอมเมนต์แรก: ${esc(d.engage_cta_th)}</div>`:''}
+    <div class="capx">${esc(eCaption(d))}</div>
+    <div class="ac"><button type="button" class="btn btn-gh btn-xs" data-eu="${i}">ใส่ในช่อง Prompt</button><button type="button" class="btn btn-pri btn-xs" data-eg="${i}">เจนเลย</button><button type="button" class="btn btn-gh btn-xs" data-ec="${i}">คัดลอก prompt</button><button type="button" class="btn btn-gh btn-xs" data-ek="${i}">คัดลอกแคปชั่น</button></div></div>`).join('');
+  const val=i=>box.querySelector(`[data-ep="${i}"]`).value.trim();
+  box.querySelectorAll('[data-eu]').forEach(b=>b.onclick=()=>{const i=+b.dataset.eu,d=E.ideas[i];$('#gPrompt').value=val(i);$('#gNeg').value=d.negative_prompt||'';G.meta=eMeta(d);G.metaFor=val(i);genMeta();$('#gPrompt').scrollIntoView({behavior:'smooth',block:'center'});toast('ใส่ prompt แล้ว ปรับได้ แล้วกด “เจนคลิป”','ok')});
+  box.querySelectorAll('[data-ec]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ec,d=E.ideas[i];copyText(val(i)+(d.negative_prompt?`\n\nAvoid: ${d.negative_prompt}`:''),'คัดลอก prompt แล้ว')});
+  box.querySelectorAll('[data-ek]').forEach(b=>b.onclick=()=>copyText(eCaption(E.ideas[+b.dataset.ek]),'คัดลอกแคปชั่นแล้ว'));
+  box.querySelectorAll('[data-eg]').forEach(b=>b.onclick=async()=>{const i=+b.dataset.eg,d=E.ideas[i];b.disabled=true;
+    const fl=ENGINE==='flow'&&has('flow');const pr=val(i);
+    try{await genAny({prompt:fl&&d.negative_prompt?pr+`\n\nAvoid: ${d.negative_prompt}`:pr,negative:d.negative_prompt||null,model:$('#gModel').value,aspect:G.aspect,duration:G.dur,resolution:G.res,est_usd:fl?0:estUsd(),meta:eMeta(d)});
+      toast('เริ่มเจนแล้ว คลิปจะขึ้นทางขวา','ok');await renderGen();updGenCount()}catch(e){toast(e.message,'bad')}b.disabled=false})}
+$$('#eVoice button').forEach(b=>b.onclick=()=>{E.voice=b.dataset.v;$$('#eVoice button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('#eGo').onclick=async()=>{E.busy=true;renderEngage();
+  try{const styles=[...E.styles].map(eStyle).filter(Boolean).map(s=>({id:s.id,label:s.label,brief:s.brief}));
+    const r=await api.engageIdeas({topic:$('#eTopic').value.trim(),direction:$('#eDir').value.trim(),signature:sigReq(),styles,voice:E.voice,duration:G.dur});
+    E.ideas=r.ideas||[];toast(`ได้ ${E.ideas.length} ไอเดียแล้ว`,'ok')}
+  catch(e){toast(e.message,'bad')}E.busy=false;renderEngage()};
 
 /* =====================================================================
    CART (คลิปปักตะกร้า)
@@ -1646,11 +1793,12 @@ STYLES.push(
   {id:'twist',label:'หักมุมสยองเบาๆ',desc:'บรรยากาศน่ากลัวในห้องมืด หักมุมว่าเป็นสินค้า',brief:'Light horror twist: a dark room, something creeps toward the camera, the twist reveals it is just the product doing its job, playful relief.'}
 );
 const CATS=[['hook','ฮุกยอดนิยม',['reveal','beforeafter','curiosity','priceshock','asmr','problem']],['product','โชว์สินค้า',['luxury','demo','unbox','compare','satisfy','cooking','explode']],['people','คนและสัตว์',['review','live','pov','grandma','street','pet','kdrama']],['cartoon','การ์ตูนและแอนิเมชัน',['mascot','body','ingredient','anime','clay']],['viral','แนวไวรัล',['giant','tiny','transition','twist']],['template','เทมเพลตของคุณ',['ledge']]];
-const TREND={styles:[],week:'',summary:'',source:'',loaded:false};
+const TREND={styles:[],engage:[],week:'',summary:'',source:'',loaded:false};
 async function loadTrends(force){if(TREND.loaded&&!force)return;TREND.loaded=true;let t=null;try{t=await api.trends()}catch(_){}
   for(const x of TREND.styles){const i=STYLES.findIndex(y=>y.id===x.id);if(i>=0)STYLES.splice(i,1)}
   TREND.styles=(t?.styles||[]).map(x=>({id:x.id,label:x.label,desc:x.desc||x.why_th||'',brief:x.brief,why:x.why_th||'',trend:true}));TREND.week=t?.week||'';TREND.summary=t?.summary_th||'';TREND.source=t?.source||'';
-  STYLES.push(...TREND.styles);renderCart()}
+  TREND.engage=(t?.engage_styles||[]).map(x=>({id:x.id,label:x.label,desc:x.desc||x.why_th||'',brief:x.brief,trend:true}));
+  STYLES.push(...TREND.styles);renderCart();renderEngage()}
 const styleReq=id=>{const s=STYLES.find(x=>x.id===id);return {id,label:s.label,brief:s.brief,...(s.tpl?{template_image:s.tpl.image,template_video:s.tpl.video}:{})}};
 const twoStep=d=>!!(d&&d.image_prompt_en);
 const flowText=d=>twoStep(d)?`Make this in 2 steps.\n\nStep 1: create a vertical 9:16 photo with Nano Banana. The attached product photo is <<<image_1>>>.\n${d.image_prompt_en}\n\nStep 2: animate that photo into an ${C.dur}-second vertical 9:16 video with sound:\n${d.prompt_en}`+(d.negative_prompt?`\n\nAvoid: ${d.negative_prompt}`:''):d.prompt_en+(d.negative_prompt?`\n\nAvoid: ${d.negative_prompt}`:'');
@@ -1707,7 +1855,7 @@ function renderCart(){
   $('#cImgs').innerHTML=C.imgs.map((m,i)=>`<div class="pi2"><img src="${m.url}" alt=""><button type="button" data-rm="${i}" aria-label="ลบรูป">×</button></div>`).join('')+(C.imgs.length<3?'<label for="cImgIn" title="เพิ่มรูปสินค้า">+</label>':'');
   $$('#cImgs [data-rm]').forEach(b=>b.onclick=()=>{C.imgs.splice(+b.dataset.rm,1);renderCart()});
   $('#cGo').disabled=C.busy||!C.styles.size;if(typeof renderAuto==='function')try{renderAuto()}catch(_){}$('#cGo').textContent=C.busy?'กำลังอ่านสินค้า…':`เขียน prompt ${C.styles.size} แนว`;
-  aiLabel();renderIdeas();
+  aiLabel();renderIdeas();renderSigbars();
 }
 $('#cImgIn').onchange=e=>{for(const f of [...e.target.files].slice(0,3-C.imgs.length))C.imgs.push({file:f,url:URL.createObjectURL(f),path:null});e.target.value='';renderCart()};
 $$('#cVoice button').forEach(b=>b.onclick=()=>{C.voice=b.dataset.v;$$('#cVoice button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
@@ -1718,7 +1866,7 @@ $('#cGo').onclick=async()=>{
   if(url&&!/^https?:\/\//i.test(url))return toast('ลิงก์ต้องขึ้นต้นด้วย https://','bad');
   C.busy=true;renderCart();
   try{for(const m of C.imgs)if(!m.path)m.path=await api.uploadProductImage(m.file);
-    C.result=await api.cartAnalyze({url:url||null,notes,image_paths:C.imgs.map(m=>m.path),voice:C.voice,duration:C.dur,
+    C.result=await api.cartAnalyze({url:url||null,notes,image_paths:C.imgs.map(m=>m.path),voice:C.voice,duration:C.dur,signature:sigReq(),direction:$('#cDir').value.trim(),
       styles:[...C.styles].map(styleReq)});
     toast(`เขียน prompt ได้ ${C.result.ideas.length} แนว`,'ok')}
   catch(e){toast(e.message,'bad')}
@@ -1822,7 +1970,7 @@ $('#aGo').onclick=async()=>{
   AUTO.busy=true;renderAuto();
   try{for(const m of C.imgs)if(!m.path)m.path=await api.uploadProductImage(m.file);
     const styles=[...C.styles].slice(0,n).map(styleReq);
-    const r=await api.cartAnalyze({url:url||null,notes,image_paths:C.imgs.map(m=>m.path),voice:C.voice,duration:C.dur,styles});
+    const r=await api.cartAnalyze({url:url||null,notes,image_paths:C.imgs.map(m=>m.path),voice:C.voice,duration:C.dur,styles,signature:sigReq(),direction:$('#cDir').value.trim()});
     C.result=r;renderIdeas();
     const models=G.models||await api.genModels();G.models=models;const model=(models[0]||{}).id||'veo-3.1-fast-generate-preview';
     let k=0;for(const d of r.ideas.slice(0,n)){
