@@ -13,3 +13,6 @@ verify_jwt = false
 
 [functions.engage]
 verify_jwt = false
+
+[functions.stats]
+verify_jwt = false

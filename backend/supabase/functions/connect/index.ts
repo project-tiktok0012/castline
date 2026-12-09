@@ -11,8 +11,9 @@ const PROVIDERS: Provider[] = ["meta", "tiktok", "google"];
 const META_SCOPES = [
   "pages_show_list", "pages_read_engagement", "pages_manage_posts",
   "instagram_basic", "instagram_content_publish", "business_management",
+  "read_insights", "instagram_manage_insights", // หน้าสถิติ: ยอดวิว/รีช
 ].join(",");
-const TIKTOK_SCOPES = "user.info.basic,video.publish,video.upload";
+const TIKTOK_SCOPES = "user.info.basic,user.info.stats,video.list,video.publish,video.upload"; // stats + list ใช้กับหน้าสถิติ
 const GOOGLE_SCOPES = [
   "https://www.googleapis.com/auth/youtube.upload",
   "https://www.googleapis.com/auth/youtube.readonly",

@@ -296,6 +296,25 @@ code{font-family:var(--f-mono);font-size:12px;background:var(--s3);border:1px so
 /* generate */
 .gen{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:22px;align-items:start}
 .gen>.card{position:sticky;top:24px}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:14px}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--s1)}
+.kpi small{display:block;font-size:12px;color:var(--mu)}
+.kpi b{display:block;font-family:var(--f-serif);font-weight:400;font-size:30px;line-height:1.15;margin-top:4px;color:var(--tx)}
+.kpi i{font-style:normal;font-size:12px;color:var(--mu)}.kpi i.up{color:var(--ok)}.kpi i.dn{color:var(--bad)}
+.st-wrap{overflow-x:auto;margin:0 -4px}
+.st-tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:720px}
+.st-tbl th{font-weight:500;font-size:11.5px;color:var(--mu);text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:default}
+.st-tbl th.l,.st-tbl td.l{text-align:left}
+.st-tbl th[data-sort]{cursor:pointer}.st-tbl th[data-sort]:hover,.st-tbl th.on{color:var(--tx)}
+.st-tbl td{padding:10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;color:var(--tx2);vertical-align:middle}
+.st-tbl tr:last-child td{border-bottom:0}
+.st-tbl td b{color:var(--tx);font-weight:500}
+.st-who{display:flex;align-items:center;gap:10px;min-width:0}.st-who>div{min-width:0}.st-who small{display:block;color:var(--mu);font-size:11.5px}
+.st-cap{max-width:320px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;color:var(--tx);line-height:1.45}
+.st-err{font-size:11.5px;color:var(--warn);text-align:left;max-width:240px}
+.spark{display:block}.spark path{fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.spark circle{fill:var(--acc)}
+.st-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:auto}
 .sigbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.8px;color:var(--tx2);border:1px dashed var(--line2);border-radius:12px;padding:9px 11px;margin:0 0 12px}
 .sigbar b{font-weight:500;color:var(--tx)}.sigbar .sp{flex:1}
 .sigbar label{display:flex;align-items:center;gap:6px;cursor:pointer}
@@ -426,6 +445,7 @@ a.btn{text-decoration:none}
     <symbol id="i-yt" viewBox="0 0 24 24"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3L10 15z"/></symbol>
     <symbol id="i-compose" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></symbol>
     <symbol id="i-queue" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-stats" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></symbol>
     <symbol id="i-history" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4M12 8v4.5l3 2" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-accounts" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M15.5 6.2a3 3 0 0 1 0 5.6M18 14.8c1.3.7 2.1 2 2.5 4.2" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></symbol>
     <symbol id="i-setup" viewBox="0 0 24 24"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M19.4 13.5l1.6 1.2-2 3.4-1.9-.7a7 7 0 0 1-2 1.2L14.8 21h-4l-.3-2.4a7 7 0 0 1-2-1.2l-1.9.7-2-3.4 1.6-1.2a7 7 0 0 1 0-2.4L4.6 9.9l2-3.4 1.9.7a7 7 0 0 1 2-1.2L10.8 3h4l.3 2.4a7 7 0 0 1 2 1.2l1.9-.7 2 3.4-1.6 1.2a7 7 0 0 1 0 2.4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
@@ -487,6 +507,7 @@ a.btn{text-decoration:none}
       <a href="#generate" data-view="generate"><svg><use href="#i-spark"/></svg>เจนคลิป<span class="count" id="cGen" hidden></span></a>
       <a href="#cart" data-view="cart"><svg><use href="#i-cart"/></svg>คลิปปักตะกร้า</a>
       <a href="#queue" data-view="queue"><svg><use href="#i-queue"/></svg>คิวตั้งเวลา<span class="count" id="cQueue" hidden></span></a>
+      <a href="#stats" data-view="stats"><svg><use href="#i-stats"/></svg>สถิติเอนเกจ</a>
       <a href="#history" data-view="history"><svg><use href="#i-history"/></svg>ประวัติ<span class="count" id="cRun" hidden></span></a>
       <a href="#accounts" data-view="accounts"><svg><use href="#i-accounts"/></svg>ช่องที่เชื่อม<span class="count" id="cAcc" hidden></span></a>
       <a href="#setup" data-view="setup"><svg><use href="#i-setup"/></svg>ตั้งค่าระบบ</a>
@@ -661,6 +682,15 @@ a.btn{text-decoration:none}
     </section>
 
     <!-- HISTORY -->
+    <section data-page="stats" hidden>
+      <div class="ph"><div><div class="kicker">Insights</div><h1>สถิติ<em>เอนเกจ</em></h1><p>ผู้ติดตามของแต่ละช่อง และยอดวิว ไลก์ คอมเมนต์ แชร์ ของคลิปที่ลงผ่าน Castline ระบบอัปเดตเองทุกวัน 06:00</p></div>
+        <div class="st-tools"><div class="seg" id="stRange"><button type="button" data-v="7" aria-pressed="false">7 วัน</button><button type="button" data-v="30" aria-pressed="true">30 วัน</button><button type="button" data-v="60" aria-pressed="false">60 วัน</button></div><button class="btn btn-pri btn-sm" id="stRefresh" type="button">อัปเดตยอดตอนนี้</button></div></div>
+      <div class="kpis" id="stKpi"></div>
+      <div class="card"><div class="card-h"><h3>แต่ละช่อง</h3><div class="r"><span class="hint" id="stAt"></span></div></div><div class="st-wrap"><table class="st-tbl" id="stAcc"></table></div></div>
+      <div class="card"><div class="card-h"><h3>คลิปที่ลง</h3><div class="r"><div class="seg" id="stPf"></div></div></div><div class="st-wrap"><table class="st-tbl" id="stClips"></table></div>
+        <p class="hint" style="margin-top:12px">ยอดจากแพลตฟอร์มอาจช้า 1-2 วัน (TikTok 24-48 ชม.) · อัตราเอนเกจ = (ไลก์ + คอมเมนต์ + แชร์) ÷ วิว · ช่องที่เชื่อมก่อนมีหน้านี้ ต้องกด “เชื่อมใหม่” ในหน้าช่องที่เชื่อม 1 ครั้ง เพื่อให้สิทธิ์อ่านยอด</p></div>
+    </section>
+
     <section data-page="history" hidden>
       <div class="ph"><div><div class="kicker">History</div><h1>ประวัติ<em>การโพสต์</em></h1><p>สถานะแยกทุกช่อง กดดูโพสต์จริงหรือสั่งลองใหม่เฉพาะช่องที่พลาดได้</p></div>
         <div class="seg" id="hFilter">
@@ -709,6 +739,7 @@ a.btn{text-decoration:none}
           <li><b>แนวคลิป</b> จัดเป็นหมวด: ฮุกยอดนิยม, โชว์สินค้า, คนและสัตว์, การ์ตูน, แนวไวรัล, เทมเพลตของคุณ และ <b>🔥 มาแรงสัปดาห์นี้</b> ที่ระบบดึงแฮชแท็กมาแรงและคลิปยอดวิวสูงในไทยผ่าน Apify (ประมาณ 4 บาทต่อสัปดาห์) แล้วให้ AI ของคุณ (fableai) คิดแนวใหม่ให้ทุกวันจันทร์ 08:00 เจ้าของระบบกด “อัปเดตเทรนด์ตอนนี้” ได้</li>
           <li><b>ลายเซ็นช่อง</b> (ปุ่ม “ตั้งเลย / แก้” ในหน้าเจนคลิปและคลิปปักตะกร้า): ตั้งตัวละครประจำ โทนภาพ น้ำเสียง คำติดปาก ของประจำฉาก ไว้ครั้งเดียว AI จะปรับทุกไอเดียให้เป็นแนวของคุณ เทรนด์เป็นแค่แรงบันดาลใจ ไม่ก็อปของใคร ช่อง “อยากให้รอบนี้ออกมาแนวไหน” ใช้สั่งเพิ่มเป็นรอบๆ</li>
           <li><b>ไอเดียคลิปเรียกยอด</b> (หน้าเจนคลิป): ไม่ต้องมีสินค้า เลือกแนว 16 แบบ + มาแรงสัปดาห์นี้ + “แนวของฉัน” ที่สร้างเองได้ AI เขียน prompt บทพูด คำถามปักคอมเมนต์แรก และแคปชั่น แล้วกด “ใส่ในช่อง Prompt” หรือ “เจนเลย”</li>
+          <li><b>สถิติเอนเกจ</b> (เมนูซ้าย): ผู้ติดตามแต่ละช่อง ยอดเพิ่ม 7 วัน และยอดวิว ไลก์ เม้น แชร์ ของทุกคลิปที่ลงผ่าน Castline เรียงตามยอดได้ ระบบดึงเองทุกวัน 06:00 หรือกด “อัปเดตยอดตอนนี้” ช่องที่เชื่อมไว้ก่อน ต้องกดเชื่อมใหม่ 1 ครั้งเพื่อให้สิทธิ์อ่านยอด</li>
           <li>ใช้คลิป AI เป็นช็อตฮุกและโชว์สินค้า แล้วถ่ายมือหรือหน้าคนจริงตอนสาธิตและชวนกดตะกร้า ข้อความบนจอใส่ทีหลัง เว้นขอบล่าง 25% และขอบขวา</li>
           <li><b>คัดลอก + เปิด Flow</b>: คัดลอก prompt แล้วเปิด Google Flow ให้ วางแล้วเจนใน Flow (ใช้เครดิต Flow ของคุณ) ดาวน์โหลดคลิปมาอัปในหน้า สร้างโพสต์</li>
           <li><b>เจนด้วย Veo ที่นี่</b>: เจนในเว็บนี้เลย เสร็จแล้วไปที่หน้า <a class="link" href="#generate">เจนคลิป</a> กด “ใช้คลิปนี้โพสต์” ระบบใส่แคปชั่นและตั้ง TikTok เป็นร่างให้</li>
@@ -777,7 +808,7 @@ a.btn{text-decoration:none}
    ใส่ 2 ค่าจาก Supabase > Project Settings > API เพื่อเปิดระบบจริง
    ถ้าเว้นว่าง หน้าเว็บจะทำงานใน "โหมดทดลอง" (ข้อมูลอยู่ในเบราว์เซอร์นี้ ไม่โพสต์จริง) */
 /* เปลี่ยนเลขนี้ทุกครั้งที่อัปเดตเว็บ: ปี.เดือน.วัน-ครั้งที่ */
-const APP_VERSION = "2026.12.08-10";
+const APP_VERSION = "2026.12.09-1";
 const CONFIG = {
   supabaseUrl: "https://znyrukwmmpebzbhgmahj.supabase.co",
   supabaseAnonKey: "sb_publishable_Eg6SeDXQlUO5NV8U2TZdYg_bIQgt6i1",
@@ -924,6 +955,8 @@ function SupaAPI(){
     async genStart(o){await ready;const{data,error}=await sb.functions.invoke('generate',{body:{action:'start',...o}});if(data?.error)fail(data);if(error)fail(await error.context?.json?.().catch(()=>null)||error);return data},
     async genCheck(id){await ready;const{data}=await sb.functions.invoke('generate',{body:{action:'check',id}});return data},
     async ayr(action,o={}){await ready;const{data,error}=await sb.functions.invoke('ayrshare',{body:{action,...o}});if(data?.error)fail(data);if(error)fail(await error.context?.json?.().catch(()=>null)||error);return data},
+    async stats(){await ready;const since=new Date(Date.now()-70*864e5).toISOString().slice(0,10);const[a,t]=await Promise.all([sb.from('account_stats').select('*').gte('day',since).order('day'),sb.from('target_stats').select('*')]);if(a.error)fail(a.error);return {accounts:a.data||[],targets:t.data||[]}},
+    async statsRefresh(){await ready;const{data,error}=await sb.functions.invoke('stats',{body:{action:'refresh'}});if(data?.error)fail(data);if(error)fail(await error.context?.json?.().catch(()=>null)||error);return data},
     async sigGet(){await ready;const{data}=await sb.from('channel_signature').select('data').maybeSingle();return data?.data||{}},
     async sigSave(d){await ready;const{data:u}=await sb.auth.getUser();const{error}=await sb.from('channel_signature').upsert({user_id:u.user.id,data:d,updated_at:new Date().toISOString()});if(error)throw new Error(error.message);return d},
     async engageIdeas(b){await ready;const{data,error}=await sb.functions.invoke('engage',{body:{action:'ideas',...b}});if(data?.error)fail(data);if(error)fail(await error.context?.json?.().catch(()=>null)||error);return data},
@@ -1071,6 +1104,8 @@ function DemoAPI(){
     async trendsRefresh(){await new Promise(r=>setTimeout(r,1200));return this.trends()},
     async engageIdeas(b){await new Promise(r=>setTimeout(r,1200));return demoEngage(b)},
     async sigGet(){return store.get('castline_sig',{})},
+    async stats(){return demoStats(cur(db()))},
+    async statsRefresh(){await new Promise(r=>setTimeout(r,1300));const d=db();const u=cur(d);u.statsBump=(u.statsBump||0)+1;save(d);return {results:[]}},
     async sigSave(d){store.set('castline_sig',d);return d},
     async genStart(o){const d=db();const u=cur(d);u.gens=u.gens||[];
       if(u.gens.filter(g=>g.status==='running').length>=3)throw new Error('มีคลิปกำลังเจนอยู่ 3 คลิปแล้ว รอให้เสร็จก่อน');
@@ -1184,14 +1219,14 @@ async function enter(){
 
 /* ---------- router ---------- */
 function handleHash(){
-  const raw=location.hash.slice(1)||'compose';const [view,qs]=raw.split('?');const v0=['compose','generate','cart','queue','history','accounts','setup','guide','members'].includes(view)?view:'compose';
+  const raw=location.hash.slice(1)||'compose';const [view,qs]=raw.split('?');const v0=['compose','generate','cart','queue','history','stats','accounts','setup','guide','members'].includes(view)?view:'compose';
   let v=v0;if(PAGE_FEAT[v]&&!has(PAGE_FEAT[v])){$('#lockMsg').textContent=`บัญชีนี้ยังใช้หน้า “${FEAT_INFO[PAGE_FEAT[v]][0]}” ไม่ได้ ติดต่อเจ้าของระบบเพื่อปลดล็อก`;v='locked'}
   if(v==='members'&&!ME?.is_admin)v='compose';
   $$('[data-page]').forEach(s=>s.hidden=s.dataset.page!==v);
   $$('.nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.view===v)||a.dataset.view===v&&a.setAttribute('aria-current','page'));
   $$('.nav a').forEach(a=>a.dataset.view===v0?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(qs){const q=new URLSearchParams(qs);if(q.get('connected')){toast(`เชื่อมสำเร็จ ${q.get('connected')} ช่อง`,'ok');refreshAccounts()}if(q.get('error'))toast('เชื่อมไม่สำเร็จ: '+q.get('error'),'bad');history.replaceState(null,'','#'+v)}
-  if(v==='compose'&&ME)renderCompose();if(v==='generate')renderGen();if(v==='cart'){renderCart();renderAuto()}if(v==='queue')renderQueue();if(v==='history')renderHistory();if(v==='accounts')renderAccounts();if(v==='setup'){renderSetup();renderAi()}if(v==='members')renderMembers();if(v==='cart'||v==='generate'){drawEngine();if(has('flow'))flowPing()}
+  if(v==='compose'&&ME)renderCompose();if(v==='generate')renderGen();if(v==='cart'){renderCart();renderAuto()}if(v==='queue')renderQueue();if(v==='history')renderHistory();if(v==='stats')renderStats();if(v==='accounts')renderAccounts();if(v==='setup'){renderSetup();renderAi()}if(v==='members')renderMembers();if(v==='cart'||v==='generate'){drawEngine();if(has('flow'))flowPing()}
   window.scrollTo({top:0});
 }
 addEventListener('hashchange',handleHash);
@@ -1471,6 +1506,75 @@ async function renderHistory(){
   box.innerHTML=list.length?(await Promise.all(list.map(p=>postCard(p,'history')))).join(''):`<div class="empty-st"><h3>ยังไม่มีรายการ</h3><p>โพสต์ที่ส่งแล้วจะแสดงสถานะแยกทุกช่องที่นี่</p></div>`;
   bindPostActions(box);
 }
+
+/* =====================================================================
+   STATS (สถิติเอนเกจ)
+   ===================================================================== */
+const ST={range:30,pf:'all',sort:'views',data:null,busy:false};
+function hashN(str){let h=2166136261;for(const c of String(str))h=Math.imul(h^c.charCodeAt(0),16777619);return (h>>>0)/4294967295}
+function demoStats(u){const accs=u.accounts||[],bump=u.statsBump||0,out={accounts:[],targets:[]};
+  const base={facebook:5200,instagram:3100,tiktok:12800,youtube:1900};
+  for(const a of accs){const f0=Math.round((base[a.platform]||2000)*(0.6+hashN(a.id)*0.9));
+    for(let i=40;i>=0;i--){const day=new Date(Date.now()-i*864e5).toISOString().slice(0,10);const g=Math.round(f0*(1+(40-i)*0.004+hashN(a.id+i)*0.006))+bump*7;
+      out.accounts.push({account_id:a.id,day,followers:g,error:null,updated_at:new Date().toISOString()})}}
+  for(const p of u.posts||[])for(const t of p.targets||[])if(t.status==='published'){const r=hashN(t.id);const v=Math.round(400+r*r*48000)+bump*35;
+    out.targets.push({target_id:t.id,account_id:t.account_id,views:v,likes:Math.round(v*(0.03+r*0.07)),comments:Math.round(v*(0.002+r*0.01)),shares:Math.round(v*(0.001+r*0.012)),updated_at:new Date().toISOString()})}
+  return out}
+const nf=v=>v==null?'—':v>=1e6?(v/1e6).toFixed(1).replace(/\.0$/,'')+'M':v>=1e4?(v/1e3).toFixed(1).replace(/\.0$/,'')+'K':Number(v).toLocaleString('th-TH');
+const er=(m)=>m.views>0?((Number(m.likes||0)+Number(m.comments||0)+Number(m.shares||0))/m.views):null;
+const pct=v=>v==null?'—':(v*100).toFixed(v<0.1?1:0)+'%';
+function spark(vals,label){const pts=vals.filter(x=>x.v!=null);if(pts.length<2)return '<span class="hint">—</span>';
+  const W=110,H=30,mn=Math.min(...pts.map(x=>x.v)),mx=Math.max(...pts.map(x=>x.v)),sp=mx-mn||1;
+  const xy=pts.map((p,i)=>[2+i*(W-4)/(pts.length-1),H-3-(p.v-mn)/sp*(H-6)]);const last=xy[xy.length-1];
+  return `<svg class="spark" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}"><title>${esc(label)}</title><path d="M${xy.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' L')}"/><circle cx="${last[0]}" cy="${last[1]}" r="3"/></svg>`}
+async function renderStats(force){
+  if(!ST.data||force){try{ST.data=await api.stats()}catch(e){ST.data={accounts:[],targets:[]};toast(e.message,'bad')}}
+  const D=ST.data,since=Date.now()-ST.range*864e5,tmap=new Map(D.targets.map(x=>[x.target_id,x]));
+  // คลิปที่ลงในช่วงที่เลือก
+  const clips=[];for(const p of POSTS)for(const t of p.targets||[]){if(t.status!=='published')continue;const at=new Date(t.published_at||p.created_at).getTime();if(at<since)continue;
+    const a=ACCS.find(x=>x.id===t.account_id);if(!a)continue;clips.push({p,t,a,at,m:tmap.get(t.id)||null})}
+  const sum=k=>clips.reduce((s,c)=>s+(Number(c.m?.[k])||0),0);
+  const byAcc=new Map();for(const r of D.accounts){if(!byAcc.has(r.account_id))byAcc.set(r.account_id,[]);byAcc.get(r.account_id).push(r)}
+  const latest=id=>{const l=(byAcc.get(id)||[]).filter(r=>r.followers!=null);return l[l.length-1]||null};
+  const ago=(id,days)=>{const cut=new Date(Date.now()-days*864e5).toISOString().slice(0,10);const l=(byAcc.get(id)||[]).filter(r=>r.followers!=null&&r.day<=cut);return l[l.length-1]||null};
+  const fNow=ACCS.reduce((s,a)=>s+(Number(latest(a.id)?.followers)||0),0);
+  const fThen=ACCS.reduce((s,a)=>s+(Number((ago(a.id,ST.range)||(byAcc.get(a.id)||[]).find(r=>r.followers!=null))?.followers)||Number(latest(a.id)?.followers)||0),0);
+  const df=fNow-fThen,views=sum('views'),tot={views,likes:sum('likes'),comments:sum('comments'),shares:sum('shares')};
+  const k=(lbl,val,sub,cls='')=>`<div class="kpi"><small>${lbl}</small><b>${val}</b><i class="${cls}">${sub}</i></div>`;
+  $('#stKpi').innerHTML=k('ผู้ติดตามรวม',nf(fNow),df?`${df>0?'+':''}${nf(df)} ใน ${ST.range} วัน`:`${ST.range} วัน ไม่เปลี่ยน`,df>0?'up':df<0?'dn':'')
+    +k('ยอดวิวคลิป',nf(views),`${clips.length} คลิปใน ${ST.range} วัน`)+k('ไลก์',nf(tot.likes),'')+k('คอมเมนต์',nf(tot.comments),'')+k('แชร์',nf(tot.shares),'')
+    +k('อัตราเอนเกจ',pct(er(tot)),'(ไลก์+เม้น+แชร์) ÷ วิว');
+  // ตารางช่อง
+  const accRows=ACCS.filter(a=>ST.pf==='all'||a.platform===ST.pf).map(a=>{const L=latest(a.id),T=ago(a.id,7);const cl=clips.filter(c=>c.a.id===a.id);
+    const m={views:cl.reduce((s,c)=>s+(Number(c.m?.views)||0),0),likes:cl.reduce((s,c)=>s+(Number(c.m?.likes)||0),0),comments:cl.reduce((s,c)=>s+(Number(c.m?.comments)||0),0),shares:cl.reduce((s,c)=>s+(Number(c.m?.shares)||0),0)};
+    const errRow=(byAcc.get(a.id)||[]).slice(-1)[0];const d7=L&&T?L.followers-T.followers:null;
+    const hist=(byAcc.get(a.id)||[]).filter(r=>r.day>=new Date(since).toISOString().slice(0,10)).map(r=>({v:r.followers==null?null:Number(r.followers)}));
+    return `<tr><td class="l"><div class="st-who">${picon(a.platform)}${avatar(a)}<div><b>${esc(a.name)}</b><small>${esc(a.handle||P[a.platform].name)}${a.meta?.via==='ayrshare'?' · Ayrshare':''}</small></div></div></td>
+      <td><b>${nf(L?.followers)}</b></td><td>${d7==null?'—':`<span style="color:${d7>0?'var(--ok)':d7<0?'var(--bad)':'inherit'}">${d7>0?'+':''}${nf(d7)}</span>`}</td>
+      <td>${spark(hist,`ผู้ติดตาม ${a.name} ${ST.range} วัน: ${nf(hist[0]?.v)} → ${nf(hist[hist.length-1]?.v)}`)}</td>
+      <td>${cl.length}</td><td>${nf(m.views)}</td><td>${nf(m.likes)}</td><td>${nf(m.comments)}</td><td>${nf(m.shares)}</td><td><b>${pct(er(m))}</b></td>
+      <td class="l">${errRow?.error?`<div class="st-err" title="${esc(errRow.error)}">${esc(errRow.error.slice(0,90))}</div>`:''}</td></tr>`}).join('');
+  $('#stAcc').innerHTML=`<thead><tr><th class="l">ช่อง</th><th>ผู้ติดตาม</th><th>+7 วัน</th><th>แนวโน้ม</th><th>คลิป</th><th>วิว</th><th>ไลก์</th><th>เม้น</th><th>แชร์</th><th>เอนเกจ</th><th class="l"></th></tr></thead><tbody>${accRows||`<tr><td class="l" colspan="11"><span class="hint">ยังไม่มีช่องที่เชื่อม</span></td></tr>`}</tbody>`;
+  // ตารางคลิป
+  const pfs=['all',...ORDER.filter(p=>ACCS.some(a=>a.platform===p))];
+  $('#stPf').innerHTML=pfs.map(p=>`<button type="button" data-pf="${p}" aria-pressed="${ST.pf===p}">${p==='all'?'ทุกช่อง':P[p].name}</button>`).join('');
+  $$('#stPf [data-pf]').forEach(b=>b.onclick=()=>{ST.pf=b.dataset.pf;renderStats()});
+  const val=c=>ST.sort==='er'?(c.m?er(c.m):null):ST.sort==='date'?c.at:(c.m?.[ST.sort]!=null?Number(c.m[ST.sort]):null);
+  const list=clips.filter(c=>ST.pf==='all'||c.a.platform===ST.pf).sort((x,y)=>(val(y)??-1)-(val(x)??-1));
+  const th=(k,t)=>`<th data-sort="${k}" class="${ST.sort===k?'on':''}" aria-sort="${ST.sort===k?'descending':'none'}">${t}${ST.sort===k?' ↓':''}</th>`;
+  $('#stClips').innerHTML=`<thead><tr><th class="l">คลิป</th><th class="l">ช่อง</th>${th('date','วันที่ลง')}${th('views','วิว')}${th('likes','ไลก์')}${th('comments','เม้น')}${th('shares','แชร์')}${th('er','เอนเกจ')}<th></th></tr></thead><tbody>${list.map(c=>`<tr>
+      <td class="l"><div class="st-cap">${esc((c.p.caption||'(ไม่มีแคปชั่น)').split('\n')[0])}</div></td>
+      <td class="l"><div class="st-who">${picon(c.a.platform)}<div><b>${esc(c.a.name)}</b></div></div></td>
+      <td>${fmtT(c.at)}</td>${c.m?`<td><b>${nf(c.m.views)}</b></td><td>${nf(c.m.likes)}</td><td>${nf(c.m.comments)}</td><td>${nf(c.m.shares)}</td><td><b>${pct(er(c.m))}</b></td>`:`<td colspan="5"><span class="hint">ยังไม่มียอด กด “อัปเดตยอดตอนนี้”</span></td>`}
+      <td>${c.t.remote_url?`<a class="link" href="${esc(c.t.remote_url)}" target="_blank" rel="noopener">ดูคลิป</a>`:''}</td></tr>`).join('')||`<tr><td class="l" colspan="9"><span class="hint">ยังไม่มีคลิปที่ลงใน ${ST.range} วันนี้</span></td></tr>`}</tbody>`;
+  $$('#stClips [data-sort]').forEach(h=>h.onclick=()=>{ST.sort=h.dataset.sort;renderStats()});
+  const at=D.accounts.reduce((m,r)=>r.updated_at>m?r.updated_at:m,'');$('#stAt').textContent=at?'อัปเดตล่าสุด '+fmtT(at):'ยังไม่เคยดึงยอด';
+  $('#stRefresh').disabled=ST.busy;$('#stRefresh').textContent=ST.busy?'กำลังดึงยอด…':'อัปเดตยอดตอนนี้';
+}
+$$('#stRange button').forEach(b=>b.onclick=()=>{ST.range=+b.dataset.v;$$('#stRange button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderStats()});
+$('#stRefresh').onclick=async()=>{ST.busy=true;renderStats();
+  try{const r=await api.statsRefresh();const bad=(r?.results||[]).filter(x=>!x.ok);toast(bad.length?`ดึงยอดแล้ว มี ${bad.length} ช่องที่ดึงไม่ได้ ดูหมายเหตุในตาราง`:'อัปเดตยอดแล้ว',bad.length?'bad':'ok')}
+  catch(e){toast(e.message,'bad')}ST.busy=false;await renderStats(true)};
 
 /* =====================================================================
    ACCOUNTS

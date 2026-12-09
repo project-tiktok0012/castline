@@ -390,3 +390,44 @@ alter table public.channel_signature enable row level security;
 drop policy if exists "own signature" on public.channel_signature;
 create policy "own signature" on public.channel_signature for all to authenticated
   using (user_id = auth.uid()) with check (user_id = auth.uid());
+
+-- ===================== สถิติเอนเกจ (ฟังก์ชัน stats เขียน ผู้ใช้อ่านได้เฉพาะของตัวเอง) =====================
+create table if not exists public.account_stats (
+  account_id     uuid not null references public.social_accounts(id) on delete cascade,
+  user_id        uuid not null references public.profiles(id) on delete cascade,
+  day            date not null,
+  followers      bigint,
+  total_views    bigint,
+  total_likes    bigint,
+  videos         bigint,
+  posts_tracked  int,
+  posts_views    bigint,
+  posts_likes    bigint,
+  posts_comments bigint,
+  posts_shares   bigint,
+  error          text,
+  updated_at     timestamptz not null default now(),
+  primary key (account_id, day)
+);
+create index if not exists account_stats_user_idx on public.account_stats(user_id, day);
+alter table public.account_stats enable row level security;
+drop policy if exists "own account stats" on public.account_stats;
+create policy "own account stats" on public.account_stats for select to authenticated using (user_id = auth.uid());
+
+create table if not exists public.target_stats (
+  target_id  uuid primary key references public.post_targets(id) on delete cascade,
+  account_id uuid not null references public.social_accounts(id) on delete cascade,
+  user_id    uuid not null references public.profiles(id) on delete cascade,
+  views      bigint,
+  likes      bigint,
+  comments   bigint,
+  shares     bigint,
+  saves      bigint,
+  reach      bigint,
+  watch_rate numeric,
+  updated_at timestamptz not null default now()
+);
+create index if not exists target_stats_user_idx on public.target_stats(user_id);
+alter table public.target_stats enable row level security;
+drop policy if exists "own target stats" on public.target_stats;
+create policy "own target stats" on public.target_stats for select to authenticated using (user_id = auth.uid());

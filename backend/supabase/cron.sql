@@ -26,3 +26,14 @@ select cron.schedule('castline-trends', '0 1 * * 1', $$
     timeout_milliseconds := 150000
   );
 $$);
+
+-- สถิติเอนเกจ: ดึงยอดช่องและยอดคลิปทุกวัน 06:00 เวลาไทย (23:00 UTC)
+select cron.unschedule('castline-stats') where exists (select 1 from cron.job where jobname = 'castline-stats');
+select cron.schedule('castline-stats', '0 23 * * *', $$
+  select net.http_post(
+    url     := 'https://<PROJECT_REF>.supabase.co/functions/v1/stats',
+    headers := jsonb_build_object('Content-Type','application/json','x-cron-secret','<CRON_SECRET>'),
+    body    := '{"action":"refresh"}'::jsonb,
+    timeout_milliseconds := 150000
+  );
+$$);
