@@ -822,7 +822,7 @@ a.btn{text-decoration:none}
    ใส่ 2 ค่าจาก Supabase > Project Settings > API เพื่อเปิดระบบจริง
    ถ้าเว้นว่าง หน้าเว็บจะทำงานใน "โหมดทดลอง" (ข้อมูลอยู่ในเบราว์เซอร์นี้ ไม่โพสต์จริง) */
 /* เปลี่ยนเลขนี้ทุกครั้งที่อัปเดตเว็บ: ปี.เดือน.วัน-ครั้งที่ */
-const APP_VERSION = "2026.12.09-2";
+const APP_VERSION = "2026.12.10-1";
 const CONFIG = {
   supabaseUrl: "https://znyrukwmmpebzbhgmahj.supabase.co",
   supabaseAnonKey: "sb_publishable_Eg6SeDXQlUO5NV8U2TZdYg_bIQgt6i1",
@@ -1290,7 +1290,7 @@ function aspectLabel(m){if(!m.width)return '';const r=m.width/m.height;if(Math.a
 function renderMedia(){
   $('#mgrid').innerHTML=S.media.map(m=>`<div class="mitem ${m.height&&m.width/m.height>.7?'wide':''}" data-m="${m.id}">
     ${m.kind==='video'?`<video src="${m.url}" muted playsinline loop preload="metadata"></video>`:`<img src="${m.url}" alt="">`}
-    <span class="tag">${m.kind==='video'?fmtDur(m.duration):'IMG'} · ${aspectLabel(m)}</span><span class="tag r" style="top:6px;bottom:auto;right:36px">${fmtSize(m.size)}</span>
+    <span class="tag">${m.kind==='video'?fmtDur(m.duration):'IMG'} · ${aspectLabel(m)}</span><span class="tag r" style="top:6px;bottom:auto;right:36px">${fmtSize(m.size)}${m.kind==='video'&&m.size>UPLOAD_MAX?' · จะย่อตอนโพสต์':''}</span>
     <button type="button" class="x" aria-label="ลบ">×</button><span class="bar"><i></i></span></div>`).join('');
   $$('#mgrid [data-m]').forEach(el=>{el.querySelector('.x').onclick=()=>{S.media=S.media.filter(m=>m.id!==el.dataset.m);renderCompose(false)};const v=el.querySelector('video');if(v){el.onmouseenter=()=>v.play().catch(()=>{});el.onmouseleave=()=>v.pause()}});
 }
@@ -1502,6 +1502,42 @@ $('#covIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';const
     const out=await canvasJpeg(im,W,H,{x:Math.round((W-w)/2),y:Math.round((H-h)/2),w,h});URL.revokeObjectURL(url);
     S.cover={kind:'image',vid:v.id,...out};renderCover();toast('ใส่รูปปกแล้ว','ok')}catch(err){toast(err.message,'bad')}};
 
+/* ---------- ย่อคลิปที่ใหญ่เกิน 50MB (Supabase ฟรีรับไม่เกิน 50MB/ไฟล์) ---------- */
+const UPLOAD_MAX=48e6,SHRINK_MB=44;
+async function shrinkViaMac(m){
+  const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),15*60e3);
+  try{const r=await fetch(FLOW.url+'/compress',{method:'POST',headers:{'Content-Type':m.mime||'video/mp4','X-Target-MB':String(SHRINK_MB)},body:m.file,signal:ctl.signal});
+    if(!r.ok)return null;const b=await r.blob();return b.size&&b.size<=UPLOAD_MAX?new File([b],(m.name||'clip').replace(/\.\w+$/,'')+'-small.mp4',{type:'video/mp4'}):null}
+  catch(_){return null}finally{clearTimeout(t)}}
+async function shrinkInBrowser(m,ac,onProg){
+  const mime=['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4;codecs=avc1'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));
+  if(!mime)throw new Error('คลิปใหญ่เกิน 50MB และเบราว์เซอร์นี้ย่อเป็น MP4 ไม่ได้ เปิดโปรแกรม Castline Flow บน Mac แล้วกดโพสต์ใหม่ หรือใช้ Chrome รุ่นใหม่');
+  const v=document.createElement('video');v.src=m.url;v.playsInline=true;v.preload='auto';
+  await new Promise((ok,no)=>{v.onloadedmetadata=ok;v.onerror=()=>no(new Error('เปิดคลิปเพื่อย่อไม่ได้'))});
+  const dur=isFinite(v.duration)&&v.duration>0?v.duration:(m.duration||60);
+  const vbps=Math.round(Math.max(1e6,Math.min(8e6,(SHRINK_MB*8e6/dur-160e3)*.92)));
+  const sc=Math.min(1,1080/Math.min(v.videoWidth,v.videoHeight));
+  const cv=document.createElement('canvas');cv.width=Math.round(v.videoWidth*sc/2)*2;cv.height=Math.round(v.videoHeight*sc/2)*2;const cx=cv.getContext('2d');
+  const tracks=[...cv.captureStream(30).getVideoTracks()];
+  try{const src=ac.createMediaElementSource(v),dst=ac.createMediaStreamDestination();src.connect(dst);tracks.push(...dst.stream.getAudioTracks())}catch(_){}
+  const rec=new MediaRecorder(new MediaStream(tracks),{mimeType:mime,videoBitsPerSecond:vbps,audioBitsPerSecond:128e3});
+  const chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  let done=false;const draw=()=>{if(done)return;cx.drawImage(v,0,0,cv.width,cv.height);onProg&&onProg(Math.min(1,v.currentTime/dur));v.requestVideoFrameCallback?v.requestVideoFrameCallback(draw):requestAnimationFrame(draw)};
+  cx.drawImage(v,0,0,cv.width,cv.height);
+  const ended=new Promise(ok=>{v.onended=ok});
+  rec.start(1000);await v.play();draw();await ended;done=true;
+  const stopped=new Promise(ok=>{rec.onstop=ok});rec.stop();await stopped;
+  const b=new Blob(chunks,{type:'video/mp4'});
+  if(!b.size)throw new Error('ย่อคลิปไม่สำเร็จ ลองเปิดโปรแกรม Castline Flow บน Mac แล้วกดโพสต์ใหม่');
+  if(b.size>UPLOAD_MAX)throw new Error(`ย่อแล้วยังใหญ่ ${fmtSize(b.size)} คลิปยาวเกินไปสำหรับแพ็กเกจฟรี ลองตัดคลิปให้สั้นลง`);
+  return new File([b],(m.name||'clip').replace(/\.\w+$/,'')+'-small.mp4',{type:'video/mp4'})}
+async function shrinkIfBig(m,ac,say){
+  if(m.kind!=='video'||!(m.size>UPLOAD_MAX)||m.shrunk)return;
+  say('Mac กำลังย่อคลิป…');let f=await shrinkViaMac(m),how='mac';
+  if(!f){how='browser';say('กำลังย่อคลิป 0% (อย่าสลับแท็บ)');f=await shrinkInBrowser(m,ac,p=>say(`กำลังย่อคลิป ${Math.round(p*100)}% (อย่าสลับแท็บ)`))}
+  const before=m.size;m.file=f;m.size=f.size;m.mime='video/mp4';m.shrunk=how;
+  toast(`ย่อคลิปจาก ${fmtSize(before)} เหลือ ${fmtSize(f.size)} แล้ว${how==='mac'?' (ย่อบน Mac)':''}`,'ok')}
+
 function renderCompose(full=true){renderChannels();renderMedia();renderCover();renderCaption();renderOptions();renderPreview();renderChecks()}
 
 $('#resetBtn').onclick=()=>{S.aiClip=false;S.media=[];S.cover=null;S.caption='';S.caps={};S.ytTitle='';S.split=false;$('#splitCap').checked=false;S.capTab='all';setWhen('now');renderCompose()};
@@ -1509,7 +1545,12 @@ $('#resetBtn').onclick=()=>{S.aiClip=false;S.media=[];S.cover=null;S.caption='';
 /* submit */
 $('#goBtn').onclick=async()=>{
   const go=$('#goBtn');go.disabled=true;const old=go.textContent;go.textContent='กำลังอัปโหลด…';
+  // ต้องสร้างตอนกดปุ่ม เบราว์เซอร์ถึงยอมให้เล่นเสียงตอนย่อคลิป
+  const big=S.media.some(m=>m.kind==='video'&&m.size>UPLOAD_MAX&&!m.shrunk);
+  const ac=big&&window.AudioContext?new AudioContext():null;if(ac)ac.resume().catch(()=>{});
   try{
+    for(const m of S.media)await shrinkIfBig(m,ac,t=>go.textContent=t);
+    go.textContent='กำลังอัปโหลด…';
     const media=[];const cov=video()&&S.cover?S.cover:null;
     for(const m of S.media){const bar=document.querySelector(`[data-m="${m.id}"] .bar i`);if(cov&&m.kind==='video')m.thumb=cov.small;media.push(await api.upload(m,f=>{if(bar)bar.style.width=Math.round(f*100)+'%'}))}
     const o=S.opt,options={};
@@ -1529,6 +1570,7 @@ $('#goBtn').onclick=async()=>{
     S.media=[];S.cover=null;S.caption='';S.caps={};S.ytTitle='';setWhen('now');
     await refreshPosts();location.hash=scheduled_at?'#queue':'#history';
   }catch(e){toast(e.message,'bad');go.textContent=old;go.disabled=false;return}
+  finally{if(ac)ac.close().catch(()=>{})}
   renderCompose();
 };
 
