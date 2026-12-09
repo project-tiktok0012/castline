@@ -14,7 +14,7 @@ type Account = { id: string; platform: string; external_id: string; name: string
 type Secret = { account_id: string; access_token: string; refresh_token: string | null; expires_at: string | null };
 type Target = { id: string; post_id: string; account_id: string; platform: string; attempts: number; state: Record<string, any> };
 type Ctx = { db: SupabaseClient; post: Post; acc: Account; secret: Secret; target: Target; deadline: number; urls: Map<string, string> };
-type Outcome = { done: true; remote_id?: string; remote_url?: string } | { wait: number; state: Record<string, any> };
+type Outcome = { done: true; remote_id?: string; remote_url?: string; note?: string } | { wait: number; state: Record<string, any> };
 
 const MAX_ATTEMPTS = 3;
 const BUDGET_MS = Number(envOpt("PUBLISH_BUDGET_MS") ?? 110_000); // Edge Function แบบฟรีมีเวลา ~150 วินาที/ครั้ง
@@ -32,6 +32,43 @@ const opt = (ctx: Ctx, p: string) => (ctx.post.options?.[p] ?? {}) as Record<str
 const captionFor = (ctx: Ctx, p: string): string => (opt(ctx, p).caption ?? ctx.post.caption ?? "").trim();
 const videoOf = (ctx: Ctx) => ctx.post.media.find((m) => m.kind === "video");
 const imagesOf = (ctx: Ctx) => ctx.post.media.filter((m) => m.kind === "image");
+
+// ---------- รูปปกคลิป ----------
+// options.cover = { path?: รูป JPG ใน Storage, ms?: เฟรมที่เลือก (มิลลิวินาที), kind: "frame" | "image" }
+type Cover = { path?: string; ms?: number; kind?: string };
+const coverOf = (ctx: Ctx): Cover | null => {
+  const c = ctx.post.options?.cover;
+  return c && (c.path || Number.isFinite(c.ms)) ? c : null;
+};
+async function coverBlob(ctx: Ctx, path: string): Promise<Blob> {
+  const r = await fetch(await signedUrl(ctx, path));
+  if (!r.ok) throw new Error("อ่านรูปปกจาก Storage ไม่ได้");
+  return await r.blob();
+}
+// ตั้งปกไม่สำเร็จ ไม่ทำให้โพสต์ล้ม: คืนข้อความเตือนไปแสดงในประวัติ
+async function tryCover(label: string, fn: () => Promise<unknown>): Promise<string | undefined> {
+  try { await fn(); return undefined; } catch (e) { return `โพสต์แล้ว แต่ตั้งรูปปก ${label} ไม่สำเร็จ: ${(e as Error).message}`.slice(0, 300); }
+}
+async function facebookThumb(ctx: Ctx, videoId: string, token: string) {
+  const c = coverOf(ctx);
+  if (!c?.path) return undefined;
+  return await tryCover("Facebook", async () => {
+    const fd = new FormData();
+    fd.append("source", await coverBlob(ctx, c.path!), "cover.jpg");
+    fd.append("is_preferred", "true");
+    fd.append("access_token", token);
+    // คลิปเพิ่งอัป อาจยังประมวลผลไม่เสร็จ ลองซ้ำได้ 3 ครั้ง
+    let last = "";
+    for (let i = 0; i < 3; i++) {
+      const j = await readJson(await fetch(`${GRAPH}/${videoId}/thumbnails`, { method: "POST", body: fd }));
+      if (!j.error) return;
+      last = j.error.error_user_msg || j.error.message;
+      if (Date.now() > ctx.deadline - 15000) break;
+      await sleep(6000);
+    }
+    throw new Error(last);
+  });
+}
 
 async function graph(method: "GET" | "POST", path: string, token: string, params: Record<string, any> = {}) {
   const url = path.startsWith("http") ? path : `${GRAPH}/${path}`;
@@ -62,11 +99,13 @@ async function publishFacebook(ctx: Ctx): Promise<Outcome> {
     const uj = await readJson(up);
     if (!up.ok || uj.success === false) throw new PlatformError("Facebook Reels: อัปโหลดคลิปไม่สำเร็จ " + JSON.stringify(uj.debug_info ?? uj).slice(0, 200), { retry: true });
     await graph("POST", `${page}/video_reels`, token, { upload_phase: "finish", video_id: st.video_id, video_state: "PUBLISHED", description: text });
-    return { done: true, remote_id: st.video_id, remote_url: `https://www.facebook.com/reel/${st.video_id}` };
+    const note = await facebookThumb(ctx, st.video_id, token);
+    return { done: true, remote_id: st.video_id, remote_url: `https://www.facebook.com/reel/${st.video_id}`, note };
   }
   if (video) {
     const r = await graph("POST", `${page}/videos`, token, { file_url: await signedUrl(ctx, video.path), description: text });
-    return { done: true, remote_id: r.id, remote_url: `https://www.facebook.com/${page}/videos/${r.id}` };
+    const note = await facebookThumb(ctx, r.id, token);
+    return { done: true, remote_id: r.id, remote_url: `https://www.facebook.com/${page}/videos/${r.id}`, note };
   }
   if (images.length === 1) {
     const r = await graph("POST", `${page}/photos`, token, { url: await signedUrl(ctx, images[0].path), message: text });
@@ -102,8 +141,11 @@ async function publishInstagram(ctx: Ctx): Promise<Outcome> {
       st.creation_id = r.id;
     } else if (media.length === 1) {
       const m = media[0];
+      const c = coverOf(ctx);
+      // ปก Reels: รูป JPG (cover_url) หรือเฟรมจากคลิป (thumb_offset หน่วยมิลลิวินาที)
+      const cover = c?.path ? { cover_url: await signedUrl(ctx, c.path) } : c && Number.isFinite(c.ms) ? { thumb_offset: String(Math.round(c.ms!)) } : {};
       const r = await graph("POST", `${ig}/media`, token, m.kind === "video"
-        ? { media_type: "REELS", video_url: await signedUrl(ctx, m.path), caption, share_to_feed: o.share_to_feed !== false }
+        ? { media_type: "REELS", video_url: await signedUrl(ctx, m.path), caption, share_to_feed: o.share_to_feed !== false, ...cover }
         : { image_url: await signedUrl(ctx, m.path), caption });
       st.creation_id = r.id;
     } else {
@@ -207,6 +249,12 @@ async function tiktokUpload(url: string, uploadUrl: string, video: Media, size: 
 
 // ---------- TikTok ผ่าน Ayrshare (บริการที่ผ่าน audit แล้ว) ----------
 const VIS: Record<string, string> = { PUBLIC_TO_EVERYONE: "public", SELF_ONLY: "private", FOLLOWER_OF_CREATOR: "followers", MUTUAL_FOLLOW_FRIENDS: "friends" };
+async function ayrCover(ctx: Ctx, isVideo: boolean): Promise<Record<string, unknown>> {
+  const c = coverOf(ctx);
+  if (!c || !isVideo) return {};
+  if (c.kind === "image" && c.path) return { thumbNail: await signedUrl(ctx, c.path) };
+  return Number.isFinite(c.ms) ? { thumbNailOffset: Math.round(c.ms!) } : {};
+}
 async function publishAyrshare(ctx: Ctx): Promise<Outcome> {
   const { data: k } = await ctx.db.from("integration_secrets").select("api_key").eq("user_id", ctx.post.user_id).eq("provider", "ayrshare").maybeSingle();
   if (!k?.api_key) throw new PlatformError("ยังไม่ได้ใส่ Ayrshare API Key (หน้า ช่องที่เชื่อม > TikTok ผ่าน Ayrshare)");
@@ -223,6 +271,7 @@ async function publishAyrshare(ctx: Ctx): Promise<Outcome> {
       visibility: VIS[o.privacy_level] ?? "public",
       disableComments: !!o.disable_comment, disableDuet: !!o.disable_duet, disableStitch: !!o.disable_stitch,
       isAIGenerated: !!o.is_aigc, isBrandedContent: !!o.brand_content, isBrandOrganic: !!o.brand_organic,
+      ...(await ayrCover(ctx, !!video)),
     },
   };
   const res = await fetch("https://api.ayrshare.com/api/post", {
@@ -290,6 +339,9 @@ async function publishTiktok(ctx: Ctx): Promise<Outcome> {
       }
       post_info.disable_duet = !!o.disable_duet || !!info.duet_disabled;
       post_info.disable_stitch = !!o.disable_stitch || !!info.stitch_disabled;
+      // TikTok API รับปกเป็น "เฟรมในคลิป" เท่านั้น (ใส่รูปแยกไม่ได้)
+      const c = coverOf(ctx);
+      if (c && Number.isFinite(c.ms)) post_info.video_cover_timestamp_ms = Math.round(c.ms!);
       const { url, size, chunkSize, total } = await tiktokChunks(ctx, video);
       const init = await tiktokApi(token, "/v2/post/publish/video/init/", {
         post_info, source_info: { source: "FILE_UPLOAD", video_size: size, chunk_size: chunkSize, total_chunk_count: total },
@@ -381,7 +433,15 @@ async function publishYoutube(ctx: Ctx): Promise<Outcome> {
   });
   const j = await readJson(up);
   if (!up.ok || !j.id) throw new PlatformError(`YouTube: อัปโหลดไม่สำเร็จ ${j.error?.message ?? up.status}`, { retry: up.status >= 500 });
-  return { done: true, remote_id: j.id, remote_url: isShort ? `https://youtube.com/shorts/${j.id}` : `https://youtu.be/${j.id}` };
+  // ปกเอง (thumbnails.set): ช่องต้องยืนยันตัวตนด้วยเบอร์โทรก่อน, Shorts อาจไม่แสดงปกนี้
+  const c = coverOf(ctx);
+  const note = c?.path ? await tryCover("YouTube", async () => {
+    const r = await fetch(`https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${j.id}`, {
+      method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "image/jpeg" }, body: await coverBlob(ctx, c.path!),
+    });
+    if (!r.ok) { const e = await readJson(r); throw new Error(e.error?.message ?? String(r.status)); }
+  }) : undefined;
+  return { done: true, remote_id: j.id, remote_url: isShort ? `https://youtube.com/shorts/${j.id}` : `https://youtu.be/${j.id}`, note };
 }
 
 const HANDLERS: Record<string, (c: Ctx) => Promise<Outcome>> = {
@@ -402,7 +462,7 @@ async function runTarget(db: SupabaseClient, t: Target, deadline: number, urls: 
     const out = await HANDLERS[t.platform]({ db, post, acc, secret, target: t, deadline, urls });
     if ("done" in out) {
       await db.from("post_targets").update({
-        status: "published", remote_id: out.remote_id ?? null, remote_url: out.remote_url ?? null, error: null,
+        status: "published", remote_id: out.remote_id ?? null, remote_url: out.remote_url ?? null, error: out.note ?? null,
         state: {}, locked_until: null, published_at: now(), updated_at: now(),
       }).eq("id", t.id);
     } else {

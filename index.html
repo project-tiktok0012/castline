@@ -145,6 +145,18 @@ main{min-width:0;padding:30px clamp(18px,3.2vw,44px) 120px}
 .drop .ic svg{width:24px;height:24px;color:var(--acc)}
 .drop b{font-weight:500;display:block}
 .mgrid{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.covbox{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.covbox .cov-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.covbox .cov-h b{font-weight:500}
+.cov{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.cov-pv{width:118px;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:var(--s2);border:1px solid var(--line);display:grid;place-items:center;flex:none;position:relative}
+.cov-pv.wide{aspect-ratio:16/9;width:200px}
+.cov-pv img,.cov-pv video{width:100%;height:100%;object-fit:cover;display:block}
+.cov-pv .ph{font-size:12px;color:var(--mu);text-align:center;padding:8px}
+.cov-pv .ok{position:absolute;left:6px;top:6px;font-size:10px;background:rgba(0,0,0,.65);padding:2px 6px;border-radius:6px;color:var(--tx)}
+.cov-c{flex:1;min-width:220px;display:grid;gap:12px}
+.cov-c input[type=range]{width:100%;accent-color:var(--gold,#d9be8c)}
+.cov-c .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .mitem{position:relative;width:118px;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:var(--s2);border:1px solid var(--line)}
 .mitem.wide{aspect-ratio:1}
 .mitem img,.mitem video{width:100%;height:100%;object-fit:cover;display:block}
@@ -543,6 +555,8 @@ a.btn{text-decoration:none}
             </label>
             <input type="file" id="fileIn" accept="video/mp4,video/quicktime,video/*,image/jpeg,image/png,image/webp" multiple hidden>
             <div class="mgrid" id="mgrid"></div>
+            <div class="covbox" id="coverBox" hidden></div>
+            <input type="file" id="covIn" accept="image/jpeg,image/png,image/webp" hidden>
           </div>
 
           <div class="card">
@@ -808,7 +822,7 @@ a.btn{text-decoration:none}
    ใส่ 2 ค่าจาก Supabase > Project Settings > API เพื่อเปิดระบบจริง
    ถ้าเว้นว่าง หน้าเว็บจะทำงานใน "โหมดทดลอง" (ข้อมูลอยู่ในเบราว์เซอร์นี้ ไม่โพสต์จริง) */
 /* เปลี่ยนเลขนี้ทุกครั้งที่อัปเดตเว็บ: ปี.เดือน.วัน-ครั้งที่ */
-const APP_VERSION = "2026.12.09-1";
+const APP_VERSION = "2026.12.09-2";
 const CONFIG = {
   supabaseUrl: "https://znyrukwmmpebzbhgmahj.supabase.co",
   supabaseAnonKey: "sb_publishable_Eg6SeDXQlUO5NV8U2TZdYg_bIQgt6i1",
@@ -944,6 +958,7 @@ function SupaAPI(){
       onProg&&onProg(.05);const{error}=m.stored?{error:null}:await sb.storage.from('media').upload(path,m.file,{contentType:m.mime,upsert:false});if(error)fail(/exceeded|too large|413/i.test(error.message)?new Error('ไฟล์ใหญ่เกินขนาดที่ Supabase รับ (แพ็กเกจฟรี 50MB/ไฟล์)'):error);
       let thumb=null;if(m.thumb){thumb=`${path}.thumb.jpg`;await sb.storage.from('media').upload(thumb,dataUrlToBlob(m.thumb),{contentType:'image/jpeg',upsert:true})}
       onProg&&onProg(1);return {path,kind:m.kind,mime:m.mime,size:m.size,width:m.width,height:m.height,duration:m.duration?+m.duration.toFixed(2):null,thumb}},
+    async uploadCover(blob){await ready;const u=await me();const path=`${u}/covers/${uid()}.jpg`;const{error}=await sb.storage.from('media').upload(path,blob,{contentType:'image/jpeg'});if(error)fail(error);return path},
     async createPost(p){return rpc('create_post',{p_caption:p.caption,p_media:p.media,p_options:p.options,p_account_ids:p.account_ids,p_scheduled_at:p.scheduled_at})},
     async publishNow(id){await ready;sb.functions.invoke('publish',{body:{post_id:id}}).catch(()=>{})},
     async posts(){await ready;const{data,error}=await sb.from('posts').select('id,caption,media,options,scheduled_at,status,created_at,post_targets(id,account_id,platform,status,remote_url,error,published_at,updated_at,state)').order('created_at',{ascending:false}).limit(60);if(error)fail(error);
@@ -1072,6 +1087,7 @@ function DemoAPI(){
     async disconnect(id){const d=db();const u=cur(d);u.accounts=u.accounts.filter(a=>a.id!==id);save(d)},
     async upload(m,onProg){for(let i=1;i<=5;i++){await new Promise(r=>setTimeout(r,90));onProg&&onProg(i/5)}live.set(m.id,m.url);
       return {path:'demo/'+m.id,id:m.id,kind:m.kind,mime:m.mime,size:m.size,width:m.width,height:m.height,duration:m.duration?+m.duration.toFixed(2):null,thumbData:m.thumb}},
+    async uploadCover(blob){await new Promise(r=>setTimeout(r,150));return 'demo/cover-'+uid()+'.jpg'},
     async createPost(p){const d=db();const u=cur(d);const id=uid();
       u.posts.unshift({id,caption:p.caption,media:p.media,options:p.options,scheduled_at:p.scheduled_at,created_at:new Date().toISOString(),
         targets:p.account_ids.map(aid=>{const a=u.accounts.find(x=>x.id===aid);return {id:uid(),account_id:aid,platform:a.platform,status:'queued',stage:'queued'}})});
@@ -1184,7 +1200,7 @@ const has=f=>!!(ME&&(ME.is_admin||(ME.features||[]).includes(f)));
    สถานะหน้าเว็บ
    ===================================================================== */
 let ME=null, ACCS=[], POSTS=[];
-const S={aiClip:false,sel:new Set(),media:[],caption:'',split:false,caps:{},ytTitle:'',capTab:'all',pvTab:null,when:'now',at:'',
+const S={aiClip:false,sel:new Set(),media:[],cover:null,covMode:'frame',caption:'',split:false,caps:{},ytTitle:'',capTab:'all',pvTab:null,when:'now',at:'',
   opt:{facebook:{format:'reel'},instagram:{format:'reel',share_to_feed:true},tiktok:{mode:'direct',privacy_level:'',disable_comment:false,disable_duet:false,disable_stitch:false,disclose:false,brand_organic:false,brand_content:false,is_aigc:false},youtube:{format:'short',privacy:'public',made_for_kids:null,tags:''}}};
 const selAccs=()=>ACCS.filter(a=>S.sel.has(a.id));
 const ttPublicOk=()=>{if(CONFIG.tiktokAudited)return true;const t=selAccs().filter(a=>a.platform==='tiktok');return t.length>0&&t.every(a=>a.meta?.via==='ayrshare')};
@@ -1390,7 +1406,7 @@ function validate(){
   if(S.when==='later'){const t=new Date(S.at);if(!S.at||isNaN(t))res._when='เลือกวันเวลาที่จะโพสต์';else if(t<Date.now()+60e3)res._when='เวลาต้องเป็นอนาคตอย่างน้อย 1 นาที'}
   return res;
 }
-function renderChecks(){
+function renderChecks(){const cw=document.getElementById('covWarn');if(cw)cw.innerHTML=coverWarn();
   const r=validate(),ps=selPlatforms();
   $('#pvChecks').innerHTML=ps.map(p=>{const{e,w}=r[p];const k=e.length?'bad':w.length?'warn':'ok';const n=selAccs().filter(a=>a.platform===p).length;
     return `<div class="ck ${k}"><span class="s">${k==='ok'?'✓':k==='bad'?'!':'i'}</span><div><b>${P[p].name}</b> <span class="mu">· ${n} ${P[p].unit}</span>${e.length||w.length?`<ul>${[...e,...w].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<ul><li>พร้อมโพสต์</li></ul>'}</div></div>`}).join('');
@@ -1431,17 +1447,73 @@ $('#when').oninput=e=>{S.at=e.target.value;renderChecks()};
 $$('[data-q]').forEach(b=>b.onclick=()=>{const d=new Date();const q=b.dataset.q;if(q==='20')d.setHours(20,0,0,0);else{d.setDate(d.getDate()+1);d.setHours(q==='t12'?12:19,0,0,0)}if(d<Date.now())d.setDate(d.getDate()+1);S.at=toLocal(d);$('#when').value=S.at;renderChecks()});
 $('#when').min=toLocal(new Date());
 
-function renderCompose(full=true){renderChannels();renderMedia();renderCaption();renderOptions();renderPreview();renderChecks()}
+/* ---------- รูปปกคลิป ---------- */
+const COV_MAX=1920,covT=ms=>((ms||0)/1000).toFixed(1)+' วิ';
+function canvasJpeg(src,sw,sh,crop){ // crop = {x,y,w,h} ในพิกัดต้นฉบับ
+  const c=document.createElement('canvas');const r=Math.min(1,COV_MAX/Math.max(crop.w,crop.h));
+  c.width=Math.round(crop.w*r);c.height=Math.round(crop.h*r);c.getContext('2d').drawImage(src,crop.x,crop.y,crop.w,crop.h,0,0,c.width,c.height);
+  const t=document.createElement('canvas');const tr=Math.min(1,320/Math.max(c.width,c.height));t.width=Math.round(c.width*tr);t.height=Math.round(c.height*tr);t.getContext('2d').drawImage(c,0,0,t.width,t.height);
+  return new Promise(ok=>c.toBlob(b=>ok({blob:b,url:URL.createObjectURL(b),small:t.toDataURL('image/jpeg',.75)}),'image/jpeg',.9))}
+async function grabFrame(vEl,ms){
+  if(Math.abs(vEl.currentTime*1000-ms)>30){await new Promise(ok=>{vEl.onseeked=()=>ok();vEl.currentTime=ms/1000})}
+  const w=vEl.videoWidth,h=vEl.videoHeight;return canvasJpeg(vEl,w,h,{x:0,y:0,w,h})}
+function coverWarn(){
+  const ps=selPlatforms(),c=S.cover,out=[];if(!c)return '';
+  const tt=selAccs().filter(a=>a.platform==='tiktok');
+  if(tt.length&&S.opt.tiktok.mode==='inbox')out.push('TikTok แบบส่งร่างเข้าแอป: ตั้งปกเองตอนกดโพสต์ในแอป');
+  else if(c.kind==='image'&&tt.some(a=>a.meta?.via!=='ayrshare'))out.push('TikTok รับปกเป็นเฟรมในคลิปเท่านั้น รูปที่อัปเองจะไม่ถูกใช้ (ใช้เฟรมแรกแทน)');
+  if(ps.includes('youtube'))out.push('YouTube: ช่องต้องยืนยันเบอร์โทรก่อนถึงตั้งปกเองได้ และ Shorts อาจไม่โชว์ปกนี้');
+  if(ps.includes('facebook'))out.push('Facebook: ตั้งปกหลังคลิปขึ้นแล้ว ถ้าไม่สำเร็จจะเตือนในหน้าประวัติ');
+  return out.length?`<div class="note">${out.map(esc).join('<br>')}</div>`:''}
+function renderCover(){
+  const box=$('#coverBox'),v=video();
+  if(!v){box.hidden=true;box.innerHTML='';S.cover=null;return}
+  if(S.cover&&S.cover.vid!==v.id)S.cover=null;
+  box.hidden=false;const c=S.cover,dur=Math.max(0,Math.floor((v.duration||0)*1000)-50),wide=v.width&&v.width/v.height>.7;
+  const pv=S.covMode==='frame'
+    ?`<video id="covVid" src="${v.url}" muted playsinline preload="auto"></video>${c?.kind==='frame'?'<span class="ok">ปกนี้</span>':''}`
+    :c?.kind==='image'?`<img src="${c.url}" alt="รูปปกที่อัป"><span class="ok">ปกนี้</span>`:'<span class="ph">ยังไม่ได้เลือกรูป</span>';
+  box.innerHTML=`<div class="cov-h"><b>รูปปกคลิป</b><span class="hint">ไม่ตั้ง = แต่ละแพลตฟอร์มเลือกเฟรมให้เอง</span></div>
+    <div class="cov"><div class="cov-pv ${wide?'wide':''}">${pv}</div>
+    <div class="cov-c">
+      <div class="seg" role="group" aria-label="วิธีตั้งปก"><button type="button" data-cm="frame" aria-pressed="${S.covMode==='frame'}">เลือกเฟรมจากคลิป</button><button type="button" data-cm="image" aria-pressed="${S.covMode==='image'}">อัปโหลดรูปปก</button></div>
+      ${S.covMode==='frame'
+        ?`<div><label class="lbl" for="covRange">เลื่อนหาเฟรมที่อยากใช้ <span class="mono" id="covT">${covT(c?.kind==='frame'?c.ms:0)}</span></label><input type="range" id="covRange" min="0" max="${dur}" step="40" value="${c?.kind==='frame'?c.ms:0}"></div>
+          <div class="row"><button type="button" class="btn btn-pri btn-sm" id="covUse">ใช้เฟรมนี้เป็นปก</button>${c?'<button type="button" class="btn btn-gh btn-sm" id="covClr">ไม่ตั้งปก</button>':''}</div>`
+        :`<div class="row"><button type="button" class="btn btn-pri btn-sm" id="covPick">${c?.kind==='image'?'เปลี่ยนรูป':'เลือกรูป JPG / PNG'}</button>${c?'<button type="button" class="btn btn-gh btn-sm" id="covClr">ไม่ตั้งปก</button>':''}</div>
+          <span class="hint">ระบบครอปตรงกลางให้พอดีสัดส่วนคลิป (${aspectLabel(v)||'9:16'}) และแปลงเป็น JPG ให้</span>`}
+      <div id="covWarn">${coverWarn()}</div>
+    </div></div>`;
+  box.querySelectorAll('[data-cm]').forEach(b=>b.onclick=()=>{S.covMode=b.dataset.cm;renderCover()});
+  const clr=$('#covClr');if(clr)clr.onclick=()=>{S.cover=null;renderCover()};
+  const pick=$('#covPick');if(pick)pick.onclick=()=>$('#covIn').click();
+  const vEl=$('#covVid'),rg=$('#covRange');
+  if(vEl&&rg){
+    vEl.addEventListener('loadedmetadata',()=>{vEl.currentTime=(+rg.value)/1000},{once:true});
+    rg.oninput=()=>{vEl.currentTime=(+rg.value)/1000;$('#covT').textContent=covT(+rg.value)};
+    $('#covUse').onclick=async()=>{const b=$('#covUse');b.disabled=true;try{const ms=+rg.value;const f=await grabFrame(vEl,ms);S.cover={kind:'frame',ms,vid:v.id,...f};renderCover();toast('ตั้งปกจากวินาทีที่ '+covT(ms)+' แล้ว','ok')}catch(e){b.disabled=false;toast('จับภาพเฟรมไม่ได้: '+e.message,'bad')}};
+  }
+}
+$('#covIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';const v=video();if(!f||!v)return;
+  if(f.size>20e6){toast('รูปใหญ่เกิน 20MB','bad');return}
+  try{const url=URL.createObjectURL(f);const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('เปิดรูปนี้ไม่ได้'));i.src=url});
+    const W=im.naturalWidth,H=im.naturalHeight,ar=(v.width&&v.height)?v.width/v.height:9/16;
+    let w=W,h=Math.round(W/ar);if(h>H){h=H;w=Math.round(H*ar)}
+    const out=await canvasJpeg(im,W,H,{x:Math.round((W-w)/2),y:Math.round((H-h)/2),w,h});URL.revokeObjectURL(url);
+    S.cover={kind:'image',vid:v.id,...out};renderCover();toast('ใส่รูปปกแล้ว','ok')}catch(err){toast(err.message,'bad')}};
 
-$('#resetBtn').onclick=()=>{S.aiClip=false;S.media=[];S.caption='';S.caps={};S.ytTitle='';S.split=false;$('#splitCap').checked=false;S.capTab='all';setWhen('now');renderCompose()};
+function renderCompose(full=true){renderChannels();renderMedia();renderCover();renderCaption();renderOptions();renderPreview();renderChecks()}
+
+$('#resetBtn').onclick=()=>{S.aiClip=false;S.media=[];S.cover=null;S.caption='';S.caps={};S.ytTitle='';S.split=false;$('#splitCap').checked=false;S.capTab='all';setWhen('now');renderCompose()};
 
 /* submit */
 $('#goBtn').onclick=async()=>{
   const go=$('#goBtn');go.disabled=true;const old=go.textContent;go.textContent='กำลังอัปโหลด…';
   try{
-    const media=[];
-    for(const m of S.media){const bar=document.querySelector(`[data-m="${m.id}"] .bar i`);media.push(await api.upload(m,f=>{if(bar)bar.style.width=Math.round(f*100)+'%'}))}
+    const media=[];const cov=video()&&S.cover?S.cover:null;
+    for(const m of S.media){const bar=document.querySelector(`[data-m="${m.id}"] .bar i`);if(cov&&m.kind==='video')m.thumb=cov.small;media.push(await api.upload(m,f=>{if(bar)bar.style.width=Math.round(f*100)+'%'}))}
     const o=S.opt,options={};
+    if(cov){go.textContent='กำลังอัปรูปปก…';options.cover={kind:cov.kind,path:await api.uploadCover(cov.blob),...(cov.kind==='frame'?{ms:Math.round(cov.ms)}:{})}}
     for(const p of selPlatforms()){
       const base=S.split&&S.caps[p]!=null?{caption:S.caps[p]}:{};
       if(p==='facebook')options.facebook={...base,format:o.facebook.format};
@@ -1454,7 +1526,7 @@ $('#goBtn').onclick=async()=>{
     if(!scheduled_at)await api.publishNow(id);
     toast(scheduled_at?`ตั้งเวลาแล้ว ${fmtT(scheduled_at)} · ${S.sel.size} ช่อง`:`ส่งโพสต์ไป ${S.sel.size} ช่องแล้ว ดูสถานะได้ในหน้าประวัติ`,'ok');
     // เก็บช่องที่เลือกไว้ใช้ต่อ แต่ล้างเนื้อหา
-    S.media=[];S.caption='';S.caps={};S.ytTitle='';setWhen('now');
+    S.media=[];S.cover=null;S.caption='';S.caps={};S.ytTitle='';setWhen('now');
     await refreshPosts();location.hash=scheduled_at?'#queue':'#history';
   }catch(e){toast(e.message,'bad');go.textContent=old;go.disabled=false;return}
   renderCompose();
@@ -1472,7 +1544,7 @@ function targetRows(p,withActions){
       <span class="pill ${st[1]}"><i></i>${st[0]}</span>
       <span>${t.status==='published'&&t.remote_url?`<a class="btn btn-gh btn-xs" href="${esc(t.remote_url)}" target="_blank" rel="noopener">ดูโพสต์ ↗</a>`:t.status==='failed'&&withActions?`<button class="btn btn-gh btn-xs" data-retry="${t.id}">ลองใหม่</button>`:''}</span>
       ${t.status==='processing'?`<span class="prog"><i style="width:${Math.round((t.progress??.4)*100)}%"></i></span>`:''}
-      ${t.error?`<span class="e">${esc(t.error)}</span>`:''}${t.note?`<span class="e" style="color:var(--warn)">${esc(t.note)}</span>`:''}</div>`}).join('');
+      ${t.error?`<span class="e"${t.status==='published'?' style="color:var(--warn)"':''}>${esc(t.error)}</span>`:''}${t.note?`<span class="e" style="color:var(--warn)">${esc(t.note)}</span>`:''}</div>`}).join('');
 }
 async function postCard(p,mode){
   const st=POST_STATUS[p.status]||POST_STATUS.scheduled;
